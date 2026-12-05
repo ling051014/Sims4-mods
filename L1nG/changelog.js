@@ -26,12 +26,12 @@
 
             const releases = Array.from(list.children).filter(item =>
                 item.matches("li[data-release-date]") &&
-                /^\d{4}-\d{2}-\d{2}$/.test(item.dataset.releaseDate) &&
+                (/^\d{4}-\d{2}-\d{2}$/.test(item.dataset.releaseDate) || (item.hasAttribute("data-release-preview") && item.dataset.releaseDate === "")) &&
                 item.querySelector("a.home-update-link[href]")
             );
             if (!releases.length) throw new Error("No public releases");
 
-            releases.sort((a, b) => b.dataset.releaseDate.localeCompare(a.dataset.releaseDate));
+            releases.sort((a, b) => Number(b.hasAttribute("data-release-preview")) - Number(a.hasAttribute("data-release-preview")) || b.dataset.releaseDate.localeCompare(a.dataset.releaseDate));
             list.replaceChildren(...releases.slice(0, 5));
             for (const [index, item] of Array.from(list.children).entries()) {
                 item.style.setProperty("--release-index", index);

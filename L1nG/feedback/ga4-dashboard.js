@@ -64,6 +64,8 @@
     return labelSite(host) + ' · 其他頁面';
   }
   const downloadNames=Object.freeze({
+    "r_v070_main":"RealDate v0.7 Beta · 主要下載",
+    "r_v070_backup":"RealDate v0.7 Beta · 備用下載",
     "r_v061_main":"RealDate v0.6.1 Beta · 主要下載",
     "r_v061_backup":"RealDate v0.6.1 Beta · 備用下載",
     "r_v06_changelog":"RealDate v0.6 Beta · 更新日誌下載",
