@@ -99,6 +99,11 @@ code {
 }
 
 
+/* ========【RealDate 英文引號字型】 設定 - 英文介面使用西文字型，保留英文彎引號 ======== */
+html[data-language="en"] body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
 /* ========【RealDate 語言顯示】 設定 - 繁中 / 英文切換 ======== */
 html[data-language="zh-Hant"] [data-lang="en"] {
     /* 顯示方式 */ display: none !important;
