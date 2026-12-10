@@ -101,7 +101,7 @@ function loadDLCTable(containerId) {
     if (!container) return;
 
     // 抓取外部的 dlc-table.html
-    fetch('dlc-table.html?v=20261021-icons117-r1', { cache: 'no-cache' })
+    fetch('dlc-table.html?v=20261211-dlc-date-mode-preview-r1', { cache: 'no-cache' })
         .then(res => res.text()) // 轉為文字格式
         .then(html => {
             // 寫入 HTML
@@ -144,9 +144,31 @@ function initTable() {
 }
 
 // ===================================================
+// ========【發售日期顯示】 僅切換日期，不改動其他欄位 ========
+// ===================================================
+function switchDLCDateMode(mode) {
+    if (mode !== 'tw' && mode !== 'ea') return;
+    const table = document.getElementById('map-master-table');
+    if (!table) return;
+
+    for (const row of table.tBodies[0].rows) {
+        const cell = row.cells[0];
+        if (!cell) continue;
+        if (!row.dataset.releaseTw) row.dataset.releaseTw = cell.textContent.trim();
+        cell.textContent = mode === 'ea' ? row.dataset.releaseEa : row.dataset.releaseTw;
+    }
+
+    const note = document.getElementById('dlc-date-source-note');
+    if (note) note.hidden = mode !== 'ea';
+
+    // 日期欄已排序時，只重新套用相同方向，不觸發排序狀態循環。
+    if (currentSortCol === 0 && sortState !== 0) sortTable(0, true);
+}
+
+// ===================================================
 // ========【3. 排序核心功能】 ========
 // ===================================================
-function sortTable(colIndex) {
+function sortTable(colIndex, preserveState = false) {
     const table = document.getElementById('map-master-table');
     if (!table) return;
 
@@ -157,12 +179,12 @@ function sortTable(colIndex) {
     const th = table.querySelectorAll('th')[colIndex];
 
     // 切換排序狀態邏輯
-    if (currentSortCol !== colIndex) {
+    if (!preserveState && currentSortCol !== colIndex) {
         // 若點擊新欄位，重置為正序
         currentSortCol = colIndex;
         sortState = 1;
     }
-    else {
+    else if (!preserveState) {
         // 若點擊同欄位，在 0, 1, 2 之間循環
         sortState = (sortState + 1) % 3;
     }
