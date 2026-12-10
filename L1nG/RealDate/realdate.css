@@ -465,6 +465,18 @@ html[data-language="en"] [data-lang="zh-Hant"] {
 }
 .download-tou-note a:hover { color:var(--text-strong); }
 
+/* 最新版本授權提醒取代原本的更新內容連結位置，右側下載按鈕群組不移動。 */
+.download-card-featured .download-buttons > .download-tou-note {
+    flex:1 1 0;
+    min-width:0;
+    margin:0;
+}
+@media(max-width:650px) {
+    .download-card-featured .download-buttons > .download-tou-note {
+        flex-basis:100%;
+    }
+}
+
 /* ========【RealDate 下載】 更新日誌靠左，下載按鈕群組靠右 ======== */
 .download-buttons > .download-file-actions,
 .history-actions > .download-file-actions {
@@ -1145,6 +1157,21 @@ html[data-language="en"] [data-lang="zh-Hant"] {
 .download-version span {
     /* 文字顏色 */ color: var(--text-soft);
     /* 字體大小 */ font-size: 11px;
+}
+
+/* 僅最新版本：更新內容移至右上角，保留連結原本的字級、顏色與箭頭動畫。 */
+.download-card-featured .download-version {
+    display:flex;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:12px 20px;
+}
+.download-card-featured .download-version > .text-link {
+    margin-left:auto;
+}
+.download-card-featured .download-version > .text-link span {
+    color:inherit;
+    font-size:inherit;
 }
 
 .download-facts {
