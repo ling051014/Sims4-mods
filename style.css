@@ -1478,3 +1478,33 @@ html,body,body *{scrollbar-width:thin;scrollbar-color:#cad7e2 transparent}
 html::-webkit-scrollbar,body::-webkit-scrollbar,body *::-webkit-scrollbar{width:6px;height:6px}
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,body *::-webkit-scrollbar-track{background:transparent}
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scrollbar-thumb{background:#cad7e2;border-radius:999px}
+
+/* ========【DLC 日期顯示切換】 main 試作，沿用日期欄位 ======== */
+#map-master-table .dlc-date-mode-select {
+    box-sizing: border-box;
+    width: 54px;
+    min-height: 25px;
+    padding: 2px 5px;
+    border: 1px solid #dce4eb;
+    border-radius: 5px;
+    background: #fff;
+    color: #666;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+#map-master-table .dlc-date-mode-select:hover { border-color: #55acee; }
+#map-master-table .dlc-date-mode-select:focus-visible {
+    outline: 2px solid #55acee;
+    outline-offset: 2px;
+}
+.dlc-date-source-note {
+    margin: 0 auto;
+    padding: 0 14px;
+    max-width: 790px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+.dlc-date-source-note[hidden] { display: none; }
