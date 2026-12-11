@@ -41,14 +41,25 @@ function init(){
      const zh=original.get(node), eng=dictionary.get(zh);
      if(eng)node.nodeValue=raw.replace(trim,en?eng:zh);
     }
-    for(const el of root.querySelectorAll('[placeholder],[aria-label],[title]')){
-     let m=attributes.get(el);
-     if(!m){m={};attributes.set(el,m);}
-     for(const k of ['placeholder','aria-label','title']){
-      if(!el.hasAttribute(k))continue;
-      if(!(k in m))m[k]=el.getAttribute(k);
-      const translated=dictionary.get(m[k]);
-      if(translated)el.setAttribute(k,en?translated:m[k]);
+    // Keep the source text and the last value rendered by i18n separately.
+    // Dynamic form scripts can change these attributes after initialization.
+    for(const el of root.querySelectorAll('[placeholder],[aria-label],[title]')) {
+     let values=attributes.get(el);
+     if(!values){values={};attributes.set(el,values);}
+     for(const key of ['placeholder','aria-label','title']) {
+      if(!el.hasAttribute(key))continue;
+      const current=el.getAttribute(key);
+      let state=values[key];
+      if(!state || (current!==state.rendered && current!==state.zh && current!==dictionary.get(state.zh))) {
+       state={zh:current,rendered:current};
+       values[key]=state;
+      }
+      const translated=dictionary.get(state.zh);
+      if(!translated)continue;
+      const next=en?translated:state.zh;
+      state.rendered=next;
+      // No redundant setAttribute calls: the observer also tracks attributes.
+      if(current!==next)el.setAttribute(key,next);
      }
     }
    }
@@ -60,7 +71,7 @@ function init(){
   const observer=new MutationObserver(schedule);observer.observe(root,opts);observers.push(observer);
  };
  watch(document.documentElement,{attributes:true,attributeFilter:['data-language']});
- for(const root of roots)watch(root,{subtree:true,childList:true,characterData:true});
+ for(const root of roots)watch(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
  const signalController=new AbortController();
  for(const button of document.querySelectorAll('[data-language-button]')){
   button.addEventListener('click',schedule,{signal:signalController.signal});
