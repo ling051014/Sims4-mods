@@ -26,14 +26,42 @@ body.admin-only{width:100%;min-height:100dvh}
 }
 
 /* 正式 Dashboard 沒有原型的 66px 頂欄，側邊詳情與確認視窗應完整覆蓋畫面。 */
-.admin-only .detail-layer,.admin-only .confirm-layer{top:0;inset-block-start:0}
+.admin-only .confirm-layer{top:0;inset-block-start:0}
+/* 回饋詳情：保留原有側欄寬度與遮罩，開關時從右側滑入、收回。 */
+.admin-only .detail-layer{
+  inset:0;
+  display:flex;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+  background:rgba(20,20,24,0);
+  backdrop-filter:blur(0);
+  -webkit-backdrop-filter:blur(0);
+  transition:background-color .28s ease,backdrop-filter .28s ease,-webkit-backdrop-filter .28s ease,visibility 0s linear .28s;
+}
+.admin-only .detail-layer.open{
+  visibility:visible;
+  pointer-events:auto;
+  background:rgba(20,20,24,.43);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  transition-delay:0s;
+}
 .admin-only .detail-title-text{font-size:18px;letter-spacing:-.025em;margin:7px 0 14px}
 .admin-only .detail-description{font-size:13px;line-height:1.95;color:var(--muted);overflow-wrap:anywhere}
 .admin-only .detail-body .divider{border-top:1px solid var(--stroke);margin:27px 0 23px}
 .admin-only .detail-file-info{flex:1;min-width:0}
 .admin-only .detail-body .conversation-stack{margin:20px 0 25px}
 .admin-only .admin-reply-compose[hidden]{display:none}
-.admin-only .detail-panel{min-height:0}
+.admin-only .detail-panel{
+  min-height:0;
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.22,.61,.36,1);
+}
+.admin-only .detail-layer.open .detail-panel{transform:translateX(0)}
+@media(prefers-reduced-motion:reduce){
+  .admin-only .detail-layer,.admin-only .detail-panel{transition:none}
+}
 /* 手機單則回饋詳情：只鎖定背景捲動，不修改回饋列表的版型。 */
 @media(max-width:980px){
   .admin-only .detail-body{overscroll-behavior:contain}
