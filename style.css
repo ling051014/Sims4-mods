@@ -1479,32 +1479,79 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,body *::-webkit-scrollbar{width:
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,body *::-webkit-scrollbar-track{background:transparent}
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scrollbar-thumb{background:#cad7e2;border-radius:999px}
 
-/* ========【DLC 日期顯示切換】 main 試作，沿用日期欄位 ======== */
-#map-master-table .dlc-date-mode-select {
-    box-sizing: border-box;
-    width: 54px;
-    min-height: 25px;
-    padding: 2px 5px;
-    border: 1px solid #dce4eb;
-    border-radius: 5px;
-    background: #fff;
-    color: #666;
-    font: inherit;
-    font-size: 11px;
-    cursor: pointer;
+/* ========【DLC 日期切換】 沿用網站的輕量下拉視覺，無原生 select 與外圈 focus ======== */
+#map-master-table .dlc-date-mode-trigger {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    box-sizing:border-box;
+    min-width:57px;
+    min-height:27px;
+    padding:4px 7px;
+    border:1px solid #e1e7ed;
+    border-radius:6px;
+    background:#fff;
+    color:#666;
+    font:inherit;
+    font-size:11px;
+    line-height:1.35;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:none;
+    outline:none;
+    transition:border-color .18s ease,background-color .18s ease,color .18s ease;
 }
-#map-master-table .dlc-date-mode-select:hover { border-color: #55acee; }
-#map-master-table .dlc-date-mode-select:focus-visible {
-    outline: 2px solid #55acee;
-    outline-offset: 2px;
+#map-master-table .dlc-date-mode-trigger:hover,
+#map-master-table .dlc-date-mode-trigger:focus-visible,
+#map-master-table .dlc-date-mode-trigger[aria-expanded="true"] {
+    border-color:#55acee;
+    background:#f5faff;
+    color:#438dc2;
+    outline:none;
+    box-shadow:none;
 }
-.dlc-date-source-note {
-    margin: 0 auto;
-    padding: 0 14px;
-    max-width: 790px;
-    color: #888;
-    font-size: 11px;
-    line-height: 1.6;
-    text-align: center;
+#map-master-table .dlc-date-mode-trigger svg {
+    flex:none;
+    transition:transform .2s ease;
 }
-.dlc-date-source-note[hidden] { display: none; }
+#map-master-table .dlc-date-mode-trigger[aria-expanded="true"] svg {transform:rotate(180deg);}
+.dlc-date-mode-panel {
+    position:fixed;
+    z-index:2000;
+    width:130px;
+    box-sizing:border-box;
+    padding:5px;
+    border:1px solid #e5ebf1;
+    border-radius:8px;
+    background:#fff;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+.dlc-date-mode-panel[hidden] {display:none;}
+.dlc-date-mode-option {
+    display:block;
+    width:100%;
+    min-height:34px;
+    padding:7px 10px;
+    border:0;
+    border-radius:5px;
+    background:transparent;
+    color:#666;
+    font:inherit;
+    font-size:12px;
+    text-align:left;
+    cursor:pointer;
+    outline:none;
+    box-shadow:none;
+}
+.dlc-date-mode-option:hover,
+.dlc-date-mode-option:focus-visible {
+    background:#f5faff;
+    color:#438dc2;
+    outline:none;
+    box-shadow:none;
+}
+.dlc-date-mode-option[aria-selected="true"] {
+    background:#edf7ff;
+    color:#438dc2;
+}
