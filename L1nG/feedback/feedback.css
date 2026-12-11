@@ -431,3 +431,8 @@ body.realdate-only #feedback-form .l1ng-select-trigger[aria-expanded="true"] {
     box-shadow: none;
 }
 
+
+/* RealDate：只調整 Email 通知勾選框及文字對齊。 */
+body.realdate-only #rd-email-option:not([hidden]){align-items:center;gap:6px;line-height:1.55}
+body.realdate-only #rd-email-option > input[type="checkbox"]{flex:0 0 17px;width:17px;height:17px;min-width:17px;margin:0;padding:0;align-self:center}
+body.realdate-only #rd-email-option > span{min-width:0;margin:0}

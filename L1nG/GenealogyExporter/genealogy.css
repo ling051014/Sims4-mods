@@ -10436,3 +10436,10 @@ body.ootd-sorting,body.ootd-sorting * { cursor:grabbing; }
     background: var(--nav-dropdown-bg);
     color: var(--text-secondary);
 }
+
+/* 僅修正 Email 通知勾選列與相鄰回饋方式區塊的留白。 */
+.genealogy-feedback-panel .genealogy-feedback-email-option:not([hidden]){align-items:center;gap:6px;line-height:1.55}
+.genealogy-feedback-panel .genealogy-feedback-email-option > input[type="checkbox"]{flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:0;padding:0;align-self:center}
+.genealogy-feedback-panel .genealogy-feedback-email-option > span{min-width:0;margin:0}
+.genealogy-feedback-panel #genealogyFeedbackContactSection{padding-top:0}
+.genealogy-feedback-panel .genealogy-feedback-section:has(+ #genealogyFeedbackContactSection:not([hidden])){padding-bottom:16px}
