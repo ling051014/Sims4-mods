@@ -15,7 +15,7 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
   assert.match(html,/admin\.css\?v=20261212-admin-info-r3/);
-  assert.match(html,/admin\.js\?v=20261212-admin-info-r3/);
+  assert.match(html,/admin\.js\?v=20261212-admin-email-r4/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -117,12 +117,14 @@ test('Information toggle and all seven original metadata fields preserve their b
  const item={id:'LNG-TEST',source:'RealDate',target:'mod',createdAt:'2026/12/10',version:'v0.7 Beta',gameVersion:'1.130.84.1020',contact:{method:'email',value:'player@example.test'}};
  api.renderDetailInfo(item);
  assert.equal(toggle.disabled,false);
- assert.equal(JSON.stringify(fields.map(f=>f[0])),JSON.stringify(['回饋編號','相關網站','問題分類','提交時間','模組版本','遊戲版本','提交方式']));
- assert.equal(fields[6][1],'電子郵件：player@example.test');
+ assert.equal(JSON.stringify(fields.map(f=>f[0])),JSON.stringify(['回饋編號','相關網站','問題分類','提交時間','模組版本','遊戲版本','電子郵件']));
+ assert.equal(fields[6][1],'player@example.test');
  api.setDetailInfoOpen(true);
  assert.equal(panel.hidden,false);assert.equal(attrs['aria-expanded'],'true');
  api.setDetailInfoOpen(false,true);
  assert.equal(panel.hidden,true);assert.equal(attrs['aria-expanded'],'false');assert.equal(focused,true);
  api.renderDetailInfo({...item,contact:null,gameVersion:''});
- assert.equal(fields.length,6);assert.equal(fields[5][1],'未留聯絡方式');
+ assert.equal(fields.length,6);assert.equal(JSON.stringify(fields[5]),JSON.stringify(['電子郵件','未提供']));
+ api.renderDetailInfo({...item,contact:{method:'discord',value:'legacy-player'}});
+ assert.equal(JSON.stringify(fields[6]),JSON.stringify(['Discord','legacy-player']));
 });
