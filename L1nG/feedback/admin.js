@@ -440,9 +440,7 @@
     addField(details,'提交時間',dateText(item.createdAt));
     addField(details,'模組版本',item.version);
     addField(details,'遊戲版本',item.gameVersion);
-    addField(details,'提交方式',item.contact
-      ? (item.contact.method === 'email' ? '電子郵件：' : 'Discord：') + item.contact.value
-      : '未留聯絡方式');
+    addField(details,'電子郵件',item.contact?.value || '未提供');
     $('detail-info-toggle').disabled=false;
   }
   function updateDetailTags(item){
