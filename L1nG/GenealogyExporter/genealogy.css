@@ -4556,6 +4556,12 @@ outline:none;}
 .genealogy-feedback-email-option{display:flex;gap:5px;align-items:center;margin-top:12px;cursor:pointer;font-size:12px}
 .genealogy-feedback-email-option[hidden],.genealogy-feedback-email-status[hidden]{display:none}
 .genealogy-feedback-email-option .genealogy-feedback-optional{margin-inline-start:.85em}
+@media (max-width:720px) {
+    .genealogy-feedback-email-option .genealogy-feedback-optional:not([hidden]) {
+        display:block;
+        margin-inline-start:0;
+    }
+}
 .genealogy-feedback-email-status{border:1px solid var(--stroke);border-radius:12px;padding:13px;margin:13px 0;text-align:left;width:100%;font-size:12px}
 .genealogy-feedback-email-status p{margin:5px 0}
 .genealogy-feedback-email-status button{border:0;background:transparent;padding:5px 0;color:inherit;text-decoration:underline;cursor:pointer}
