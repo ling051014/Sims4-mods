@@ -26,8 +26,12 @@
         
         <th onclick="sortTable(0)" style="cursor: pointer;">
           <div class="sort-wrapper">
-            發行日期
+            <span>發行日期</span>
             <div class="sort-arrows"></div>
+            <button class="dlc-date-mode-trigger" type="button" aria-label="發售日期基準：台灣" aria-haspopup="listbox" aria-expanded="false" onclick="event.stopPropagation(); toggleDLCDateMenu(this)">
+              <span class="dlc-date-mode-label">台灣</span>
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </th>
         
@@ -68,7 +72,7 @@
     
     <tbody>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2015/03/31">
         <td>2015/04/02</td>
         <td>EP01</td>
         <td><img src="icons/ep01.png" class="dlc-icon" alt=""></td>
@@ -79,7 +83,7 @@
         <td>外星人</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2015/12/08">
         <td>2015/12/10</td>
         <td>EP02</td>
         <td><img src="icons/ep02.png" class="dlc-icon" alt=""></td>
@@ -90,7 +94,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2016/11/01">
         <td>2016/11/03</td>
         <td>EP03</td>
         <td><img src="icons/ep03.png" class="dlc-icon" alt=""></td>
@@ -101,7 +105,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2017/11/10">
         <td>2017/11/10</td>
         <td>EP04</td>
         <td><img src="icons/ep04.png" class="dlc-icon" alt=""></td>
@@ -112,7 +116,7 @@
         <td>貓、狗</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2018/06/22">
         <td>2018/06/22</td>
         <td>EP05</td>
         <td><img src="icons/ep05.png" class="dlc-icon" alt=""></td>
@@ -123,7 +127,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2018/11/16">
         <td>2018/11/16</td>
         <td>EP06</td>
         <td><img src="icons/ep06.png" class="dlc-icon" alt=""></td>
@@ -134,7 +138,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2019/06/21">
         <td>2019/06/21</td>
         <td>EP07</td>
         <td><img src="icons/ep07.png" class="dlc-icon" alt=""></td>
@@ -145,7 +149,7 @@
         <td>美人魚</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2019/11/15">
         <td>2019/11/15</td>
         <td>EP08</td>
         <td><img src="icons/ep08.png" class="dlc-icon" alt=""></td>
@@ -156,7 +160,7 @@
         <td>機器人</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2020/06/05">
         <td>2020/06/05</td>
         <td>EP09</td>
         <td><img src="icons/ep09.png" class="dlc-icon" alt=""></td>
@@ -167,7 +171,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2020/11/13">
         <td>2020/11/13</td>
         <td>EP10</td>
         <td><img src="icons/ep10.png" class="dlc-icon" alt=""></td>
@@ -178,7 +182,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2021/07/22">
         <td>2021/07/23</td>
         <td>EP11</td>
         <td><img src="icons/ep11.png" class="dlc-icon" alt=""></td>
@@ -189,7 +193,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2022/07/28">
         <td>2022/07/29</td>
         <td>EP12</td>
         <td><img src="icons/ep12.png" class="dlc-icon" alt=""></td>
@@ -200,7 +204,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2023/03/16">
         <td>2023/03/17</td>
         <td>EP13</td>
         <td><img src="icons/ep13.png" class="dlc-icon" alt=""></td>
@@ -211,7 +215,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2023/07/20">
         <td>2023/07/21</td>
         <td>EP14</td>
         <td><img src="icons/ep14.png" class="dlc-icon" alt=""></td>
@@ -222,7 +226,7 @@
         <td>馬</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2023/12/07">
         <td>2023/12/08</td>
         <td>EP15</td>
         <td><img src="icons/ep15.png" class="dlc-icon" alt=""></td>
@@ -233,7 +237,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2024/07/26">
         <td>2024/07/26</td>
         <td>EP16</td>
         <td><img src="icons/ep16.png" class="dlc-icon" alt=""></td>
@@ -244,7 +248,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2024/10/31">
         <td>2024/11/01</td>
         <td>EP17</td>
         <td><img src="icons/ep17.png" class="dlc-icon" alt=""></td>
@@ -255,7 +259,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2025/03/06">
         <td>2025/03/07</td>
         <td>EP18</td>
         <td><img src="icons/ep18.png" class="dlc-icon" alt=""></td>
@@ -266,7 +270,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2025/07/10">
         <td>2025/07/11</td>
         <td>EP19</td>
         <td><img src="icons/ep19.png" class="dlc-icon" alt=""></td>
@@ -277,7 +281,7 @@
         <td>仙子</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2025/10/02">
         <td>2025/10/03</td>
         <td>EP20</td>
         <td><img src="icons/ep20.png" class="dlc-icon" alt=""></td>
@@ -288,7 +292,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-ep">
+      <tr class="type-ep" data-release-ea="2026/02/12">
         <td>2026/02/13</td>
         <td>EP21</td>
         <td><img src="icons/ep21.png" class="dlc-icon" alt=""></td>
@@ -299,7 +303,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2015/01/13">
         <td>2015/01/14</td>
         <td>GP01</td>
         <td><img src="icons/gp01.png" class="dlc-icon" alt=""></td>
@@ -310,7 +314,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2015/07/15">
         <td>2015/07/15</td>
         <td>GP02</td>
         <td><img src="icons/gp02.png" class="dlc-icon" alt=""></td>
@@ -321,7 +325,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2016/06/07">
         <td>2016/06/08</td>
         <td>GP03</td>
         <td><img src="icons/gp03.png" class="dlc-icon" alt=""></td>
@@ -332,7 +336,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2017/01/25">
         <td>2017/01/25</td>
         <td>GP04</td>
         <td><img src="icons/gp04.png" class="dlc-icon" alt=""></td>
@@ -343,7 +347,7 @@
         <td>吸血鬼</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2017/05/30">
         <td>2017/05/31</td>
         <td>GP05</td>
         <td><img src="icons/gp05.png" class="dlc-icon" alt=""></td>
@@ -354,7 +358,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2018/02/27">
         <td>2018/02/28</td>
         <td>GP06</td>
         <td><img src="icons/gp06.png" class="dlc-icon" alt=""></td>
@@ -365,7 +369,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2019/02/26">
         <td>2019/02/27</td>
         <td>GP07</td>
         <td><img src="icons/gp07.png" class="dlc-icon" alt=""></td>
@@ -376,7 +380,7 @@
         <td>骷髏人</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2019/09/10">
         <td>2019/09/11</td>
         <td>GP08</td>
         <td><img src="icons/gp08.png" class="dlc-icon" alt=""></td>
@@ -387,7 +391,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2020/09/08">
         <td>2020/09/09</td>
         <td>GP09</td>
         <td><img src="icons/gp09.png" class="dlc-icon" alt=""></td>
@@ -398,7 +402,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2021/06/01">
         <td>2021/06/02</td>
         <td>GP10</td>
         <td><img src="icons/gp10.png" class="dlc-icon" alt=""></td>
@@ -409,7 +413,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2022/02/23">
         <td>2022/02/24</td>
         <td>GP11</td>
         <td><img src="icons/gp11.png" class="dlc-icon" alt=""></td>
@@ -420,7 +424,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-gp">
+      <tr class="type-gp" data-release-ea="2022/06/17">
         <td>2022/06/17</td>
         <td>GP12</td>
         <td><img src="icons/gp12.png" class="dlc-icon" alt=""></td>
@@ -431,7 +435,7 @@
         <td>狼人</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2015/05/19">
         <td>2015/05/20</td>
         <td>SP01</td>
         <td><img src="icons/sp01.png" class="dlc-icon" alt=""></td>
@@ -442,7 +446,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2015/06/16">
         <td>2015/06/17</td>
         <td>SP02</td>
         <td><img src="icons/sp02.png" class="dlc-icon" alt=""></td>
@@ -453,7 +457,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2015/08/11">
         <td>2015/08/12</td>
         <td>SP03</td>
         <td><img src="icons/sp03.png" class="dlc-icon" alt=""></td>
@@ -464,7 +468,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2015/09/29">
         <td>2015/09/30</td>
         <td>SP04</td>
         <td><img src="icons/sp04.png" class="dlc-icon" alt=""></td>
@@ -475,7 +479,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2016/01/12">
         <td>2016/01/13</td>
         <td>SP05</td>
         <td><img src="icons/sp05.png" class="dlc-icon" alt=""></td>
@@ -486,7 +490,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2016/02/09">
         <td>2016/02/10</td>
         <td>SP06</td>
         <td><img src="icons/sp06.png" class="dlc-icon" alt=""></td>
@@ -497,7 +501,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2016/06/28">
         <td>2016/06/29</td>
         <td>SP07</td>
         <td><img src="icons/sp07.png" class="dlc-icon" alt=""></td>
@@ -508,7 +512,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2016/07/19">
         <td>2016/07/20</td>
         <td>SP08</td>
         <td><img src="icons/sp08.png" class="dlc-icon" alt=""></td>
@@ -519,7 +523,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2016/12/06">
         <td>2016/12/07</td>
         <td>SP09</td>
         <td><img src="icons/sp09.png" class="dlc-icon" alt=""></td>
@@ -530,7 +534,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2017/03/29">
         <td>2017/03/30</td>
         <td>SP10</td>
         <td><img src="icons/sp10.png" class="dlc-icon" alt=""></td>
@@ -541,7 +545,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2017/06/20">
         <td>2017/06/21</td>
         <td>SP11</td>
         <td><img src="icons/sp11.png" class="dlc-icon" alt=""></td>
@@ -552,7 +556,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2017/08/24">
         <td>2017/08/25</td>
         <td>SP12</td>
         <td><img src="icons/sp12.png" class="dlc-icon" alt=""></td>
@@ -563,7 +567,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2018/01/16">
         <td>2018/01/17</td>
         <td>SP13</td>
         <td><img src="icons/sp13.png" class="dlc-icon" alt=""></td>
@@ -574,7 +578,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2018/03/13">
         <td>2018/03/14</td>
         <td>SP14</td>
         <td><img src="icons/sp14.png" class="dlc-icon" alt=""></td>
@@ -585,7 +589,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2019/08/13">
         <td>2019/08/14</td>
         <td>SP15</td>
         <td><img src="icons/sp15.png" class="dlc-icon" alt=""></td>
@@ -596,7 +600,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2020/01/21">
         <td>2020/01/22</td>
         <td>SP16</td>
         <td><img src="icons/sp16.png" class="dlc-icon" alt=""></td>
@@ -607,7 +611,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2020/07/28">
         <td>2020/07/29</td>
         <td>SP17</td>
         <td><img src="icons/sp17.png" class="dlc-icon" alt=""></td>
@@ -618,7 +622,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2021/01/26">
         <td>2021/01/27</td>
         <td>SP18</td>
         <td><img src="icons/sp18.png" class="dlc-icon" alt=""></td>
@@ -629,7 +633,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2026/07/28">
         <td>2026/07/29</td>
         <td>SP87</td>
         <td><img src="icons/sp87.png" class="dlc-icon" alt=""></td>
@@ -640,7 +644,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/03/02">
         <td>2021/03/03</td>
         <td>SP20</td>
         <td><img src="icons/sp20.png" class="dlc-icon" alt=""></td>
@@ -651,7 +655,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/03/02">
         <td>2021/03/03</td>
         <td>SP21</td>
         <td><img src="icons/sp21.png" class="dlc-icon" alt=""></td>
@@ -662,7 +666,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/03/02">
         <td>2021/03/03</td>
         <td>SP22</td>
         <td><img src="icons/sp22.png" class="dlc-icon" alt=""></td>
@@ -673,7 +677,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/05/18">
         <td>2021/05/19</td>
         <td>SP23</td>
         <td><img src="icons/sp23.png" class="dlc-icon" alt=""></td>
@@ -684,7 +688,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/10/05">
         <td>2021/10/06</td>
         <td>SP24</td>
         <td><img src="icons/sp24.png" class="dlc-icon" alt=""></td>
@@ -695,7 +699,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/08/26">
         <td>2021/08/27</td>
         <td>SP25</td>
         <td><img src="icons/sp25.png" class="dlc-icon" alt=""></td>
@@ -706,7 +710,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/10/05">
         <td>2021/10/06</td>
         <td>SP26</td>
         <td><img src="icons/sp26.png" class="dlc-icon" alt=""></td>
@@ -717,7 +721,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/12/02">
         <td>2021/12/03</td>
         <td>SP28</td>
         <td><img src="icons/sp28.png" class="dlc-icon" alt=""></td>
@@ -728,7 +732,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2021/11/09">
         <td>2021/11/10</td>
         <td>SP29</td>
         <td><img src="icons/sp29.png" class="dlc-icon" alt=""></td>
@@ -739,7 +743,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/02/03">
         <td>2022/02/04</td>
         <td>SP30</td>
         <td><img src="icons/sp30.png" class="dlc-icon" alt=""></td>
@@ -750,7 +754,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/03/21">
         <td>2022/03/22</td>
         <td>SP31</td>
         <td><img src="icons/sp31.png" class="dlc-icon" alt=""></td>
@@ -761,7 +765,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/05/26">
         <td>2022/05/27</td>
         <td>SP32</td>
         <td><img src="icons/sp32.png" class="dlc-icon" alt=""></td>
@@ -772,7 +776,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/05/26">
         <td>2022/05/27</td>
         <td>SP33</td>
         <td><img src="icons/sp33.png" class="dlc-icon" alt=""></td>
@@ -783,7 +787,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/09/01">
         <td>2022/09/02</td>
         <td>SP34</td>
         <td><img src="icons/sp34.png" class="dlc-icon" alt=""></td>
@@ -794,7 +798,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/09/14">
         <td>2022/09/14</td>
         <td>SP35</td>
         <td><img src="icons/sp35.png" class="dlc-icon" alt=""></td>
@@ -805,7 +809,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/11/10">
         <td>2022/11/11</td>
         <td>SP36</td>
         <td><img src="icons/sp36.png" class="dlc-icon" alt=""></td>
@@ -816,7 +820,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2022/11/10">
         <td>2022/11/11</td>
         <td>SP37</td>
         <td><img src="icons/sp37.png" class="dlc-icon" alt=""></td>
@@ -827,7 +831,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/01/19">
         <td>2023/01/20</td>
         <td>SP38</td>
         <td><img src="icons/sp38.png" class="dlc-icon" alt=""></td>
@@ -838,7 +842,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/01/19">
         <td>2023/01/20</td>
         <td>SP39</td>
         <td><img src="icons/sp39.png" class="dlc-icon" alt=""></td>
@@ -849,7 +853,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/04/20">
         <td>2023/04/21</td>
         <td>SP40</td>
         <td><img src="icons/sp40.png" class="dlc-icon" alt=""></td>
@@ -860,7 +864,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/04/20">
         <td>2023/04/21</td>
         <td>SP41</td>
         <td><img src="icons/sp41.png" class="dlc-icon" alt=""></td>
@@ -871,7 +875,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/06/01">
         <td>2023/06/02</td>
         <td>SP42</td>
         <td><img src="icons/sp42.png" class="dlc-icon" alt=""></td>
@@ -882,7 +886,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/06/01">
         <td>2023/06/02</td>
         <td>SP43</td>
         <td><img src="icons/sp43.png" class="dlc-icon" alt=""></td>
@@ -893,7 +897,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/09/07">
         <td>2023/09/08</td>
         <td>SP44</td>
         <td><img src="icons/sp44.png" class="dlc-icon" alt=""></td>
@@ -904,7 +908,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2023/09/07">
         <td>2023/09/08</td>
         <td>SP45</td>
         <td><img src="icons/sp45.png" class="dlc-icon" alt=""></td>
@@ -915,7 +919,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2023/09/28">
         <td>2023/09/29</td>
         <td>SP46</td>
         <td><img src="icons/sp46.png" class="dlc-icon" alt=""></td>
@@ -926,7 +930,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/01/18">
         <td>2024/01/19</td>
         <td>SP47</td>
         <td><img src="icons/sp47.png" class="dlc-icon" alt=""></td>
@@ -937,7 +941,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/01/18">
         <td>2024/01/19</td>
         <td>SP48</td>
         <td><img src="icons/sp48.png" class="dlc-icon" alt=""></td>
@@ -948,7 +952,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-sp">
+      <tr class="type-sp" data-release-ea="2024/02/29">
         <td>2024/03/01</td>
         <td>SP49</td>
         <td><img src="icons/sp49.png" class="dlc-icon" alt=""></td>
@@ -959,7 +963,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/04/18">
         <td>2024/04/19</td>
         <td>SP50</td>
         <td><img src="icons/sp50.png" class="dlc-icon" alt=""></td>
@@ -970,7 +974,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/04/18">
         <td>2024/04/19</td>
         <td>SP51</td>
         <td><img src="icons/sp51.png" class="dlc-icon" alt=""></td>
@@ -981,7 +985,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/05/30">
         <td>2024/05/31</td>
         <td>SP52</td>
         <td><img src="icons/sp52.png" class="dlc-icon" alt=""></td>
@@ -992,7 +996,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/05/30">
         <td>2024/05/31</td>
         <td>SP53</td>
         <td><img src="icons/sp53.png" class="dlc-icon" alt=""></td>
@@ -1003,7 +1007,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/09/19">
         <td>2024/09/20</td>
         <td>SP54</td>
         <td><img src="icons/sp54.png" class="dlc-icon" alt=""></td>
@@ -1014,7 +1018,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/09/19">
         <td>2024/09/20</td>
         <td>SP55</td>
         <td><img src="icons/sp55.png" class="dlc-icon" alt=""></td>
@@ -1025,7 +1029,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/11/14">
         <td>2024/11/15</td>
         <td>SP56</td>
         <td><img src="icons/sp56.png" class="dlc-icon" alt=""></td>
@@ -1036,7 +1040,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2024/11/14">
         <td>2024/11/15</td>
         <td>SP57</td>
         <td><img src="icons/sp57.png" class="dlc-icon" alt=""></td>
@@ -1047,7 +1051,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/01/16">
         <td>2025/01/17</td>
         <td>SP58</td>
         <td><img src="icons/sp58.png" class="dlc-icon" alt=""></td>
@@ -1058,7 +1062,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/01/16">
         <td>2025/01/17</td>
         <td>SP59</td>
         <td><img src="icons/sp59.png" class="dlc-icon" alt=""></td>
@@ -1069,7 +1073,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/01/16">
         <td>2025/01/17</td>
         <td>SP60</td>
         <td><img src="icons/sp60.png" class="dlc-icon" alt=""></td>
@@ -1080,7 +1084,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/01/30">
         <td>2025/01/31</td>
         <td>SP61</td>
         <td><img src="icons/sp61.png" class="dlc-icon" alt=""></td>
@@ -1091,7 +1095,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/01/30">
         <td>2025/01/31</td>
         <td>SP62</td>
         <td><img src="icons/sp62.png" class="dlc-icon" alt=""></td>
@@ -1102,7 +1106,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/04/10">
         <td>2025/04/11</td>
         <td>SP63</td>
         <td><img src="icons/sp63.png" class="dlc-icon" alt=""></td>
@@ -1113,7 +1117,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/04/10">
         <td>2025/04/11</td>
         <td>SP64</td>
         <td><img src="icons/sp64.png" class="dlc-icon" alt=""></td>
@@ -1124,7 +1128,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/05/01">
         <td>2025/05/02</td>
         <td>SP65</td>
         <td><img src="icons/sp65.png" class="dlc-icon" alt=""></td>
@@ -1135,7 +1139,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/05/01">
         <td>2025/05/02</td>
         <td>SP66</td>
         <td><img src="icons/sp66.png" class="dlc-icon" alt=""></td>
@@ -1146,7 +1150,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/05/01">
         <td>2025/05/02</td>
         <td>SP67</td>
         <td><img src="icons/sp67.png" class="dlc-icon" alt=""></td>
@@ -1157,7 +1161,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/12/04">
         <td>2025/12/05</td>
         <td>SP68</td>
         <td><img src="icons/sp68.png" class="dlc-icon" alt=""></td>
@@ -1168,7 +1172,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/10/09">
         <td>2025/10/10</td>
         <td>SP69</td>
         <td><img src="icons/sp69.png" class="dlc-icon" alt=""></td>
@@ -1179,7 +1183,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/12/04">
         <td>2025/12/05</td>
         <td>SP70</td>
         <td><img src="icons/sp70.png" class="dlc-icon" alt=""></td>
@@ -1190,7 +1194,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/08/21">
         <td>2025/08/22</td>
         <td>SP71</td>
         <td><img src="icons/sp71.png" class="dlc-icon" alt=""></td>
@@ -1201,7 +1205,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/08/21">
         <td>2025/08/22</td>
         <td>SP72</td>
         <td><img src="icons/sp72.png" class="dlc-icon" alt=""></td>
@@ -1212,7 +1216,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/11/13">
         <td>2025/11/14</td>
         <td>SP73</td>
         <td><img src="icons/sp73.png" class="dlc-icon" alt=""></td>
@@ -1223,7 +1227,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/11/13">
         <td>2025/11/14</td>
         <td>SP74</td>
         <td><img src="icons/sp74.png" class="dlc-icon" alt=""></td>
@@ -1234,7 +1238,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/02/26">
         <td>2026/02/27</td>
         <td>SP75</td>
         <td><img src="icons/sp75.png" class="dlc-icon" alt=""></td>
@@ -1245,7 +1249,7 @@
         <td>-</td>
     </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/02/12">
         <td>2026/02/13</td>
         <td>SP76</td>
         <td><img src="icons/sp76.png" class="dlc-icon" alt=""></td>
@@ -1256,7 +1260,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/02/12">
         <td>2026/02/13</td>
         <td>SP77</td>
         <td><img src="icons/sp77.png" class="dlc-icon" alt=""></td>
@@ -1267,7 +1271,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/05/15">
         <td>2026/05/15</td>
         <td>SP78</td>
         <td><img src="icons/sp78.png" class="dlc-icon" alt=""></td>
@@ -1278,7 +1282,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/05/15">
         <td>2026/05/15</td>
         <td>SP79</td>
         <td><img src="icons/sp79.png" class="dlc-icon" alt=""></td>
@@ -1289,7 +1293,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/07/23">
         <td>2026/07/24</td>
         <td>SP80</td>
         <td><img src="icons/sp80.png" class="dlc-icon" alt=""></td>
@@ -1300,7 +1304,7 @@
         <td>-</td>
       </tr>
       
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2025/12/11">
         <td>2025/12/12</td>
         <td>SP81</td>
         <td><img src="icons/sp81.png" class="dlc-icon" alt=""></td>
@@ -1311,7 +1315,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/02/26">
         <td>2026/02/27</td>
         <td>SP82</td>
         <td><img src="icons/sp82.png" class="dlc-icon" alt=""></td>
@@ -1322,7 +1326,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/08/27">
         <td>2026/08/28</td>
         <td>SP83</td>
         <td><img src="icons/sp83.png" class="dlc-icon" alt=""></td>
@@ -1333,7 +1337,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/08/27">
         <td>2026/08/28</td>
         <td>SP84</td>
         <td><img src="icons/sp84.png" class="dlc-icon" alt=""></td>
@@ -1344,7 +1348,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/12/03">
         <td>2026/12/04</td>
         <td>SP85</td>
         <td></td>
@@ -1355,7 +1359,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-kit">
+      <tr class="type-kit" data-release-ea="2026/12/03">
         <td>2026/12/04</td>
         <td>SP86</td>
         <td></td>
@@ -1366,7 +1370,7 @@
         <td>-</td>
       </tr>
 
-      <tr class="type-fp">
+      <tr class="type-fp" data-release-ea="2014/12/16">
         <td>2014/12/16</td>
         <td>FP01</td>
         <td><img src="icons/FP01.png" class="dlc-icon" alt=""></td>
