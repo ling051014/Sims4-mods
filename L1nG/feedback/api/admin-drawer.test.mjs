@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261212-admin-detail-r2/);
-  assert.match(html,/admin\.js\?v=20261212-admin-detail-r2/);
+  assert.match(html,/admin\.css\?v=20261212-admin-info-r3/);
+  assert.match(html,/admin\.js\?v=20261212-admin-info-r3/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -56,7 +56,7 @@ test('Feedback kind and reply state are plain text in the header, never a chat h
  const js=read('admin.js'),css=read('admin.css'),shared=read('feedback.css');
  assert.ok(!js.includes('detail-thread-title'));
  assert.ok(!shared.includes('.detail-thread-title'));
- assert.match(css,/\.admin-only \.detail-body \.conversation-stack\{margin:0 0 25px\}/);
+ assert.match(css,/\.admin-only \.detail-body \.conversation-stack\{margin:0\}/);
  const rule=css.match(/\.admin-only \.detail-head \.detail-feedback-kind\{([^}]+)\}/)?.[1];
  assert.ok(rule&&!/background|border|padding/.test(rule));
  const begin=js.indexOf('  function updateDetailTags('),end=js.indexOf('  function populateDetail(',begin);
@@ -77,4 +77,52 @@ test('Feedback kind and reply state are plain text in the header, never a chat h
    assert.equal(children[3].cls,'detail-feedback-kind');
    assert.equal(children[3].value,expected);
  }
+});
+
+test('Feedback information is moved out of chat to a borderless, positioned popover',()=>{
+ const html=read('admin.html'),css=read('admin.css'),js=read('admin.js');
+ assert.match(html,/<button[^>]*aria-expanded="false"[^>]*aria-controls="detail-info"[^>]*id="detail-info-toggle"[^>]*disabled>[\s\S]*?<use href="#ico-info">/);
+ assert.ok(html.indexOf('id="detail-info-toggle"')<html.indexOf('id="detail-close"'));
+ assert.match(html,/<section class="detail-info-popover" id="detail-info"[^>]*hidden>[\s\S]*?<dl id="detail-info-fields"><\/dl>[\s\S]*?<\/section>\s*<div class="detail-body"/);
+ const trigger=css.match(/\.admin-only \.detail-info-trigger\{([^}]+)\}/)?.[1];
+ const panel=css.match(/\.admin-only \.detail-info-popover\{([^}]+)\}/)?.[1];
+ assert.ok(trigger&&panel);
+ assert.match(trigger,/border:0/);
+ assert.match(trigger,/background:transparent/);
+ assert.match(panel,/position:absolute/);
+ assert.match(panel,/border:0/);
+ assert.match(panel,/overflow:auto/);
+ assert.ok(!css.includes('.detail-body .divider'));
+ const populate=js.slice(js.indexOf('  function populateDetail('),js.indexOf('  async function openDetail('));
+ assert.ok(populate.includes('renderDetailInfo(item)'));
+ assert.ok(!populate.includes('body.append(details)')&&!populate.includes("'divider'"));
+ assert.match(js,/current=item;updateDetailTags\(item\);renderDetailInfo\(item\)/);
+ assert.match(js,/else if \(!\$\('detail-info'\)\.hidden\) setDetailInfoOpen\(false,true\);/);
+ assert.match(js,/!panel\.contains\(event\.target\)&&!toggle\.contains\(event\.target\)/);
+ const select=readFileSync(new URL('../../../site-user-select.css',import.meta.url),'utf8');
+ assert.match(select,/\.admin-only #detail-info-fields dd,/);
+});
+
+test('Information toggle and all seven original metadata fields preserve their behavior',()=>{
+ const js=read('admin.js');
+ const begin=js.indexOf('  function setDetailInfoOpen('),end=js.indexOf('  function updateDetailTags(',begin);
+ const fields=[],panel={hidden:true},attrs={};
+ let focused=false;
+ const toggle={disabled:true,setAttribute:(k,v)=>{attrs[k]=v;},focus:opts=>{focused=opts.preventScroll;}};
+ const details={replaceChildren:()=>{fields.length=0;}};
+ const ctx={$:id=>({'detail-info':panel,'detail-info-toggle':toggle,'detail-info-fields':details}[id]),addField:(_,name,value)=>{if(value!==null&&value!==undefined&&value!=='')fields.push([name,value]);},dateText:v=>v};
+ const api=runInNewContext(js.slice(begin,end)+'\n({setDetailInfoOpen,renderDetailInfo})',ctx);
+ api.setDetailInfoOpen(true);
+ assert.equal(panel.hidden,true);
+ const item={id:'LNG-TEST',source:'RealDate',target:'mod',createdAt:'2026/12/10',version:'v0.7 Beta',gameVersion:'1.130.84.1020',contact:{method:'email',value:'player@example.test'}};
+ api.renderDetailInfo(item);
+ assert.equal(toggle.disabled,false);
+ assert.equal(JSON.stringify(fields.map(f=>f[0])),JSON.stringify(['回饋編號','相關網站','問題分類','提交時間','模組版本','遊戲版本','提交方式']));
+ assert.equal(fields[6][1],'電子郵件：player@example.test');
+ api.setDetailInfoOpen(true);
+ assert.equal(panel.hidden,false);assert.equal(attrs['aria-expanded'],'true');
+ api.setDetailInfoOpen(false,true);
+ assert.equal(panel.hidden,true);assert.equal(attrs['aria-expanded'],'false');assert.equal(focused,true);
+ api.renderDetailInfo({...item,contact:null,gameVersion:''});
+ assert.equal(fields.length,6);assert.equal(fields[5][1],'未留聯絡方式');
 });

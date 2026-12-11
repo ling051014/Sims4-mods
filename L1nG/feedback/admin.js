@@ -352,7 +352,7 @@
       const attachments=item.attachments||[];
       renderMessage(stack,'player',item.message,item.createdAt,attachments.filter(f=>f.replyId==null),detailRequest);
       for(const msg of item.messages||[])renderMessage(stack,msg.author,msg.body,msg.created_at||msg.createdAt,attachments.filter(f=>f.replyId===msg.id),detailRequest);
-      root.scrollTop=scroll;current=item;updateDetailTags(item);
+      root.scrollTop=scroll;current=item;updateDetailTags(item);renderDetailInfo(item);
       $('detail-status').value=item.status;window.L1nGRefreshSelect?.($('detail-status'));
     }catch(_){/* keep prior conversation and unsent reply */}
     finally{detailBusy=false;}
@@ -423,6 +423,28 @@
     message.append(el('span','conversation-time',dateText(date)));
     root.appendChild(message);
   }
+  function setDetailInfoOpen(open, restoreFocus=false){
+    const toggle=$('detail-info-toggle'),panel=$('detail-info');
+    if(open&&toggle.disabled)return;
+    if(panel.hidden===!open)return;
+    panel.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(!open&&restoreFocus)toggle.focus({preventScroll:true});
+  }
+  function renderDetailInfo(item){
+    const details=$('detail-info-fields');
+    details.replaceChildren();
+    addField(details,'回饋編號',item.id);
+    addField(details,'相關網站',item.source || item.site);
+    addField(details,'問題分類',item.target);
+    addField(details,'提交時間',dateText(item.createdAt));
+    addField(details,'模組版本',item.version);
+    addField(details,'遊戲版本',item.gameVersion);
+    addField(details,'提交方式',item.contact
+      ? (item.contact.method === 'email' ? '電子郵件：' : 'Discord：') + item.contact.value
+      : '未留聯絡方式');
+    $('detail-info-toggle').disabled=false;
+  }
   function updateDetailTags(item){
     const tags=$('detail-head-tags');if(!tags)return;tags.replaceChildren();
     const typeName = item.followUp === 'conversation' ? '匿名對話' : '單次回饋';
@@ -458,19 +480,7 @@
     }
     body.append(stack);
 
-    body.append(el('div','divider'));
-    body.append(el('span','tiny-label','回饋資訊'));
-    const details = document.createElement('dl');
-    addField(details,'回饋編號',item.id);
-    addField(details,'相關網站',item.source || item.site);
-    addField(details,'問題分類',item.target);
-    addField(details,'提交時間',dateText(item.createdAt));
-    addField(details,'模組版本',item.version);
-    addField(details,'遊戲版本',item.gameVersion);
-    addField(details,'提交方式',item.contact
-      ? (item.contact.method === 'email' ? '電子郵件：' : 'Discord：') + item.contact.value
-      : '未留聯絡方式');
-    body.append(details);
+    renderDetailInfo(item);
 
     const compose = document.querySelector('.admin-reply-compose');
     const canReply = item.followUp === 'conversation' && !['done','spam'].includes(item.status);
@@ -485,6 +495,9 @@
     if(!$('detail-layer').classList.contains('open')){
       $('detail-title').textContent='回饋詳情';
       $('detail-head-tags').replaceChildren();
+      setDetailInfoOpen(false);
+      $('detail-info-toggle').disabled=true;
+      $('detail-info-fields').replaceChildren();
     }
     showDetailDrawer(id,opener);
     try {
@@ -500,6 +513,7 @@
     }finally{detailBusy=false;root.removeAttribute('aria-busy');}
   }
   function closeDetail() {
+    setDetailInfoOpen(false);
     detailRequest++;
     closeFullPreview(false);
     releasePreviews();
@@ -534,6 +548,11 @@
   // GA4 date filters are managed by the dedicated, live report module.
   $('settings-theme')?.addEventListener('click',activateTheme);
   $('detail-close')?.addEventListener('click',closeDetail);
+  $('detail-info-toggle').addEventListener('click',()=>setDetailInfoOpen($('detail-info').hidden));
+  document.addEventListener('click',event=>{
+    const panel=$('detail-info'),toggle=$('detail-info-toggle');
+    if(!panel.hidden&&!panel.contains(event.target)&&!toggle.contains(event.target))setDetailInfoOpen(false);
+  });
   $('admin-preview-close')?.addEventListener('click',()=>closeFullPreview());
   $('admin-attachment-preview')?.addEventListener('click',event=>{
     if (event.target === $('admin-attachment-preview')) closeFullPreview();
@@ -601,6 +620,7 @@
     if (event.key !== 'Escape') return;
     if ($('confirm-layer')?.classList.contains('open')) $('cancel-delete')?.click();
     else if (!$('admin-attachment-preview')?.hidden) closeFullPreview();
+    else if (!$('detail-info').hidden) setDetailInfoOpen(false,true);
     else if ($('detail-layer')?.classList.contains('open')) closeDetail();
   });
   if (idList.includes(initialView.filterStatus)) filterStatus = initialView.filterStatus;
