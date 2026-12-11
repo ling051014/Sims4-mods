@@ -1,4 +1,9 @@
 /* 管理中心獨立頁：訪客回饋元素不會載入 */
+/* 管理中心獨立捲軸：沿用 A 款細線，使用本頁主題邊框色；保留刻意隱藏的捲軸。 */
+:where(html.admin-document,html.admin-document *){scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+:where(html.admin-document,html.admin-document *)::-webkit-scrollbar{width:6px;height:6px}
+:where(html.admin-document,html.admin-document *)::-webkit-scrollbar-track{background:transparent}
+:where(html.admin-document,html.admin-document *)::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
 body.admin-only{width:100%;min-height:100dvh}
 @media(min-width:981px){body.admin-only{height:100dvh;overflow:hidden}}
 .admin-only .admin-app{min-height:100dvh;height:100dvh}
@@ -51,7 +56,7 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .detail-description{font-size:13px;line-height:1.95;color:var(--muted);overflow-wrap:anywhere}
 .admin-only .detail-body .divider{border-top:1px solid var(--stroke);margin:27px 0 23px}
 .admin-only .detail-file-info{flex:1;min-width:0}
-.admin-only .detail-body .conversation-stack{margin:20px 0 25px}
+.admin-only .detail-body .conversation-stack{margin:0 0 25px}
 .admin-only .admin-reply-compose[hidden]{display:none}
 .admin-only .detail-panel{
   min-height:0;
@@ -123,7 +128,8 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .feedback-sync-status{margin:0 0 9px;color:var(--muted);font-size:11px}
 .admin-only .feedback-sync-status:empty{display:none}
 .admin-only .detail-head>div:first-child{flex:1;min-width:0}
-.admin-only .detail-head .detail-meta{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.admin-only .detail-head .detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.admin-only .detail-head .detail-feedback-kind{color:var(--muted);font-size:11px;line-height:1.6}
 .admin-only .detail-head h2{overflow-wrap:anywhere;max-height:2.6em;overflow:hidden}
 .admin-only .detail-foot{justify-content:space-between;padding:11px 20px;gap:9px}
 .admin-only .detail-status-actions{display:flex;align-items:center;gap:8px;min-width:0}
@@ -236,7 +242,6 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .overview-chart{flex-direction:column;align-items:stretch;justify-content:center}
 .admin-only .ga-chart-scroll{
   width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:thin;scrollbar-color:var(--primary-line) transparent;
   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain
 }
 .admin-only .ga-chart-scroll svg{
