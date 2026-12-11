@@ -4,6 +4,14 @@
   window.L1nGRealDateRouterActive = true;
   const script = document.currentScript;
   const base = new URL('./', script.src);
+  const assetVersion = new URL(script.src).searchParams.get('v') || '20261212-feedback-sync-r3';
+  const isPreview = /^(raw|rawcdn)\.githack\.com$/i.test(base.hostname);
+  function pageRequest(target) {
+    const url = new URL(target, base);
+    url.hash = '';
+    if (isPreview) url.searchParams.set('v', assetVersion);
+    return url;
+  }
   const pages = new Set([
     'index.html', 'gameplay.html', 'download.html', 'compatibility.html',
     'changelog.html', 'roadmap.html', 'faq.html', 'feedback.html'
@@ -33,7 +41,7 @@
     if (document.getElementById('siteHeader')) return;
     const slot = document.querySelector('[data-realdate-header-slot]');
     if (!slot) throw new Error('RealDate shared header slot not found');
-    const response = await fetch(new URL('index.html', base), { credentials: 'same-origin' });
+    const response = await fetch(pageRequest('index.html'), { credentials: 'same-origin' });
     if (!response.ok) throw new Error('RealDate shared header unavailable: ' + response.status);
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const source = doc.querySelector('header#siteHeader');
@@ -55,18 +63,19 @@
     };
     if (window[globals[name]]) return Promise.resolve();
     const url = new URL(name === 'realdate-select-ui.js' ? name : '../feedback/' + name, base);
-    url.searchParams.set('v', (name === 'feedback-i18n.js' || name === 'realdate-feedback-live.js') ? '20261211-rd-contact-r2' : (name === 'realdate-select-ui.js' ? '20261115-version-placeholder-r3' : '20261115-shell-r1'));
+    url.searchParams.set('v', assetVersion);
     if (loadedScripts.has(name)) return loadedScripts.get(name);
     const promise = new Promise((resolve, reject) => {
       const node = document.createElement('script');
       node.src = url.href;
       node.async = false;
-      node.onload = resolve;
-      node.onerror = () => reject(new Error('Missing RealDate feedback script: ' + name));
+      node.onload = () => window[globals[name]] ? resolve() : reject(new Error('Uninitialized RealDate feedback script: ' + name));
+      node.onerror = () => { node.remove(); reject(new Error('Missing RealDate feedback script: ' + name)); };
       document.head.appendChild(node);
     });
-    loadedScripts.set(name, promise);
-    return promise;
+    const retryable = promise.catch(error => { loadedScripts.delete(name); throw error; });
+    loadedScripts.set(name, retryable);
+    return retryable;
   }
   async function feedbackReady() {
     const scripts = [
@@ -138,7 +147,7 @@
     const oldMain = document.querySelector('main');
     oldMain?.setAttribute('aria-busy', 'true');
     try {
-      const response = await fetch(url.href, {
+      const response = await fetch(pageRequest(url.href), {
         credentials: 'same-origin',
         headers: { 'Accept': 'text/html' },
         signal: controller.signal
