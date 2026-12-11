@@ -10335,3 +10335,7 @@ html[lang="en"]
     background: var(--nav-dropdown-bg);
     color: var(--text-secondary);
 }
+
+/* 與重構分支一致的回饋方式及通知區塊間距。 */
+.genealogy-feedback-panel #genealogyFeedbackContactSection{padding-top:0}
+.genealogy-feedback-panel .genealogy-feedback-section:has(+ #genealogyFeedbackContactSection:not([hidden])){padding-bottom:16px}

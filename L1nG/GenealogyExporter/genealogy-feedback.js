@@ -554,7 +554,13 @@ document.addEventListener('DOMContentLoaded', () => {
       {pending:'等待電子郵件驗證',verified:'電子郵件已驗證',disabled:'Email 回覆通知已關閉',unavailable:'驗證信未能寄送',instruction:'請前往信箱點擊驗證連結，完成後即可接收管理員回覆通知。',active:'管理員回覆時，將透過 Email 通知你。',error:'目前無法寄送驗證信，但仍可使用私人憑證查看回覆。',resend:'重新寄送驗證信'};
   }
   function updateEmailOption(){
-    const allowed=form.elements.genealogyFeedbackFollowUp.value==='conversation' && contactMethod.value==='email' && !!contactValue.closest('details')?.open;
+    const conversation=form.elements.genealogyFeedbackFollowUp.value==='conversation';
+    const section=$('genealogyFeedbackContactSection');
+    section.hidden=!conversation;
+    section.style.display=conversation?'':'none';
+    const allowed=conversation && !!contactValue.closest('details')?.open;
+    contactValue.disabled=!allowed;
+    if(!allowed){contactValue.classList.remove('genealogy-feedback-invalid');$('genealogyFeedbackContactError').hidden=true;}
     emailOption.hidden=!allowed;emailHint.hidden=!allowed;
     if(!allowed)emailCheckbox.checked=false;
   }
@@ -631,7 +637,13 @@ document.addEventListener('DOMContentLoaded', () => {
       (versionField.closest('.ui-single-select')?.querySelector('.ui-single-select-trigger') || versionField).focus({ preventScroll: true });
       return;
     }
-    const contact = contactValue.value.trim();
+    const contact = !contactValue.disabled && emailCheckbox.checked ? contactValue.value.trim() : '';
+    if (!contactValue.disabled && emailCheckbox.checked && !contact) {
+      contactValue.classList.add('genealogy-feedback-invalid');
+      $('genealogyFeedbackContactError').hidden=false;
+      contactValue.focus({preventScroll:true});
+      return;
+    }
     if (!core.checkContact(contactMethod.value, contact)) {
       contactValue.classList.add('genealogy-feedback-invalid');
       $('genealogyFeedbackContactError').hidden=false;
@@ -680,6 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       verification?.reset();
       if (verification) setVerificationState('ready', '');
       form.reset();
+      updateEmailOption();
       versionField.selectedIndex = -1;
       window.L1nGGenealogyUIController?.refreshControl?.(versionField);
       attached.splice(0, attached.length);
