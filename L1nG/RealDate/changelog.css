@@ -12,7 +12,7 @@
     /* 項目間距 */ gap: 3px;
 }
 
-.changelog-current-release span {
+.changelog-current-release > div > span {
     /* 淡化文字 */ color: var(--text-soft);
     /* 字體大小 */ font-size: 11px;
     /* 字距 */ letter-spacing: 1px;
