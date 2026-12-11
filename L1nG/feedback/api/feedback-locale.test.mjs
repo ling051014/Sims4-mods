@@ -1,6 +1,7 @@
 // Offline multilingual regression for public site UI; intentionally excludes the mods catalog.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {runInNewContext} from 'node:vm';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const bilingual=[
@@ -50,4 +51,31 @@ test('Both opt-ins space their text; only Family Tree uses the existing themed c
  assert.match(gen,/\.genealogy-feedback-email-option \.genealogy-feedback-optional\{margin-inline-start:\.85em\}/);
  assert.match(gen,/\.genealogy-feedback-email-option input\[type="checkbox"\]:checked/);
  assert.doesNotMatch(rd,/\.feedback-email-option input\[type="checkbox"\]:checked/);
+});
+
+test('Both feedback forms use matching English placeholders and the same Traditional Chinese reply',()=>{
+ const genealogy=read('GenealogyExporter/genealogy.html');
+ const realdate=read('RealDate/feedback.html');
+ const en=JSON.parse(read('GenealogyExporter/locales/en.json')).messages;
+ const window={};
+ runInNewContext(read('feedback/feedback-i18n.js'),{window,document:{readyState:'loading',addEventListener(){}}});
+ const translate=window.L1nGFeedbackI18n.translateFor;
+ const placeholder=(html,id)=>{
+   const tag=html.match(new RegExp('<textarea\\b[^>]*\\bid="'+id+'"[^>]*>'))?.[0];
+   const value=tag?.match(/placeholder="([^"]+)"/)?.[1];
+   assert.ok(value,id+' is missing its placeholder');
+   return value;
+ };
+ for(const [genealogyId,realdateId,expected] of [
+   ['genealogyFeedbackMessage','message-field','Describe what happened, the steps to reproduce it, or your suggestion…'],
+   ['genealogyFeedbackReply','visitor-reply','Add details, reply, or explain the outcome…'],
+   ['genealogyFeedbackReceipt','restore-token','Paste your full private receipt']
+ ]){
+   const source=placeholder(genealogy,genealogyId);
+   const rdSource=placeholder(realdate,realdateId);
+   assert.equal(en[source],expected);
+   assert.equal(translate(rdSource,'en'),expected);
+   assert.equal(translate(rdSource,'zh-Hant'),rdSource);
+   if(realdateId!=='restore-token')assert.equal(rdSource,source);
+ }
 });
