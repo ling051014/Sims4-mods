@@ -157,7 +157,12 @@
   $('contact-method')?.addEventListener('change',()=>{$('contact-value').type=$('contact-method').value==='email'?'email':'text';});
   const emailOption=$('rd-email-option'),emailCheckbox=$('rd-email-notify'),emailHint=$('rd-email-hint');
   function updateEmailOption(){
-    const allowed=$('reply-thread')?.checked && $('contact-option')?.open && $('contact-method')?.value==='email';
+    const conversation=!!$('reply-thread')?.checked;
+    const section=$('rd-contact-section'), input=$('contact-value');
+    section.hidden=!conversation;section.style.display=conversation?'':'none';
+    const allowed=conversation && !!$('contact-option')?.open;
+    input.disabled=!allowed;
+    if(!allowed){input.classList.remove('feedback-invalid');$('contact-error')?.classList.remove('visible');}
     emailOption.hidden=!allowed;emailHint.hidden=!allowed;
     if(!allowed)emailCheckbox.checked=false;
   }
@@ -288,7 +293,8 @@
     event.preventDefault();
     const message=$('message-field').value.trim();
     if(!core.checkMessage(message).valid){setError('回饋內容至少 10 字，最多 2000 字。');return;}
-    const contact= $('contact-option')?.open?$('contact-value').value.trim():'';
+    const contact= !$('contact-value').disabled && emailCheckbox.checked ? $('contact-value').value.trim() : '';
+    if(!$('contact-value').disabled && emailCheckbox.checked && !contact){setError('請輸入電子郵件地址。','contact');$('contact-value').focus({preventScroll:true});return;}
     const method=$('contact-method').value;
     if(!core.checkContact(method,contact)){setError('請確認聯絡方式格式。');return;}
     const token=verifier?.getToken();
@@ -517,7 +523,7 @@
   function newFeedback(){
     stopEmailStatus();renderEmailStatus("");
     stopThreadRefresh();clearRememberedThread();activeReceipt='';current=null;threadFingerprint='';
-    resetReceiptCopyState();form.reset();if(version){version.selectedIndex=-1;window.L1nGRefreshSelect?.(version);}files=[];displayFiles(files,$('file-list'));
+    resetReceiptCopyState();form.reset();updateEmailOption();if(version){version.selectedIndex=-1;window.L1nGRefreshSelect?.(version);}files=[];displayFiles(files,$('file-list'));
     category='bug';updateVersion();$('char-count').textContent='0 / 2000';
     verifier?.reset();show('form-main');setError('');
   }
