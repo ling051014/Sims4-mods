@@ -101,7 +101,7 @@ function loadDLCTable(containerId) {
     if (!container) return;
 
     // 抓取外部的 dlc-table.html
-    fetch('dlc-table.html?v=20261212-dlc-custom-date-menu-r1', { cache: 'no-cache' })
+    fetch('dlc-table.html?v=20261212-dlc-shared-dropdown-r1', { cache: 'no-cache' })
         .then(res => res.text()) // 轉為文字格式
         .then(html => {
             // 寫入 HTML
@@ -178,8 +178,10 @@ function closeDLCDateMenu() {
 function positionDLCDateMenu() {
     if (!dlcDateMenu || dlcDateMenu.hidden || !dlcDateTrigger) return;
     const rect = dlcDateTrigger.getBoundingClientRect();
-    const width = 130;
-    const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+    // 浮窗與觸發選單等寬，並隨視窗尺寸重新定位。
+    const width = rect.width;
+    dlcDateMenu.style.width = width + 'px';
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
     const below = window.innerHeight - rect.bottom >= 100 || rect.top < 100;
     dlcDateMenu.style.left = left + 'px';
     dlcDateMenu.style.top = (below ? rect.bottom + 5 : rect.top - dlcDateMenu.offsetHeight - 5) + 'px';
