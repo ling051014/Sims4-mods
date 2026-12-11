@@ -129,9 +129,6 @@ body.admin-only{width:100%;min-height:100dvh}
  .admin-only .detail-head,.admin-only .detail-foot,.admin-only .admin-reply-compose{min-width:0;width:100%}
  .admin-only .detail-file{box-sizing:border-box;min-width:0;max-width:100%;width:100%}
  .admin-only .detail-file-info{min-width:0;overflow-wrap:anywhere}
- .admin-only .admin-reply-actions{min-width:0}
- .admin-only .admin-reply-actions .hint{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
- .admin-only #admin-send{flex:0 0 auto;white-space:nowrap}
 }
 @media(max-width:600px){.admin-only .detail-foot{padding:10px 12px}.admin-only .detail-head{padding:17px}.admin-only .feedback-refresh-button{font-size:11px}}
 
@@ -162,6 +159,19 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .admin-reply-compose textarea{min-width:0;max-width:100%;width:100%}
 .admin-only .admin-reply-actions{display:flex;flex-wrap:wrap;min-width:0}
 .admin-only .admin-reply-actions .hint{flex:1 1 160px;min-width:0}
+@media(max-width:980px){
+ .admin-only .admin-reply-actions .hint{overflow-wrap:anywhere}
+ .admin-only #admin-send{flex:0 0 auto;white-space:nowrap}
+}
+@media(max-width:600px){
+ .admin-only .admin-reply-compose{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:8px;row-gap:8px;align-items:center}
+ .admin-only .admin-reply-compose > .field-label,.admin-only #admin-reply-error{grid-column:1 / -1}
+ .admin-only #admin-reply{grid-column:1;grid-row:2}
+ .admin-only .admin-reply-actions{display:contents}
+ .admin-only .admin-reply-actions .hint,.admin-only .admin-send-label{display:none}
+ .admin-only #admin-send{grid-column:2;grid-row:2;width:44px;height:44px;padding:0;gap:0;justify-self:center;align-self:center}
+ .admin-only #admin-send .i{width:20px;height:20px}
+}
 
 /* ===== 管理中心 / GA4 範圍與網站篩選 ===== */
 .admin-only #panel-analytics .analytics-filters{
