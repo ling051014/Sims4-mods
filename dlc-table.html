@@ -18,8 +18,6 @@
   <label><input type="checkbox" checked onclick="ctrlCol(6)"> 解鎖職業</label>
   <label><input type="checkbox" checked onclick="ctrlCol(7)"> 解鎖種族</label>
 </div>
-<p class="dlc-date-source-note" id="dlc-date-source-note" hidden>EA 發售日參考原始發售清單，部分早期項目尚待確認台灣與各平台實際解鎖時間。</p>
-
 <div class="table-container">
   <table id="map-master-table">
     <thead>
@@ -29,10 +27,10 @@
           <div class="sort-wrapper">
             <span>發行日期</span>
             <div class="sort-arrows"></div>
-            <select class="dlc-date-mode-select" aria-label="發行日期顯示基準" title="選擇台灣日期或 EA 發售日（參考）" onclick="event.stopPropagation()" onchange="switchDLCDateMode(this.value)">
-              <option value="tw">台灣</option>
-              <option value="ea">EA</option>
-            </select>
+            <button class="dlc-date-mode-trigger" type="button" aria-label="發售日期基準：台灣" aria-haspopup="listbox" aria-expanded="false" onclick="event.stopPropagation(); toggleDLCDateMenu(this)">
+              <span class="dlc-date-mode-label">台灣</span>
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </th>
         
