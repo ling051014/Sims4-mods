@@ -425,7 +425,15 @@
   }
   function updateDetailTags(item){
     const tags=$('detail-head-tags');if(!tags)return;tags.replaceChildren();
-    tags.append(el('span','status-badge '+item.status,label(item.status)),el('span','type-badge '+categoryBadgeClass(item.category),categoryLabel(item.category)),el('span','contact-tag '+(item.contact?'has-contact':'anonymous'),item.contact?'已留聯絡方式':'未留聯絡方式'));
+    const typeName = item.followUp === 'conversation' ? '匿名對話' : '單次回饋';
+    const stateName = replyLabel(item);
+    const kind = stateName === typeName ? typeName : typeName + ' · ' + stateName;
+    tags.append(
+      el('span','status-badge '+item.status,label(item.status)),
+      el('span','type-badge '+categoryBadgeClass(item.category),categoryLabel(item.category)),
+      el('span','contact-tag '+(item.contact?'has-contact':'anonymous'),item.contact?'已留聯絡方式':'未留聯絡方式'),
+      el('span','detail-feedback-kind',kind)
+    );
   }
   function populateDetail(item,requestId) {
     current = item;
@@ -440,12 +448,6 @@
     $('detail-status').value = item.status;window.L1nGRefreshSelect?.($('detail-status'));
     updateDetailTags(item);
 
-    const threadHeading = el('h3','detail-thread-title');
-    const typeName = item.followUp === 'conversation' ? '匿名對話' : '單次回饋';
-    const stateName = replyLabel(item);
-    threadHeading.append(document.createTextNode(typeName));
-    if(stateName !== typeName) threadHeading.append(el('span','reply-indicator',stateName));
-    body.append(threadHeading);
     const stack = el('div','conversation-stack');
     const files = item.attachments || [];
     renderMessage(stack,'player',item.message,item.createdAt,
@@ -480,6 +482,10 @@
     const requestId = ++detailRequest;detailBusy=true;
     const root=$('detail-body');root.replaceChildren();for(let i=0;i<3;i++)root.append(el('div','feedback-detail-skeleton'));
     root.setAttribute('aria-busy','true');
+    if(!$('detail-layer').classList.contains('open')){
+      $('detail-title').textContent='回饋詳情';
+      $('detail-head-tags').replaceChildren();
+    }
     showDetailDrawer(id,opener);
     try {
       const info = await api('/feedback/' + encodeURIComponent(id));

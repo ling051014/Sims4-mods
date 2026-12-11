@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261212-admin-drawer-r1/);
-  assert.match(html,/admin\.js\?v=20261212-admin-drawer-r1/);
+  assert.match(html,/admin\.css\?v=20261212-admin-detail-r2/);
+  assert.match(html,/admin\.js\?v=20261212-admin-detail-r2/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -38,4 +38,43 @@ test('Drawer open, refresh without replay, and close restore list focus and scro
   assert.equal(classes.has('open'),false);assert.equal(layer.inert,true);assert.equal(screen.inert,false);assert.equal(attrs['aria-hidden'],'true');assert.equal(focused,'replacement row');assert.equal(unlocks,1);
   api.showDetailDrawer('A',replacement);api.hideDetailDrawer();
   assert.equal(locks,2);assert.equal(unlocks,2);
+});
+
+test('Admin scrollbars use one theme-aware thin-line rule and keep intentional hiding',()=>{
+ const css=read('admin.css'),html=read('admin.html'),shared=read('feedback.css');
+ assert.match(html,/<html lang="zh-Hant" class="admin-document">/);
+ assert.match(css,/:where\(html\.admin-document,html\.admin-document \*\)\{scrollbar-width:thin;scrollbar-color:var\(--line\) transparent\}/);
+ assert.match(css,/:where\(html\.admin-document,html\.admin-document \*\)::-webkit-scrollbar\{width:6px;height:6px\}/);
+ assert.match(css,/::-webkit-scrollbar-track\{background:transparent\}/);
+ assert.match(css,/::-webkit-scrollbar-thumb\{background:var\(--line\);border-radius:999px\}/);
+ assert.ok(!css.includes('scrollbar-color:var(--primary-line)'));
+ assert.match(shared,/\.mobile-sidefilters::-webkit-scrollbar\{display:none\}/);
+ assert.match(shared,/\.feedback-filters\{[^}]*scrollbar-width:none\}/);
+});
+
+test('Feedback kind and reply state are plain text in the header, never a chat heading',()=>{
+ const js=read('admin.js'),css=read('admin.css'),shared=read('feedback.css');
+ assert.ok(!js.includes('detail-thread-title'));
+ assert.ok(!shared.includes('.detail-thread-title'));
+ assert.match(css,/\.admin-only \.detail-body \.conversation-stack\{margin:0 0 25px\}/);
+ const rule=css.match(/\.admin-only \.detail-head \.detail-feedback-kind\{([^}]+)\}/)?.[1];
+ assert.ok(rule&&!/background|border|padding/.test(rule));
+ const begin=js.indexOf('  function updateDetailTags('),end=js.indexOf('  function populateDetail(',begin);
+ const replyStart=js.indexOf('  const replyState ='),replyEnd=js.indexOf('  const icon =',replyStart);
+ assert.ok(begin>=0&&end>begin&&replyStart>=0&&replyEnd>replyStart);
+ const children=[];
+ const ctx={$:()=>({replaceChildren:()=>{children.length=0;},append:(...nodes)=>children.push(...nodes)}),el:(tag,cls,value)=>({tag,cls,value}),label:v=>v,categoryBadgeClass:v=>v,categoryLabel:v=>v};
+ const update=runInNewContext(js.slice(replyStart,replyEnd)+js.slice(begin,end)+'\nupdateDetailTags',ctx);
+ for(const [item,expected] of [
+   [{followUp:'single',status:'pending'},'單次回饋'],
+   [{followUp:'conversation',lastReplyAuthor:'admin',status:'progress'},'匿名對話 · 等待玩家回覆'],
+   [{followUp:'conversation',lastReplyAuthor:'player',status:'pending'},'匿名對話 · 等待我回覆'],
+   [{followUp:'conversation',status:'done'},'匿名對話 · 已結案'],
+   [{followUp:'conversation',status:'progress'},'匿名對話']
+ ]){
+   update(item);
+   assert.equal(children.length,4);
+   assert.equal(children[3].cls,'detail-feedback-kind');
+   assert.equal(children[3].value,expected);
+ }
 });
