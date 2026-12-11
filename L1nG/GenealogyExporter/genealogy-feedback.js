@@ -35,6 +35,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastFocus = null;
   let verification = null;
   let verificationLoading = false;
+  let verificationTheme = null;
+  // 自訂配色使用與族譜介面相同的明暗判定結果（主要文字色）。
+  function widgetTheme() {
+    const theme = document.body.dataset.theme;
+    if (['ink', 'berrynight', 'graphite'].includes(theme)) return 'dark';
+    if (theme === 'custom' && getComputedStyle(document.body).getPropertyValue('--text-primary').trim().toLowerCase() === '#f5f3f6') return 'dark';
+    return 'light';
+  }
   let verificationState = 'idle';
   const verificationHost = $('genealogy-feedback-turnstile');
   const verificationHelp = $('genealogyFeedbackVerifyHelp');
@@ -46,7 +54,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (verificationRetry) verificationRetry.hidden = state !== 'error';
   };
   async function ensureVerification() {
-    if (!verificationHost || verification || verificationLoading) return;
+    if (!verificationHost || verificationLoading || !verificationVisible() || submitButton.disabled) return;
+    const theme = widgetTheme();
+    if (verification && verificationTheme === theme) return;
+    if (verification) { verification.remove(); verification = null; verificationHost.replaceChildren(); }
     if (!core.isLive()) {
       setVerificationState('preview', '此網址不支援正式回饋，請從正式網站開啟。');
       return;
@@ -57,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setVerificationState('loading', '正在載入 Cloudflare 安全驗證…');
     try {
       const widget = await core.createVerification(verificationHost, {
+        theme,
         size: verificationHost.clientWidth < 300 ? 'compact' : 'flexible',
         shouldRender: verificationVisible,
         onStatus: state => {
@@ -68,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
       verification = widget;
+      verificationTheme = theme;
       if (verificationState === 'loading') {
         setVerificationState(widget.getToken() ? 'success' : 'ready',
           widget.getToken() ? '安全驗證已完成。' : '請完成上方的安全驗證。');
@@ -81,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } finally {
       verificationLoading = false;
+      if (verification && verificationTheme !== widgetTheme()) void ensureVerification();
     }
   }
   verificationRetry?.addEventListener('click', () => {
@@ -351,6 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pendingPage = null;
     activePage = index;
     if (focus) tabs[index === 0 ? 1 : 0].tab.focus({ preventScroll: true });
+    requestAnimationFrame(syncVerificationThemes);
   }
 
   function turnPage(index) {
@@ -663,6 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       submitButton.disabled = false;
       submitButton.classList.remove('is-loading');
+      syncVerificationThemes();
     }
   });
 
@@ -714,12 +730,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const last=(item.messages||[]).at(-1);
     $('genealogyFeedbackThreadState').textContent=item.status==='done'?'已完成':item.status==='spam'?'已結案':last?.author==='admin'?'管理員已回覆':last?.author==='player'?'等待管理員回覆':item.status==='progress'?'處理中':'尚未處理';
     $('genealogyFeedbackReplyForm').hidden=['done','spam'].includes(item.status);
-    if(!$('genealogyFeedbackReplyForm').hidden&&!replyVerification&&core.isLive()){
-      core.createVerification($('genealogyFeedbackReplyVerify'),{size:'flexible'}).then(v=>{replyVerification=v;}).catch(e=>{
-        $('genealogyFeedbackReplyError').textContent=e.message;$('genealogyFeedbackReplyError').hidden=false;
-      });
+    void ensureReplyVerification();
+  }
+  let replyVerificationLoading=false, replyVerificationTheme=null;
+  async function ensureReplyVerification(){
+    if (!threadVisible() || $('genealogyFeedbackReplyForm').hidden || !core.isLive() || replyVerificationLoading || $('genealogyFeedbackReplySubmit').disabled) return;
+    const theme=widgetTheme(), host=$('genealogyFeedbackReplyVerify');
+    if(replyVerification && replyVerificationTheme===theme)return;
+    if(replyVerification){replyVerification.remove();replyVerification=null;host.replaceChildren();}
+    replyVerificationLoading=true;
+    try{
+      replyVerification=await core.createVerification(host,{size:'flexible',theme,shouldRender:()=>threadVisible()&&!$('genealogyFeedbackReplyForm').hidden});
+      replyVerificationTheme=theme;
+    }catch(e){
+      if(threadVisible()){$('genealogyFeedbackReplyError').textContent=e.message;$('genealogyFeedbackReplyError').hidden=false;}
+    }finally{
+      replyVerificationLoading=false;
+      if(replyVerification&&replyVerificationTheme!==widgetTheme())void ensureReplyVerification();
     }
   }
+  function syncVerificationThemes(){
+    if(verificationVisible())void ensureVerification();
+    if(threadVisible())void ensureReplyVerification();
+  }
+  // 同時監聽預設主題與自訂配色；只有明暗真的改變才重建驗證。
+  new MutationObserver(syncVerificationThemes).observe(document.body,{attributes:true,attributeFilter:['data-theme','style']});
   async function openThread(value){
     const receipt=String(value||'').trim();if(!receipt)return;
     stopPolling();
@@ -822,7 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
       $('genealogyFeedbackReply').value='';replyFiles.length=0;showReplyFiles();err.hidden=true;
       replyVerification?.reset();await openThread(activeReceipt);
     }catch(ex){err.textContent=ex.message||'送出失敗。';err.hidden=false;replyVerification?.reset();}
-    finally{button.disabled=false;}
+    finally{button.disabled=false;syncVerificationThemes();}
   });
   $('genealogyFeedbackReply').addEventListener('keydown',e=>{
     if(e.key!=='Enter'||e.shiftKey||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||e.keyCode===229)return;
