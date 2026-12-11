@@ -111,7 +111,7 @@
     };
     widgetId = ts.render(container, {
       sitekey: SITE_KEY,
-      theme: 'auto',
+      theme: ['light', 'dark'].includes(options.theme) ? options.theme : 'auto',
       ...(options.size ? { size: options.size } : {}),
       appearance: 'always',
       callback: value => { token = value; notify('success'); },
