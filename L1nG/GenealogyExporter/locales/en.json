@@ -6,6 +6,15 @@
     "canonical": false
   },
   "messages": {
+    "是否需要後續回覆？": "Would you like a reply?",
+    "僅提交回饋": "Submit feedback only",
+    "不建立對話，無法收到管理員回覆。": "No conversation or administrator replies.",
+    "建立匿名對話（建議）": "Start an anonymous conversation (recommended)",
+    "可在網站查看管理員回覆及補充資料，無需 Email。": "View replies and add details on the website without email.",
+    "Email 回覆通知": "Email reply notifications",
+    "管理員回覆時可收到 Email 通知；回覆內容仍在網站查看。": "Get an email when the administrator replies; read the reply on the website.",
+    "電子郵件地址": "Email address",
+    "僅供回覆通知使用，不會用於網站分析。": "Used only for reply notifications, not analytics.",
     "已選 {s} 位模擬市民 / {p} 隻寵物": "Selected: {s} Sims / {p} pets",
     "只處理已選取的模擬市民": "Applies only to selected Sims",
     "永久刪除已選取項目": "Delete Selected",
