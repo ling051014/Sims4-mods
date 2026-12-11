@@ -151,35 +151,107 @@ body.mod-list-page {
     /* 動畫效果 */ transition: 0.3s;
 }
 
-/* ========【搜尋結果】 設定 - 下拉式選單小視窗 ======== */
+/* ========【模組整理】 搜尋及 DLC 日期選單共用視覺 ======== */
+.search-dropdown,
+.dlc-date-mode-panel {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
 .search-dropdown {
-    /* 視窗寬度 */ width: 100%;
-    /* 絕對定位 */ position: absolute;
-    /* 距離頂部 */ top: 40px;
-    /* 對齊右側 */ right: 0;
-    /* 背景顏色 */ background: #fff;
-    /* 視窗邊框 */ border: 1px solid #eee;
-    /* 圓角弧度 */ border-radius: 8px;
-    /* 視窗陰影 */ box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    /* 最大高度 */ max-height: 300px;
-    /* 溢出捲動 */ overflow-y: auto;
-    /* 預設隱藏 */ display: none;
-    /* 顯示層級 */ z-index: 1000;
+    width: 100%;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
 }
 
-/* ========【搜尋結果】 設定 - 下拉清單單個項目 ======== */
+.search-item,
+.dlc-date-mode-option {
+    color: #666;
+    cursor: pointer;
+}
+
 .search-item {
-    /* 內縮空間 */ padding: 12px 15px;
-    /* 字體大小 */ font-size: 12px;
-    /* 文字顏色 */ color: #666;
-    /* 指標手勢 */ cursor: pointer;
-    /* 分隔線條 */ border-bottom: 1px solid #f9f9f9;
+    padding: 12px 15px;
+    font-size: 12px;
+    border-bottom: 1px solid #f9f9f9;
 }
 
-/* ========【搜尋結果】 設定 - 下拉清單 Hover ======== */
-.search-item:hover {
-    /* 背景顏色 */ background: #f5faff;
-    /* 文字顏色 */ color: #55acee;
+.search-item:hover,
+.dlc-date-mode-option:hover,
+.dlc-date-mode-option:focus-visible {
+    background: #f5faff;
+    color: #55acee;
+}
+
+/* ========【DLC 日期切換】 沿用網站的輕量下拉視覺，無原生 select 與外圈 focus ======== */
+#map-master-table .dlc-date-mode-trigger {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    box-sizing:border-box;
+    min-width:57px;
+    min-height:27px;
+    padding:4px 7px;
+    border:1px solid #e1e7ed;
+    border-radius:6px;
+    background:#fff;
+    color:#666;
+    font:inherit;
+    font-size:11px;
+    line-height:1.35;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:none;
+    outline:none;
+    transition:border-color .18s ease,background-color .18s ease,color .18s ease;
+}
+#map-master-table .dlc-date-mode-trigger:hover,
+#map-master-table .dlc-date-mode-trigger:focus-visible,
+#map-master-table .dlc-date-mode-trigger[aria-expanded="true"] {
+    border-color:#55acee;
+    background:#f5faff;
+    color:#438dc2;
+}
+#map-master-table .dlc-date-mode-trigger svg {
+    flex:none;
+    transition:transform .2s ease;
+}
+#map-master-table .dlc-date-mode-trigger[aria-expanded="true"] svg {transform:rotate(180deg);}
+.dlc-date-mode-panel {
+    /* 共用模組搜尋的底色、邊框、圓角與陰影；只保留定位差異。 */
+    position: fixed;
+    padding: 4px;
+    box-sizing: border-box;
+    display: block;
+    z-index: 2000;
+}
+.dlc-date-mode-panel[hidden] { display: none; }
+.dlc-date-mode-option {
+    width: 100%;
+    min-height: 30px;
+    padding: 6px 5px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    outline: none;
+}
+.dlc-date-mode-option[aria-selected="true"] {
+    background:#edf7ff;
+    color:#438dc2;
 }
 
 /* ========【模組卡片】 設定 - 網格排列區 ======== */
