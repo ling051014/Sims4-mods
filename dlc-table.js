@@ -98,7 +98,7 @@ function parseDLC(text) {
 async function loadDLCTable(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return false;
-    const loaded = await window.L1nGSkeleton.loadHtml(container, 'dlc-table.html?v=20261021-icons117-r1', {
+    const loaded = await window.L1nGSkeleton.loadHtml(container, 'dlc-table.html?v=20261212-dlc-shared-dropdown-r1', {
         variant: 'dlc-table', count: 6, errorMessage: 'DLC 對照表載入失敗，請稍後重新整理。',
         onReady: () => requestAnimationFrame(initTable)
     });
@@ -124,13 +124,138 @@ function initTable() {
         row.dataset.originalIndex = index;
     });
 
+    initDLCDateMenu();
     console.log("✔ DLC對照表初始化完成");
 }
 
 // ===================================================
+// ========【發售日期顯示】 僅切換日期，不改動其他欄位 ========
+// ===================================================
+function switchDLCDateMode(mode) {
+    if (mode !== 'tw' && mode !== 'ea') return;
+    const table = document.getElementById('map-master-table');
+    if (!table) return;
+
+    for (const row of table.tBodies[0].rows) {
+        const cell = row.cells[0];
+        if (!cell) continue;
+        if (!row.dataset.releaseTw) row.dataset.releaseTw = cell.textContent.trim();
+        cell.textContent = mode === 'ea' ? row.dataset.releaseEa : row.dataset.releaseTw;
+    }
+
+    // 日期欄已排序時，只重新套用相同方向，不觸發排序狀態循環。
+    if (currentSortCol === 0 && sortState !== 0) sortTable(0, true);
+}
+
+// ===================================================
+// ========【DLC 日期自訂選單】 浮窗附加到 body，避免表格橫向捲動裁切 ========
+// ===================================================
+let dlcDateMenu = null;
+let dlcDateTrigger = null;
+
+function closeDLCDateMenu() {
+    if (!dlcDateMenu) return;
+    dlcDateMenu.hidden = true;
+    if (dlcDateTrigger) dlcDateTrigger.setAttribute('aria-expanded', 'false');
+}
+
+function positionDLCDateMenu() {
+    if (!dlcDateMenu || dlcDateMenu.hidden || !dlcDateTrigger) return;
+    const rect = dlcDateTrigger.getBoundingClientRect();
+    // 浮窗與觸發選單等寬，並隨視窗尺寸重新定位。
+    const width = rect.width;
+    dlcDateMenu.style.width = width + 'px';
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+    const below = window.innerHeight - rect.bottom >= 100 || rect.top < 100;
+    dlcDateMenu.style.left = left + 'px';
+    dlcDateMenu.style.top = (below ? rect.bottom + 5 : rect.top - dlcDateMenu.offsetHeight - 5) + 'px';
+}
+
+function toggleDLCDateMenu(trigger) {
+    if (!dlcDateMenu) return;
+    if (dlcDateTrigger === trigger && !dlcDateMenu.hidden) {
+        closeDLCDateMenu();
+        return;
+    }
+    dlcDateTrigger = trigger;
+    dlcDateMenu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    positionDLCDateMenu();
+}
+
+function initDLCDateMenu() {
+    const table = document.getElementById('map-master-table');
+    const trigger = table?.querySelector('.dlc-date-mode-trigger');
+    if (!trigger) return;
+
+    if (dlcDateMenu) dlcDateMenu.remove();
+    dlcDateTrigger = trigger;
+    const panel = document.createElement('div');
+    panel.className = 'dlc-date-mode-panel';
+    panel.setAttribute('role', 'listbox');
+    panel.setAttribute('aria-label', '發售日期顯示基準');
+    panel.hidden = true;
+
+    for (const [value, label] of [['tw', '台灣'], ['ea', 'EA']]) {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'dlc-date-mode-option';
+        option.dataset.value = value;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', String(value === 'tw'));
+        option.textContent = label;
+        option.addEventListener('click', () => {
+            switchDLCDateMode(value);
+            trigger.querySelector('.dlc-date-mode-label').textContent = label;
+            trigger.setAttribute('aria-label', '發售日期基準：' + label);
+            for (const item of panel.querySelectorAll('.dlc-date-mode-option')) {
+                item.setAttribute('aria-selected', String(item.dataset.value === value));
+            }
+            closeDLCDateMenu();
+            trigger.focus({preventScroll: true});
+        });
+        panel.appendChild(option);
+    }
+    document.body.appendChild(panel);
+    dlcDateMenu = panel;
+    trigger.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            event.stopPropagation();
+            if (panel.hidden) toggleDLCDateMenu(trigger);
+            panel.querySelector('[aria-selected="true"]')?.focus();
+        }
+    });
+    panel.addEventListener('keydown', event => {
+        const options = Array.from(panel.querySelectorAll('.dlc-date-mode-option'));
+        const index = options.indexOf(document.activeElement);
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeDLCDateMenu();
+            trigger.focus({preventScroll: true});
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            options[(index + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length]?.focus();
+        }
+    });
+}
+
+document.addEventListener('pointerdown', event => {
+    if (dlcDateMenu && !dlcDateMenu.hidden && !dlcDateMenu.contains(event.target) && !dlcDateTrigger?.contains(event.target)) closeDLCDateMenu();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && dlcDateMenu && !dlcDateMenu.hidden) {
+        closeDLCDateMenu();
+        dlcDateTrigger?.focus({preventScroll: true});
+    }
+});
+document.addEventListener('scroll', positionDLCDateMenu, {capture: true, passive: true});
+window.addEventListener('resize', positionDLCDateMenu);
+
+// ===================================================
 // ========【3. 排序核心功能】 ========
 // ===================================================
-function sortTable(colIndex) {
+function sortTable(colIndex, preserveState = false) {
     const table = document.getElementById('map-master-table');
     if (!table) return;
 
@@ -141,12 +266,12 @@ function sortTable(colIndex) {
     const th = table.querySelectorAll('th')[colIndex];
 
     // 切換排序狀態邏輯
-    if (currentSortCol !== colIndex) {
+    if (!preserveState && currentSortCol !== colIndex) {
         // 若點擊新欄位，重置為正序
         currentSortCol = colIndex;
         sortState = 1;
     }
-    else {
+    else if (!preserveState) {
         // 若點擊同欄位，在 0, 1, 2 之間循環
         sortState = (sortState + 1) % 3;
     }
