@@ -56,14 +56,25 @@ function init() {
      rendered.set(node,candidate);
      if(node.nodeValue!==candidate)node.nodeValue=candidate;
     }
+    // Keep the source text and the last value rendered by i18n separately.
+    // Dynamic form scripts can change these attributes after initialization.
     for(const el of root.querySelectorAll('[placeholder],[aria-label],[title]')) {
      let values=attributes.get(el);
      if(!values){values={};attributes.set(el,values);}
      for(const key of ['placeholder','aria-label','title']) {
       if(!el.hasAttribute(key))continue;
-      if(!(key in values))values[key]=el.getAttribute(key);
-      const text=translateValue(values[key]);
-      if(text)el.setAttribute(key,en?text:values[key]);
+      const current=el.getAttribute(key);
+      let state=values[key];
+      if(!state || (current!==state.rendered && current!==state.zh && current!==dictionary.get(state.zh))) {
+       state={zh:current,rendered:current};
+       values[key]=state;
+      }
+      const translated=dictionary.get(state.zh);
+      if(!translated)continue;
+      const next=en?translated:state.zh;
+      state.rendered=next;
+      // No redundant setAttribute calls: the observer also tracks attributes.
+      if(current!==next)el.setAttribute(key,next);
      }
     }
    }
@@ -73,7 +84,7 @@ function init() {
  const observers=[];
  const watch=(node,opts)=>{const observer=new MutationObserver(schedule);observer.observe(node,opts);observers.push(observer);};
  watch(document.documentElement,{attributes:true,attributeFilter:['data-language']});
- for(const root of roots)watch(root,{subtree:true,childList:true,characterData:true});
+ for(const root of roots)watch(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
  const signals=new AbortController();
  for(const button of document.querySelectorAll('[data-language-button]')) button.addEventListener('click',schedule,{signal:signals.signal});
  cleanup=()=>{alive=false;signals.abort();observers.forEach(o=>o.disconnect());};
