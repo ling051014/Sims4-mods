@@ -17,7 +17,7 @@
   let page = 'overview', entries = [], current = null, filterStatus = 'all';
   let detailRequest = 0, previewUrls = [];
   // 手機開啟單則回饋詳情時，阻止底下的管理頁面滑動；關閉後恢復原位置。
-  let detailBackgroundScrollY = null;
+  let detailBackgroundScrollY = null, detailOpener = null, detailOpenerId = null;
   function lockDetailBackgroundScroll(){
     if(detailBackgroundScrollY !== null || !window.matchMedia('(max-width:980px)').matches)return;
     detailBackgroundScrollY = window.scrollY;
@@ -37,6 +37,35 @@
     document.body.style.removeProperty('--admin-detail-scroll-top');
     window.scrollTo({top:y,left:0,behavior:'instant'});
     root.style.scrollBehavior = previousBehavior;
+  }
+  // 抽屜動畫只由 open 狀態控制；回覆後重新載入內容時不重播。
+  function showDetailDrawer(id, opener){
+    const layer=$('detail-layer');
+    if(layer.classList.contains('open'))return;
+    detailOpener=opener||null;
+    detailOpenerId=id;
+    lockDetailBackgroundScroll();
+    layer.inert=false;
+    layer.setAttribute('aria-hidden','false');
+    layer.classList.add('open');
+    $('detail-close')?.focus({preventScroll:true});
+    $('admin-screen').inert=true;
+  }
+  function hideDetailDrawer(){
+    const layer=$('detail-layer');
+    if(!layer.classList.contains('open'))return;
+    layer.classList.remove('open');
+    $('admin-screen').inert=false;
+    unlockDetailBackgroundScroll();
+    const row=detailOpener?.isConnected?detailOpener:
+      Array.from(document.querySelectorAll('#feedback-rows .feedback-row')).find(node=>node.dataset.feedbackId===detailOpenerId);
+    const target=row||$('feedback-refresh');
+    target?.focus({preventScroll:true});
+    // 收合動畫期間保留視覺內容，但不允許再次操作或取得焦點。
+    layer.inert=true;
+    layer.setAttribute('aria-hidden','true');
+    detailOpener=null;
+    detailOpenerId=null;
   }
   let listBusy=false,listLoaded=false,lastListCheck=0,refreshTimer=null,detailBusy=false,knownRevisions=new Map();
   const savedAdminViewKey = 'l1ng-admin-view-v1';
@@ -240,6 +269,7 @@
     for (const item of selected) {
       const row = el('button','feedback-row');
       row.type = 'button';
+      row.dataset.feedbackId = item.id;
       row.setAttribute('aria-label','查看 ' + item.title + ' 的詳細內容');
       const primary = el('div','row-primary');
       primary.append(el('strong','',item.title));
@@ -258,7 +288,7 @@
       status.append(el('span','status-badge ' + item.status,label(item.status)));
       row.append(status);
       row.append(el('span','row-text row-date',dateText(item.createdAt)));
-      row.addEventListener('click',() => openDetail(item.id));
+      row.addEventListener('click',() => openDetail(item.id,row));
       fragment.append(row);
     }
     root.appendChild(fragment);
@@ -445,17 +475,12 @@
     if (compose) compose.hidden = !canReply;
     if ($('admin-reply')) $('admin-reply').value = '';
     if ($('admin-reply-error')) $('admin-reply-error').hidden = true;
-    lockDetailBackgroundScroll();
-    $('detail-layer').classList.add('open');
-    $('detail-layer').setAttribute('aria-hidden','false');
-    $('detail-close')?.focus();
   }
-  async function openDetail(id) {
+  async function openDetail(id, opener=null) {
     const requestId = ++detailRequest;detailBusy=true;
     const root=$('detail-body');root.replaceChildren();for(let i=0;i<3;i++)root.append(el('div','feedback-detail-skeleton'));
     root.setAttribute('aria-busy','true');
-    lockDetailBackgroundScroll();
-    $('detail-layer').classList.add('open');$('detail-layer').setAttribute('aria-hidden','false');
+    showDetailDrawer(id,opener);
     try {
       const info = await api('/feedback/' + encodeURIComponent(id));
       if (requestId !== detailRequest) return;
@@ -475,9 +500,7 @@
     current = null;
     activeDetailId = null;
     saveView();
-    $('detail-layer')?.classList.remove('open');
-    $('detail-layer')?.setAttribute('aria-hidden','true');
-    unlockDetailBackgroundScroll();
+    hideDetailDrawer();
     $('confirm-layer')?.classList.remove('open');
     $('confirm-layer')?.setAttribute('aria-hidden','true');
   }
@@ -545,7 +568,7 @@
     try {
       await api('/feedback/' + encodeURIComponent(id) + '/replies','POST',{message});
       await refresh();
-      await openDetail(id);
+      if(current?.id===id && $('detail-layer')?.classList.contains('open'))await openDetail(id);
       notify('已送出回覆。');
     } catch (error) { notify(error.message); }
     finally { button.disabled = false;button.classList.remove('is-loading'); }
