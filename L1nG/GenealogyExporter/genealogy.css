@@ -4083,6 +4083,14 @@ section.sim-editor-panel[data-editor-panel][hidden] { display:none; }
     padding:20px 0;
 }
 
+/* 回饋方式與通知區塊的相鄰間距。 */
+.genealogy-feedback-panel #genealogyFeedbackContactSection {
+    padding-top:0;
+}
+.genealogy-feedback-panel .genealogy-feedback-section:has(+ #genealogyFeedbackContactSection:not([hidden])) {
+    padding-bottom:16px;
+}
+
 .genealogy-feedback-section:first-of-type {
     padding-top:17px;
 }
@@ -4529,6 +4537,13 @@ outline:none;}
     gap:8px;
     padding:0 15px 16px;
 }
+
+.genealogy-feedback-email-option{display:flex;gap:5px;align-items:center;margin-top:12px;cursor:pointer;font-size:12px}
+.genealogy-feedback-email-option[hidden],.genealogy-feedback-email-status[hidden]{display:none}
+.genealogy-feedback-email-option .genealogy-feedback-optional{margin-inline-start:.85em}
+.genealogy-feedback-email-status{border:1px solid var(--stroke);border-radius:12px;padding:13px;margin:13px 0;text-align:left;width:100%;font-size:12px}
+.genealogy-feedback-email-status p{margin:5px 0}
+.genealogy-feedback-email-status button{border:0;background:transparent;padding:5px 0;color:inherit;text-decoration:underline;cursor:pointer}
 
 .genealogy-feedback-contact-fields .genealogy-feedback-field-label:not(:first-child) {
     margin-top:5px;
@@ -10232,7 +10247,7 @@ input[type="range"].l1ng-color-picker-hue::-moz-range-thumb{height:29px;width:29
 @media (prefers-reduced-motion:reduce){.l1ng-color-picker-hue-rest,.l1ng-color-picker-hue-lens{transition:none}}
 
 /* 回饋信箱通知延伸原有欄位與成功卡片，不新增另一套視窗。 */
-.genealogy-feedback-email-option{display:flex;gap:5px;align-items:center;margin-top:12px;cursor:pointer;font-size:12px}.genealogy-feedback-email-option[hidden],.genealogy-feedback-email-status[hidden]{display:none}.genealogy-feedback-email-option .genealogy-feedback-optional{margin-inline-start:.85em}.genealogy-feedback-email-status{border:1px solid var(--stroke);border-radius:12px;padding:13px;margin:13px 0;text-align:left;width:100%;font-size:12px}.genealogy-feedback-email-status p{margin:5px 0}.genealogy-feedback-email-status button{border:0;background:transparent;padding:5px 0;color:inherit;text-decoration:underline;cursor:pointer}
+
 
 
 /* ========【分裝置章節式操作導覽】 ======== */
@@ -10335,7 +10350,3 @@ html[lang="en"]
     background: var(--nav-dropdown-bg);
     color: var(--text-secondary);
 }
-
-/* 與重構分支一致的回饋方式及通知區塊間距。 */
-.genealogy-feedback-panel #genealogyFeedbackContactSection{padding-top:0}
-.genealogy-feedback-panel .genealogy-feedback-section:has(+ #genealogyFeedbackContactSection:not([hidden])){padding-bottom:16px}
