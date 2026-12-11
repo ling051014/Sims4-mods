@@ -15,7 +15,7 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
   assert.match(html,/admin\.css\?v=20261212-admin-info-r3/);
-  assert.match(html,/admin\.js\?v=20261212-admin-email-r4/);
+  assert.match(html,/admin\.js\?v=20261212-admin-email-r5/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -125,6 +125,5 @@ test('Information toggle and all seven original metadata fields preserve their b
  assert.equal(panel.hidden,true);assert.equal(attrs['aria-expanded'],'false');assert.equal(focused,true);
  api.renderDetailInfo({...item,contact:null,gameVersion:''});
  assert.equal(fields.length,6);assert.equal(JSON.stringify(fields[5]),JSON.stringify(['電子郵件','未提供']));
- api.renderDetailInfo({...item,contact:{method:'discord',value:'legacy-player'}});
- assert.equal(JSON.stringify(fields[6]),JSON.stringify(['Discord','legacy-player']));
+ assert.ok(!js.includes('Discord')&&!js.includes('提交方式'));
 });

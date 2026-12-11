@@ -440,9 +440,7 @@
     addField(details,'提交時間',dateText(item.createdAt));
     addField(details,'模組版本',item.version);
     addField(details,'遊戲版本',item.gameVersion);
-    const contact = item.contact;
-    // 現行表單只收電子郵件；舊版 Discord 紀錄仍保留正確的欄位名稱。
-    addField(details,contact?.method === 'discord' ? 'Discord' : '電子郵件',contact?.value || '未提供');
+    addField(details,'電子郵件',item.contact?.value || '未提供');
     $('detail-info-toggle').disabled=false;
   }
   function updateDetailTags(item){
