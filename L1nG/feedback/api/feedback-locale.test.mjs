@@ -57,7 +57,6 @@ test('Both feedback forms use matching English placeholders and the same Traditi
  const genealogy=read('GenealogyExporter/genealogy.html');
  const realdate=read('RealDate/feedback.html');
  const en=JSON.parse(read('GenealogyExporter/locales/en.json')).messages;
- const en=JSON.parse(read('GenealogyExporter/locales/en.json')).messages;
  const window={};
  runInNewContext(read('feedback/feedback-i18n.js'),{window,document:{readyState:'loading',addEventListener(){}}});
  const translate=window.L1nGFeedbackI18n.translateFor;
