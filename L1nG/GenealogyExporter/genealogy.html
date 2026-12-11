@@ -133,8 +133,8 @@
                                         </summary>
                                         <div class="genealogy-feedback-contact-fields">
                                             <input type="hidden" id="genealogyFeedbackContactMethod" value="email">
-                                            <label class="genealogy-feedback-field-label" for="genealogyFeedbackContact">電子郵件地址 <span class="genealogy-feedback-optional">僅供回覆通知使用，不會用於網站分析。</span></label>
-                                            <input class="genealogy-feedback-field" id="genealogyFeedbackContact" type="email" maxlength="120" placeholder="example@email.com" autocomplete="off">
+                                            <div class="genealogy-feedback-field-label"><span id="genealogyFeedbackContactLabel">電子郵件地址</span> <span class="genealogy-feedback-optional" id="genealogyFeedbackContactHint">僅供回覆通知使用，不會用於網站分析。</span></div>
+                                            <input class="genealogy-feedback-field" id="genealogyFeedbackContact" type="email" aria-labelledby="genealogyFeedbackContactLabel" aria-describedby="genealogyFeedbackContactHint" maxlength="120" placeholder="example@email.com" autocomplete="off">
                                             <label class="genealogy-feedback-email-option" id="genealogyFeedbackEmailOption" hidden><input type="checkbox" id="genealogyFeedbackEmailNotify"><span>管理員回覆時，透過 Email 通知我 <span class="genealogy-feedback-optional" id="genealogyFeedbackEmailHint" hidden>提交後會寄送驗證信，完成驗證才會啟用回覆通知。</span></span></label><p class="genealogy-feedback-field-error" id="genealogyFeedbackContactError" hidden>請確認聯絡方式格式。</p>
                                         </div>
                                     </details>
