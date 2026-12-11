@@ -4098,6 +4098,14 @@ section.sim-editor-panel[data-editor-panel][hidden] { display:none; }
     padding:20px 0;
 }
 
+/* 回饋方式與通知區塊的相鄰間距。 */
+.genealogy-feedback-panel #genealogyFeedbackContactSection {
+    padding-top:0;
+}
+.genealogy-feedback-panel .genealogy-feedback-section:has(+ #genealogyFeedbackContactSection:not([hidden])) {
+    padding-bottom:16px;
+}
+
 .genealogy-feedback-section:first-of-type {
     padding-top:17px;
 }
@@ -4544,6 +4552,13 @@ outline:none;}
     gap:8px;
     padding:0 15px 16px;
 }
+
+.genealogy-feedback-email-option{display:flex;gap:5px;align-items:center;margin-top:12px;cursor:pointer;font-size:12px}
+.genealogy-feedback-email-option[hidden],.genealogy-feedback-email-status[hidden]{display:none}
+.genealogy-feedback-email-option .genealogy-feedback-optional{margin-inline-start:.85em}
+.genealogy-feedback-email-status{border:1px solid var(--stroke);border-radius:12px;padding:13px;margin:13px 0;text-align:left;width:100%;font-size:12px}
+.genealogy-feedback-email-status p{margin:5px 0}
+.genealogy-feedback-email-status button{border:0;background:transparent;padding:5px 0;color:inherit;text-decoration:underline;cursor:pointer}
 
 .genealogy-feedback-contact-fields .genealogy-feedback-field-label:not(:first-child) {
     margin-top:5px;
@@ -8244,7 +8259,8 @@ button.is-loading .button-loading-label {
 body[data-theme="ink"],body[data-theme="berrynight"],body[data-theme="graphite"] { --filter-checkmark-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3.2 3.2L13 4.7' stroke='%23172636' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 /* 自訂主題勾號由 chooseCustomTheme() 按使用者選的強調色計算。 */
 .topbar-filter-option input[type="checkbox"],
-.person-card-menu-check input[type="checkbox"] {
+.person-card-menu-check input[type="checkbox"],
+.genealogy-feedback-email-option input[type="checkbox"] {
   -webkit-appearance:none;
   appearance:none;
   width:14px;
@@ -8259,13 +8275,15 @@ body[data-theme="ink"],body[data-theme="berrynight"],body[data-theme="graphite"]
   background-size:11px 11px;
 }
 .topbar-filter-option input[type="checkbox"]:checked,
-.person-card-menu-check input[type="checkbox"]:checked:checked {
+.person-card-menu-check input[type="checkbox"]:checked:checked,
+.genealogy-feedback-email-option input[type="checkbox"]:checked {
   border-color:var(--action-primary);
   background-color:var(--action-primary);
   background-image:var(--filter-checkmark-image);
 }
 .topbar-filter-option input[type="checkbox"]:focus-visible,
-.person-card-menu-check input[type="checkbox"]:focus-visible:focus-visible {
+.person-card-menu-check input[type="checkbox"]:focus-visible:focus-visible,
+.genealogy-feedback-email-option input[type="checkbox"]:focus-visible {
   outline:2px solid var(--action-primary);
   outline-offset:2px;
 }
@@ -10346,7 +10364,7 @@ body.ootd-sorting,body.ootd-sorting * { cursor:grabbing; }
 @media(max-width:390px) { .ootd-slot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 /* 回饋信箱通知延伸原有欄位與成功卡片，不新增另一套視窗。 */
-.genealogy-feedback-email-option{display:flex;gap:5px;align-items:center;margin-top:12px;cursor:pointer;font-size:12px}.genealogy-feedback-email-option[hidden],.genealogy-feedback-email-status[hidden]{display:none}.genealogy-feedback-email-option .genealogy-feedback-optional{margin-inline-start:.85em}.genealogy-feedback-email-status{border:1px solid var(--stroke);border-radius:12px;padding:13px;margin:13px 0;text-align:left;width:100%;font-size:12px}.genealogy-feedback-email-status p{margin:5px 0}.genealogy-feedback-email-status button{border:0;background:transparent;padding:5px 0;color:inherit;text-decoration:underline;cursor:pointer}
+
 
 /* ========【分裝置章節式操作導覽】 ======== */
 .l1ng-tour-overlay {display:none;position:fixed;inset:0;z-index:1500;pointer-events:auto;}
@@ -10435,33 +10453,4 @@ body.ootd-sorting,body.ootd-sorting * { cursor:grabbing; }
     cursor: default;
     background: var(--nav-dropdown-bg);
     color: var(--text-secondary);
-}
-
-/* 僅修正 Email 通知勾選列與相鄰回饋方式區塊的留白。 */
-.genealogy-feedback-panel #genealogyFeedbackContactSection{padding-top:0}
-.genealogy-feedback-panel .genealogy-feedback-section:has(+ #genealogyFeedbackContactSection:not([hidden])){padding-bottom:16px}
-
-/* 沿用 main 的原有勾選框樣式。 */
-.genealogy-feedback-email-option input[type="checkbox"] {
-  -webkit-appearance:none;
-  appearance:none;
-  width:14px;
-  height:14px;
-  margin:0;
-  flex:0 0 14px;
-  border:1px solid var(--border-default);
-  border-radius:3px;
-  background-color:var(--surface-input);
-  background-repeat:no-repeat;
-  background-position:center;
-  background-size:11px 11px;
-}
-.genealogy-feedback-email-option input[type="checkbox"]:checked {
-  border-color:var(--action-primary);
-  background-color:var(--action-primary);
-  background-image:var(--filter-checkmark-image);
-}
-.genealogy-feedback-email-option input[type="checkbox"]:focus-visible {
-  outline:2px solid var(--action-primary);
-  outline-offset:2px;
 }
