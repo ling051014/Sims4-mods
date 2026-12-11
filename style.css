@@ -152,7 +152,8 @@ body.mod-list-page {
 }
 
 /* ========【搜尋結果】 設定 - 下拉式選單小視窗 ======== */
-.search-dropdown {
+.search-dropdown,
+.dlc-date-mode-panel {
     /* 視窗寬度 */ width: 100%;
     /* 絕對定位 */ position: absolute;
     /* 距離頂部 */ top: 40px;
@@ -168,7 +169,8 @@ body.mod-list-page {
 }
 
 /* ========【搜尋結果】 設定 - 下拉清單單個項目 ======== */
-.search-item {
+.search-item,
+.dlc-date-mode-option {
     /* 內縮空間 */ padding: 12px 15px;
     /* 字體大小 */ font-size: 12px;
     /* 文字顏色 */ color: #666;
@@ -177,7 +179,9 @@ body.mod-list-page {
 }
 
 /* ========【搜尋結果】 設定 - 下拉清單 Hover ======== */
-.search-item:hover {
+.search-item:hover,
+.dlc-date-mode-option:hover,
+.dlc-date-mode-option:focus-visible {
     /* 背景顏色 */ background: #f5faff;
     /* 文字顏色 */ color: #55acee;
 }
@@ -1517,40 +1521,35 @@ html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scro
 }
 #map-master-table .dlc-date-mode-trigger[aria-expanded="true"] svg {transform:rotate(180deg);}
 .dlc-date-mode-panel {
-    position:fixed;
-    z-index:2000;
-    width:130px;
-    box-sizing:border-box;
-    padding:5px;
-    border:1px solid #e5ebf1;
-    border-radius:8px;
-    background:#fff;
-    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    /* 共用模組搜尋的底色、邊框、圓角與陰影；只保留定位差異。 */
+    position: fixed;
+    top: auto;
+    right: auto;
+    width: auto;
+    max-height: none;
+    padding: 4px;
+    box-sizing: border-box;
+    display: block;
+    z-index: 2000;
 }
-.dlc-date-mode-panel[hidden] {display:none;}
+.dlc-date-mode-panel[hidden] { display: none; }
 .dlc-date-mode-option {
-    display:block;
-    width:100%;
-    min-height:34px;
-    padding:7px 10px;
-    border:0;
-    border-radius:5px;
-    background:transparent;
-    color:#666;
-    font:inherit;
-    font-size:12px;
-    text-align:left;
-    cursor:pointer;
-    outline:none;
-    box-shadow:none;
+    width: 100%;
+    min-height: 30px;
+    padding: 6px 5px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    outline: none;
+    box-shadow: none;
 }
-.dlc-date-mode-option:hover,
-.dlc-date-mode-option:focus-visible {
-    background:#f5faff;
-    color:#438dc2;
-    outline:none;
-    box-shadow:none;
-}
+.dlc-date-mode-option:focus-visible { outline: none; box-shadow: none; }
 .dlc-date-mode-option[aria-selected="true"] {
     background:#edf7ff;
     color:#438dc2;
