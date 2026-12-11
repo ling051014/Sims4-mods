@@ -54,11 +54,11 @@ body.admin-only{width:100%;min-height:100dvh}
 }
 .admin-only .detail-title-text{font-size:18px;letter-spacing:-.025em;margin:7px 0 14px}
 .admin-only .detail-description{font-size:13px;line-height:1.95;color:var(--muted);overflow-wrap:anywhere}
-.admin-only .detail-body .divider{border-top:1px solid var(--stroke);margin:27px 0 23px}
 .admin-only .detail-file-info{flex:1;min-width:0}
-.admin-only .detail-body .conversation-stack{margin:0 0 25px}
+.admin-only .detail-body .conversation-stack{margin:0}
 .admin-only .admin-reply-compose[hidden]{display:none}
 .admin-only .detail-panel{
+  position:relative;
   min-height:0;
   transform:translateX(100%);
   transition:transform .28s cubic-bezier(.22,.61,.36,1);
@@ -128,6 +128,27 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .feedback-sync-status{margin:0 0 9px;color:var(--muted);font-size:11px}
 .admin-only .feedback-sync-status:empty{display:none}
 .admin-only .detail-head>div:first-child{flex:1;min-width:0}
+.admin-only .detail-head-actions{display:flex;align-items:center;gap:2px;flex:none}
+.admin-only .detail-info-trigger{
+  display:inline-grid;place-items:center;width:36px;height:36px;padding:0;
+  border:0;border-radius:50%;background:transparent;color:var(--muted)
+}
+.admin-only .detail-info-trigger:not(:disabled):hover,
+.admin-only .detail-info-trigger[aria-expanded="true"]{color:var(--primary)}
+.admin-only .detail-info-trigger:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+/* 浮窗位於抽屜內的獨立定位層，不參與聊天室的尺寸與捲動。 */
+.admin-only .detail-info-popover{
+  position:absolute;z-index:2;top:64px;right:16px;
+  width:min(360px,calc(100% - 32px));max-height:calc(100% - 80px);
+  overflow:auto;overscroll-behavior:contain;
+  padding:16px;border:0;border-radius:12px;
+  background:var(--surface);color:var(--ink);box-shadow:var(--shadow)
+}
+.admin-only .detail-info-popover[hidden]{display:none}
+.admin-only .detail-info-popover h3{font-size:13px;font-weight:750}
+.admin-only .detail-info-popover dl{margin:10px 0 0}
+.admin-only .detail-info-popover .detail-kv{grid-template-columns:84px minmax(0,1fr)}
+.admin-only .detail-info-popover dd{min-width:0;overflow-wrap:anywhere}
 .admin-only .detail-head .detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 0}
 .admin-only .detail-head .detail-feedback-kind{color:var(--muted);font-size:11px;line-height:1.6}
 .admin-only .detail-head h2{overflow-wrap:anywhere;max-height:2.6em;overflow:hidden}
