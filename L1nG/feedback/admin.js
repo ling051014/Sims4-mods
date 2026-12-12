@@ -48,7 +48,7 @@
     layer.inert=false;
     layer.setAttribute('aria-hidden','false');
     layer.classList.add('open');
-    $('detail-close')?.focus({preventScroll:true});
+    $('detail-panel')?.focus({preventScroll:true});
     $('admin-screen').inert=true;
   }
   function hideDetailDrawer(){
@@ -95,7 +95,7 @@
       fullPreviewUrl = null;
     }
     $('admin-preview-content').replaceChildren();
-    if (restoreFocus && previewOpener?.isConnected) previewOpener.focus({preventScroll:true});
+    if (restoreFocus) (previewOpener?.isConnected ? previewOpener : $('detail-panel'))?.focus({preventScroll:true});
     previewOpener = null;
   }
   async function openFullPreview(file, url, trigger) {
@@ -113,7 +113,7 @@
     const content = $('admin-preview-content');
     content.replaceChildren(el('p','preview-placeholder','正在讀取附件…'));
     $('admin-attachment-preview').hidden = false;
-    $('admin-preview-close').focus({preventScroll:true});
+    $('admin-preview-card').focus({preventScroll:true});
     try {
       const response = await fetch(url,{cache:'no-store',credentials:'include'});
       if (!response.ok) throw new Error('附件無法讀取，請改用下載。');
@@ -572,6 +572,7 @@
   $('detail-delete')?.addEventListener('click',() => {
     $('confirm-layer')?.classList.add('open');
     $('confirm-layer')?.setAttribute('aria-hidden','false');
+    $('confirm-card')?.focus({preventScroll:true});
   });
   $('admin-reply')?.addEventListener('keydown',event=>{
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
@@ -597,6 +598,7 @@
     finally { button.disabled = false;button.classList.remove('is-loading'); }
   });
   $('cancel-delete')?.addEventListener('click',() => {
+    $('detail-delete')?.focus({preventScroll:true});
     $('confirm-layer')?.classList.remove('open');
     $('confirm-layer')?.setAttribute('aria-hidden','true');
   });

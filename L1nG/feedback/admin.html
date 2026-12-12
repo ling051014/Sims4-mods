@@ -6,14 +6,14 @@
         <meta name="theme-color" content="#f7f7f5">
         <title>管理中心 · L1nG</title>
         <link rel="stylesheet" href="feedback.css?v=20261212-admin-detail-r2">
-        <link rel="stylesheet" href="admin.css?v=20261212-feedback-title-r1">
-        <script src="select-ui.js?v=20261124-feedback-popup-equal-trigger-r1" defer></script>
+        <link rel="stylesheet" href="admin.css?v=20261212-admin-focus-r1">
+        <script src="select-ui.js?v=20261212-admin-focus-r1" defer></script>
         <script src="admin-network.js?v=20261020-access-recovery-r1" defer></script>
         <script src="ga4-country-labels.js?v=20261018-dashboard-regions-r1" defer></script>
         <script src="admin-time.js?v=20261020-ga4-daily-complete-r1" defer></script>
-        <script src="admin.js?v=20261212-admin-email-r5" defer></script>
+        <script src="admin.js?v=20261212-admin-focus-r1" defer></script>
         <script src="ga4-dashboard.js?v=20261205-download-labels-v070-r1" defer></script>
-        <script src="admin-date-picker.js?v=20261020-admin-architecture-r5" defer></script>
+        <script src="admin-date-picker.js?v=20261212-admin-focus-r1" defer></script>
     <link rel="stylesheet" href="../../site-user-select.css?v=20261212-admin-info-r3">
     </head>
     <body class="admin-only">
@@ -520,7 +520,7 @@
             </div>
         </div>
         <div aria-hidden="true" class="detail-layer" id="detail-layer" inert>
-            <aside aria-labelledby="detail-title" aria-modal="true" class="detail-panel" role="dialog">
+            <aside aria-labelledby="detail-title" aria-modal="true" class="detail-panel" id="detail-panel" role="dialog" tabindex="-1">
                 <div class="detail-head">
                     <div>
                         <span class="eyebrow">FEEDBACK DETAIL</span><h2 id="detail-title">回饋詳情</h2><div class="detail-meta" id="detail-head-tags"></div>
@@ -559,7 +559,7 @@
             </aside>
         </div>
         <div class="admin-attachment-preview" id="admin-attachment-preview" role="presentation" hidden>
-            <section class="admin-preview-card" role="dialog" aria-modal="true" aria-labelledby="admin-preview-title">
+            <section class="admin-preview-card" id="admin-preview-card" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="admin-preview-title">
                 <header class="admin-preview-header">
                     <div class="admin-preview-heading">
                         <strong id="admin-preview-title">附件預覽</strong>
@@ -578,7 +578,7 @@
             </section>
         </div>
         <div aria-hidden="true" class="confirm-layer" id="confirm-layer">
-            <div aria-labelledby="confirm-heading" aria-modal="true" class="confirm-card" role="alertdialog">
+            <div aria-labelledby="confirm-heading" aria-modal="true" class="confirm-card" id="confirm-card" role="alertdialog" tabindex="-1">
                 <h3 id="confirm-heading">刪除這則回饋？</h3><p>此操作將刪除回饋與相關附件。</p>
                 <div class="confirm-actions">
                     <button class="secondary" id="cancel-delete" type="button">取消</button>

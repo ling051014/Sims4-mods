@@ -129,14 +129,14 @@ pop.querySelectorAll('[data-calendar-step]').forEach(btn=>btn.addEventListener('
  anchor=monthAt(anchor.getFullYear(),anchor.getMonth()+Number(btn.dataset.calendarStep));
  render();place();
 }));
-apply.addEventListener('click',()=>{
+apply.addEventListener('click',event=>{
  if(!open||!start||!end||selectingEnd)return;
  from.value=start;to.value=end;
  for(const input of [from,to])input.dispatchEvent(new Event('change',{bubbles:true}));
- summary();close(false);
+ summary();close(event.detail===0);
  document.dispatchEvent(new Event('l1ng:analytics-date-applied'));
 });
-$('admin-date-close').addEventListener('click',()=>close(true));
+$('admin-date-close').addEventListener('click',event=>close(event.detail===0));
 document.addEventListener('pointerdown',event=>{
  if(open&&!pop.contains(event.target)&&!trigger.contains(event.target)&&!custom?.contains(event.target))close();
 });
