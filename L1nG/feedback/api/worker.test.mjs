@@ -205,8 +205,8 @@ function offlineFeedbackHarness(){
           },
           async run(){
             if(sql.startsWith('INSERT INTO feedback (')){
-              const [id,source,category,target,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at]=values;
-              feedback.set(id,{id,source,category,target,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at});
+              const [id,source,category,target,title,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at]=values;
+              feedback.set(id,{id,source,category,target,title,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at});
               return;
             }
             if(sql.startsWith('INSERT INTO replies (')){
@@ -364,4 +364,25 @@ test('離線回覆附件依每則 replyId 配對，原始附件保留 null',asyn
     ]);
     assert.notEqual(item.messages[0].id,item.messages[1].id);
   }finally{globalThis.fetch=original;}
+});
+
+// 新版提交必填標題；舊版端點仍可接受未帶標題的已開啟表單。
+test('新版標題：拒絕空白、超限、非字串或換行；完整保存並查詢 80 字元',async()=>{
+ const h=offlineFeedbackHarness(),original=globalThis.fetch;
+ globalThis.fetch=async()=>Response.json({success:true,hostname:'realdate.by-l1ng.com'});
+ const submit=(body,path='/v2/feedback')=>call(path,{method:'POST',headers:offlineHeaders,body,env:h.env});
+ try{
+   for(const value of [null,'','   ','字'.repeat(81),'字\n字',new Blob(['title'])]){
+     const form=offlineFeedbackForm();if(value!==null)form.set('title',value);
+     const res=await submit(form);assert.equal(res.status,400);assert.equal(h.feedback.size,0);
+   }
+   const form=offlineFeedbackForm(),title='字'.repeat(80);form.set('title',title);
+   const res=await submit(form);assert.equal(res.status,201);const item=await res.json();
+   assert.equal(h.feedback.get(item.id).title,title);
+   const lookup=async receipt=>(await (await call('/v1/feedback/lookup',{method:'POST',headers:{...offlineHeaders,'Content-Type':'application/json'},body:JSON.stringify({receipt}),env:h.env})).json()).feedback;
+   assert.equal((await lookup(item.receipt)).title,title);
+   const legacy=await submit(offlineFeedbackForm(),'/v1/feedback');assert.equal(legacy.status,201);const old=await legacy.json();
+   assert.equal(h.feedback.get(old.id).title,null);
+   assert.equal((await lookup(old.receipt)).title,h.feedback.get(old.id).message.slice(0,32));
+ }finally{globalThis.fetch=original;}
 });

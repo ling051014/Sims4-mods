@@ -39,3 +39,11 @@
 - `L1nG/build-pages.mjs` 刻意不把 `feedback/api` 放進公開靜態網站。
 - 本次設定已將經過核對的 D1 ID、R2 綁定寫入 `wrangler.jsonc`；Cloudflare 帳號 ID、Turnstile Secret、Access AUD、管理員 Email 不硬寫在 GitHub。
 - GA4 網站分析不屬於此輪回饋後端，仍未接通 Dashboard。
+
+## 2026-12-12 · 回饋標題部署
+
+1. 備份現有 D1 資料庫，確認使用 `l1ng-feedback-db`；以 D1 Console 的 `PRAGMA table_info(feedback);` 檢查尚無 title 欄位。
+2. 僅執行一次 `migrations/20261212_feedback_title.sql`。不要重跑 schema.sql；既有資料原樣保留。
+3. **部署 main 的 worker.js** 至既有 l1ng-feedback-api Worker，保留所有現有變數、Secrets、Routes、D1/R2/Email 綁定。重構分支 Worker 沒有正式分支的玩家 Email 通知，不可替換正式 Worker。
+4. 新版 `POST /v2/feedback` 共用原驗證、附件及保存流程，但拒絕缺少、空白、換行或超過 80 UTF-16 字元的標題；`POST /v1/feedback` 仍接收部署前已開啟的舊表單，未提供標題時保存 NULL。查詢、回覆、管理路由不改。
+5. 可先從正式來源發出不含標題的測試 POST 至新版端點，應回傳 400 且不寫入資料。確認 Worker 與 D1 都更新後才發布使用新版端點的官網表單；正式端到端驗收須使用自己的測試資料。

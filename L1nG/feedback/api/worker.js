@@ -58,8 +58,10 @@ async function enforceRateLimit(request,env,kind,max){
     return {error:"回饋服務暫時無法使用，請稍後再試。",status:503};
   }
 }
-function validatePayload(form){
+function validatePayload(form,requireTitle=false){
   const source=f(form,"source"), category=f(form,"category"),target=f(form,"target");
+  const rawTitle=form.get("title"),title=typeof rawTitle==="string"?rawTitle.trim():null;
+  if((requireTitle||form.has("title"))&&(!title||rawTitle.length>80||/[\r\n]/.test(rawTitle)))return {error:"請填寫有效的回饋標題。"};
   const message=f(form,"message"), followUp=f(form,"followUp"),version=f(form,"version"),gameVersion=f(form,"gameVersion");
   const method=f(form,"contactMethod"),contact=f(form,"contactValue");
   if(!["RealDate","Genealogy"].includes(source)) return {error:"來源網站不正確。"};
@@ -71,7 +73,7 @@ function validatePayload(form){
   if(version.length>60||gameVersion.length>70||target.length>80) return {error:"版本或問題分類超過長度限制。"};
   if(source==="RealDate"&&category==="bug"&&target==="mod"&&!gameVersion.trim())
     return {error:"請填寫遊戲版本，可查看 RealDate 日誌確認。"};
-  return {data:{source,category,target,message,followUp,version,gameVersion,contactMethod:contact?method:null,contactValue:contact||null}};
+  return {data:{source,category,target,title,message,followUp,version,gameVersion,contactMethod:contact?method:null,contactValue:contact||null}};
 }
 async function validatedFiles(form,env){
   const rawFiles=form.getAll("files");
@@ -112,7 +114,7 @@ async function saveFiles(files,id,env){
 }
 const formatFeedback = (row,messages=[],attachments=[],admin=false) => ({
   id:row.id,source:row.source,site:row.source,category:row.category,target:row.target,
-  title:row.message.slice(0,32),message:row.message,followUp:row.follow_up,
+  title:row.title||row.message.slice(0,32),message:row.message,followUp:row.follow_up,
   status:row.status,createdAt:row.created_at,updatedAt:row.updated_at,
   version:row.version,gameVersion:row.game_version,
   ...(admin?{contact:row.contact_value?{method:row.contact_method,value:row.contact_value}:null}:{}),
@@ -131,13 +133,13 @@ async function verifiedReceipt(env,value){
   if(!row || !row.receipt_hash || row.receipt_hash!==await sha256(pair.secret)) return null;
   return row;
 }
-async function createFeedback(req,env,origin){
+async function createFeedback(req,env,origin,requireTitle=false){
   const len=Number(req.headers.get("content-length")||0);
   if(len>23*1048576) return fail("回饋資料超過允許大小。",413);
   let form;
   try{form=await req.formData();}catch(_){return fail("回饋格式不正確。");}
   if(form.getAll("files").reduce((size,file)=>size+(file instanceof File?file.size:0),0)>TOTAL_BYTES)return fail("附件合計不得超過 20 MB。",413);
-  const checked=validatePayload(form);if(checked.error)return fail(checked.error);
+  const checked=validatePayload(form,requireTitle);if(checked.error)return fail(checked.error);
   // 來源網站必須和提交網域一致，避免冒充其他網站的回饋。
   const expectedSource=new URL(origin).hostname.startsWith("realdate.")?"RealDate":"Genealogy";
   if(checked.data.source!==expectedSource)return fail("回饋來源與提交網站不一致。",403);
@@ -152,8 +154,8 @@ async function createFeedback(req,env,origin){
   try{
     saved=await saveFiles(inspected.files,id,env);
     const statements=[
-      env.DB.prepare("INSERT INTO feedback (id,source,category,target,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(id,data.source,data.category,data.target,data.message,data.followUp,hash,data.contactMethod,data.contactValue,data.version,data.gameVersion,"pending",created,created)
+      env.DB.prepare("INSERT INTO feedback (id,source,category,target,title,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(id,data.source,data.category,data.target,data.title,data.message,data.followUp,hash,data.contactMethod,data.contactValue,data.version,data.gameVersion,"pending",created,created)
     ];
     for(const a of saved)statements.push(env.DB.prepare("INSERT INTO attachments (id,feedback_id,reply_id,r2_key,name,content_type,size,created_at) VALUES (?,?,?,?,?,?,?,?)").bind(a.id,id,null,a.key,a.name,a.type,a.size,created));
     await env.DB.batch(statements);
@@ -230,7 +232,7 @@ async function admin(req,env,path){
   if(!await checkAdmin(req,env))return fail("未授權的管理操作。",403);
   const bits=path.split("/").filter(Boolean),id=bits[3];
   if(req.method==="GET" && bits.length===3){
-    const result=await env.DB.prepare("SELECT id,source,category,target,message,follow_up,status,created_at,updated_at,contact_method,contact_value,version,game_version FROM feedback ORDER BY created_at DESC LIMIT 200").all();
+    const result=await env.DB.prepare("SELECT id,source,category,target,title,message,follow_up,status,created_at,updated_at,contact_method,contact_value,version,game_version FROM feedback ORDER BY created_at DESC LIMIT 200").all();
     return json({ok:true,items:result.results.map(r=>formatFeedback(r,[],[],true))});
   }
   if(!/^LNG-[A-Z0-9]{12}$/.test(id||""))return fail("回饋編號不正確。",404);
@@ -289,7 +291,7 @@ export default {
     if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors(origin)});
     let result;
     try{
-      if(path==="/v1/feedback"&&request.method==="POST")result=await createFeedback(request,env,origin);
+      if((path==="/v1/feedback"||path==="/v2/feedback")&&request.method==="POST")result=await createFeedback(request,env,origin,path==="/v2/feedback");
       else if(path==="/v1/feedback/lookup"&&request.method==="POST")result=await lookup(request,env);
       else if(path==="/v1/feedback/reply"&&request.method==="POST")result=await reply(request,env,origin);
       else result=fail("找不到端點。",404);

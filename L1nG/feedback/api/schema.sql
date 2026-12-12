@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS feedback (
   source TEXT NOT NULL CHECK (source IN ('RealDate','Genealogy')),
   category TEXT NOT NULL CHECK (category IN ('bug','feature','other')),
   target TEXT NOT NULL DEFAULT '',
+  title TEXT,
   message TEXT NOT NULL,
   follow_up TEXT NOT NULL CHECK (follow_up IN ('once','conversation')),
   receipt_hash TEXT,
