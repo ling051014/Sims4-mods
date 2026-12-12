@@ -14,6 +14,10 @@ const dictionary=new Map(Object.entries({
 '（選填）':'(Optional)','至少 10 字':'At least 10 characters','最多 3 個檔案・合計 20 MB':'Up to 3 files · 20 MB total','回饋編號':'Feedback #','請選擇版本':'Select a version',
 '已收到你的回饋！':'Your feedback has been received!','回饋已建立':'Feedback created','未連接網路資料庫。':'Database connection unavailable.'
 }));
+// 回饋標題：與族譜工具使用相同的英文原文。
+dictionary.set('標題', 'Title');
+dictionary.set('請簡短描述回饋主題', 'Briefly describe your feedback');
+dictionary.set('請填寫有效的回饋標題。', 'Enter a valid feedback title.');
 // Current on-page placeholders; keep the legacy strings for older dynamic text.
 dictionary.set('請描述遇到的情況、操作步驟，或想提出的建議⋯⋯', 'Describe what happened, the steps to reproduce it, or your suggestion…');
 dictionary.set('例如：1.129.×××', 'Example: 1.129.×××');

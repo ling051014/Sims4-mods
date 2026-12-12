@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="../site-info-modal.css?v=20261021-policy-scroll-r1">
         <script src="../site-info-modal.js?v=20261021-tou-merged-scroll-r3" defer></script>
         <script src="realdate-nav-indicator.js?v=20261116-clean-urls-r1" defer></script>
-        <script src="realdate-router.js?v=20261211-rd-contact-r2" defer></script>
+        <script src="realdate-router.js?v=20261212-feedback-title-r1" defer></script>
 <link rel="stylesheet" href="../../site-user-select.css?v=20261124-feedback-conversation-select-r1">
 </head>
     <body class="realdate-only">
@@ -295,6 +295,13 @@
                                                 </div>
                                             </dialog>
                                             <div class="field-error" id="game-version-error" role="alert">請填寫遊戲版本，可查看 RealDate 日誌確認。</div>
+                                        </section>
+                                        <section class="section">
+                                            <div class="section-heading">
+                                                <label class="field-label" for="title-field">標題 <span class="required">*</span></label>
+                                            </div>
+                                            <input class="field" id="title-field" type="text" maxlength="80" required placeholder="請簡短描述回饋主題">
+                                            <div class="field-error" id="title-error" role="alert">請填寫有效的回饋標題。</div>
                                         </section>
                                         <section class="section">
                                             <div class="section-heading">
@@ -836,9 +843,9 @@
         <div aria-live="polite" class="toast" id="toast" role="status">
         </div>
 
-        <script src="realdate-select-ui.js?v=20261116-native-feedback-anchor-r2" defer></script>
-    <script src="../feedback/feedback-core.js?v=20261024-feedback-i18n-audit-r1" defer></script>
-    <script src="../feedback/realdate-feedback-live.js?v=20261211-rd-contact-r2" defer></script>
-    <script src="../feedback/feedback-i18n.js?v=20261212-rd-placeholders-r2" defer></script>
+        <script src="realdate-select-ui.js?v=20261212-feedback-title-r1" defer></script>
+    <script src="../feedback/feedback-core.js?v=20261212-feedback-title-r1" defer></script>
+    <script src="../feedback/realdate-feedback-live.js?v=20261212-feedback-title-r1" defer></script>
+    <script src="../feedback/feedback-i18n.js?v=20261212-feedback-title-r1" defer></script>
 </body>
 </html>

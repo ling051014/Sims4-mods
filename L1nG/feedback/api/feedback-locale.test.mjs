@@ -79,3 +79,35 @@ test('Both feedback forms use matching English placeholders and the same Traditi
    if(realdateId!=='restore-token')assert.equal(rdSource,source);
  }
 });
+
+test('Feedback titles reuse existing fields, validate before submission, and use the new endpoint',async()=>{
+ const rd=read('RealDate/feedback.html'), gen=read('GenealogyExporter/genealogy.html');
+ for(const [html,id,bodyId] of [[rd,'title-field','message-field'],[gen,'genealogyFeedbackSubject','genealogyFeedbackMessage']]){
+   const input=html.match(new RegExp('<input[^>]*id="'+id+'"[^>]*>'))?.[0];
+   assert.ok(input);assert.match(input,/maxlength="80"/);assert.match(input,/\brequired\b/);
+   assert.match(input,/placeholder="請簡短描述回饋主題"/);
+   assert.ok(html.indexOf('id="'+id+'"')<html.indexOf('id="'+bodyId+'"'));
+ }
+ const windows={location:{hostname:'realdate.by-l1ng.com'}};
+ let request;
+ runInNewContext(read('feedback/feedback-core.js'),{window:windows,FormData,fetch:async(url,options)=>{request={url,options};return {ok:true,json:async()=>({ok:true})};}});
+ const core=windows.L1nGFeedbackCore;
+ assert.equal(core.checkTitle(' ').valid,false);
+ assert.equal(core.checkTitle('字'.repeat(81)).valid,false);
+ assert.equal(core.checkTitle('字'.repeat(80)).valid,true);
+ assert.equal(core.checkTitle('a\nb').valid,false);
+ const title='字'.repeat(80);
+ await core.submit(core.normalizeFeedback({source:'RealDate',title,message:'Test feedback details'}),'offline-token');
+ assert.ok(request.url.endsWith('/v2/feedback'));assert.equal(request.options.body.get('title'),title);
+ for(const [locale,titleWord,ph] of [['en','Title','Briefly describe your feedback'],['zh-CN','标题','请简短描述反馈主题'],['zh-TW','標題','請簡短描述回饋主題']]){
+   const messages=JSON.parse(read('GenealogyExporter/locales/'+locale+'.json')).messages;
+   assert.equal(messages['標題'],titleWord);assert.equal(messages['請簡短描述回饋主題'],ph);assert.ok(messages['請填寫有效的回饋標題。']);
+ }
+ const window={};runInNewContext(read('feedback/feedback-i18n.js'),{window,document:{readyState:'loading',addEventListener(){}}});
+ assert.equal(window.L1nGFeedbackI18n.translateFor('標題','en'),'Title');
+ assert.equal(window.L1nGFeedbackI18n.translateFor('請簡短描述回饋主題','en'),'Briefly describe your feedback');
+ assert.ok(read('feedback/realdate-feedback-live.js').includes('title:title.text'));
+ assert.ok(read('GenealogyExporter/genealogy-feedback.js').includes('title: checkedTitle.text'));
+ assert.ok(read('feedback/admin.js').includes('[item.title,item.message,item.id'));
+ assert.doesNotMatch(read('feedback/admin.css'),/\.detail-head h2\{[^}]*max-height/);
+});

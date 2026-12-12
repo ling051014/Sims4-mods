@@ -927,6 +927,8 @@
     "輸入安裝的版本，例如 v0.1.1 Beta": "Enter your installed version, e.g. v0.1.1 Beta",
     "請輸入族譜提取器版本。": "Enter your exporter version.",
     "請選擇族譜提取器版本。": "Please select an exporter version.",
+    "請簡短描述回饋主題": "Briefly describe your feedback",
+    "請填寫有效的回饋標題。": "Enter a valid feedback title.",
     "回饋內容": "Feedback details",
     "附件（選填）": "Attachments (optional)",
     "選擇檔案": "Choose files",

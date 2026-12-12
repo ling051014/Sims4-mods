@@ -151,7 +151,7 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .detail-info-popover dd{min-width:0;overflow-wrap:anywhere}
 .admin-only .detail-head .detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 0}
 .admin-only .detail-head .detail-feedback-kind{color:var(--muted);font-size:11px;line-height:1.6}
-.admin-only .detail-head h2{overflow-wrap:anywhere;max-height:2.6em;overflow:hidden}
+.admin-only .detail-head h2{overflow-wrap:anywhere}
 .admin-only .detail-foot{justify-content:space-between;padding:11px 20px;gap:9px}
 .admin-only .detail-status-actions{display:flex;align-items:center;gap:8px;min-width:0}
 .admin-only .detail-status-actions .l1ng-select{flex:0 1 170px;min-width:90px;max-width:170px}
