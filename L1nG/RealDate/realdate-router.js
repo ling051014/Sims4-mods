@@ -4,7 +4,7 @@
   window.L1nGRealDateRouterActive = true;
   const script = document.currentScript;
   const base = new URL('./', script.src);
-  const assetVersion = new URL(script.src).searchParams.get('v') || '20261212-feedback-sync-r3';
+  const assetVersion = new URL(script.src).searchParams.get('v') || '20261212-feedback-title-r1';
   const isPreview = /^(raw|rawcdn)\.githack\.com$/i.test(base.hostname);
   function pageRequest(target) {
     const url = new URL(target, base);

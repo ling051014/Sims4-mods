@@ -5,6 +5,7 @@
   const MAX_FILES = 3;
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
   const MAX_TOTAL_BYTES = 20 * 1024 * 1024;
+  const MAX_TITLE_LENGTH = 80;
   const MAX_MESSAGE_LENGTH = 2000;
   const MIN_MESSAGE_LENGTH = 10;
   const EXTENSIONS = Object.freeze(['png', 'jpg', 'jpeg', 'webp', 'txt', 'log']);
@@ -34,6 +35,12 @@
     return { files: accepted, errors: rejected };
   }
 
+  function checkTitle(value) {
+    const raw = String(value ?? '');
+    const text = raw.trim();
+    return { valid: !!text && raw.length <= MAX_TITLE_LENGTH && !/[\r\n]/.test(raw), text };
+  }
+
   function checkMessage(value) {
     const text = String(value || '').trim();
     return {
@@ -50,11 +57,12 @@
       : method === 'discord' && text.length >= 2;
   }
 
-  function normalizeFeedback({ source, category, target, message, files, followUp, contactMethod, contactValue, version, gameVersion, emailNotify=false, language="zh-Hant" }) {
+  function normalizeFeedback({ source, category, target, title, message, files, followUp, contactMethod, contactValue, version, gameVersion, emailNotify=false, language="zh-Hant" }) {
     return {
       source: source === 'RealDate' ? 'RealDate' : 'Genealogy',
       category: ['bug', 'feature', 'other'].includes(category) ? category : 'other',
       target: String(target || ''),
+      title: checkTitle(title).text,
       message: checkMessage(message).text,
       files: Array.from(files || []),
       followUp: followUp === 'conversation' ? 'conversation' : 'once',
@@ -143,7 +151,7 @@
     if (!isLive()) throw new Error('此預覽不會提交正式回饋。');
     if (!token) throw new Error('請先完成人機驗證。');
     const form = new FormData();
-    for (const name of ['source','category','target','message','followUp','version','gameVersion']) {
+    for (const name of ['source','category','target','title','message','followUp','version','gameVersion']) {
       form.append(name, payload[name] || '');
     }
     form.append('contactMethod', payload.contact?.method || '');
@@ -152,7 +160,7 @@
     form.append('language', payload.language || 'zh-Hant');
     form.append('turnstileToken', token);
     for (const file of payload.files || []) form.append('files', file, file.name);
-    const result = await request('/v1/feedback', form);
+    const result = await request('/v2/feedback', form);
     // Only a successful API response counts. Do not pass user content to GA4.
     global.L1nGAnalytics?.feedbackSubmitted?.();
     return result;
@@ -171,7 +179,7 @@
 
   global.L1nGFeedbackCore = Object.freeze({
     MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES, MAX_MESSAGE_LENGTH,
-    MIN_MESSAGE_LENGTH, isAllowedFile, checkFiles, checkMessage,
+    MIN_MESSAGE_LENGTH, MAX_TITLE_LENGTH, isAllowedFile, checkFiles, checkTitle, checkMessage,
     checkContact, normalizeFeedback, isLive, createVerification, submit, lookup, reply, emailStatus, resendVerification
   });
 })(window);

@@ -21,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const fileInput = $('genealogyFeedbackFiles');
   const fileList = $('genealogyFeedbackFileList');
+  const subject = $('genealogyFeedbackSubject');
+  const subjectError = $('genealogyFeedbackSubjectError');
   const message = $('genealogyFeedbackMessage');
   const target = $('genealogyFeedbackTarget');
   const versionField = $('genealogyFeedbackVersion');
@@ -528,6 +530,11 @@ document.addEventListener('DOMContentLoaded', () => {
     versionField.classList.remove('genealogy-feedback-invalid');
     versionError.hidden = true;
   });
+  subject.addEventListener('input', () => {
+    subject.classList.remove('genealogy-feedback-invalid');
+    subjectError.hidden = true;
+    if (!error.hidden) showError('');
+  });
   message.addEventListener('input', () => {
     $('genealogyFeedbackCount').textContent = message.value.length + ' / 2000';
     message.classList.remove('genealogy-feedback-invalid');$('genealogyFeedbackMessageError').hidden=true;
@@ -597,6 +604,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    const checkedTitle = core.checkTitle(subject.value);
+    if (!checkedTitle.valid) {
+      subject.classList.add('genealogy-feedback-invalid');
+      subjectError.hidden = false;
+      subject.focus({preventScroll:true});
+      return;
+    }
     const checked = core.checkMessage(message.value);
     if (!checked.valid) {
       message.classList.add('genealogy-feedback-invalid');
@@ -629,6 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
       source: 'Genealogy',
       category: form.elements.genealogyFeedbackCategory.value,
       target: target.value,
+      title: checkedTitle.text,
       message: checked.text,
       files: attached,
       followUp: form.elements.genealogyFeedbackFollowUp.value,

@@ -20,16 +20,16 @@
   let category='bug', files=[], replyFiles=[], verifier=null, replyVerifier=null, activeReceipt='', current=null, lastReceipt='';
   const verificationHost=$('realdate-turnstile');
   const setError=(msg,field)=>{
-    const nodes=['message-error','version-error','game-version-error','contact-error','file-error','submit-inline-error'];
+    const nodes=['title-error','message-error','version-error','game-version-error','contact-error','file-error','submit-inline-error'];
     for(const id of nodes){const node=$(id);if(node){node.classList.remove('visible');node.textContent='';}}
-    for(const id of ['message-field','module-version','game-version','contact-value'])$(id)?.classList.remove('feedback-invalid');
+    for(const id of ['title-field','message-field','module-version','game-version','contact-value'])$(id)?.classList.remove('feedback-invalid');
     $('submit-error-summary').hidden=true;
     if(!msg)return;
-    const target=field||(msg.includes('版本')?'version':msg.includes('聯絡')?'contact':msg.includes('附件')?'file':msg.includes('回饋內容')?'message':'submit');
-    const lookup={version:'version-error',gameVersion:'game-version-error',contact:'contact-error',file:'file-error',message:'message-error',submit:'submit-inline-error'};
+    const target=field||(msg.includes('標題')?'title':msg.includes('版本')?'version':msg.includes('聯絡')?'contact':msg.includes('附件')?'file':msg.includes('回饋內容')?'message':'submit');
+    const lookup={title:'title-error',version:'version-error',gameVersion:'game-version-error',contact:'contact-error',file:'file-error',message:'message-error',submit:'submit-inline-error'};
     const node=$(lookup[target]||'submit-inline-error');
     if(node){node.textContent=msg;node.classList.add('visible');}
-    const input={version: $('module-version'),gameVersion:$('game-version'),contact:$('contact-value'),message:$('message-field')}[target];
+    const input={title:$('title-field'),version: $('module-version'),gameVersion:$('game-version'),contact:$('contact-value'),message:$('message-field')}[target];
     input?.classList.add('feedback-invalid');
   };
   const captureFormHeight=()=>{
@@ -149,6 +149,7 @@
     });
   }
   targetSelect?.addEventListener('change',updateVersion);
+  $('title-field')?.addEventListener('input',()=>{$('title-field').classList.remove('feedback-invalid');$('title-error')?.classList.remove('visible');});
   $('message-field')?.addEventListener('input',()=>{$('char-count').textContent=$('message-field').value.length+' / 2000';setError('');});
   $('game-version')?.addEventListener('input',()=>{
     $('game-version').classList.remove('feedback-invalid');
@@ -271,6 +272,8 @@
   const form=$('feedback-form');
   form.addEventListener('submit',async event=>{
     event.preventDefault();
+    const title=core.checkTitle($('title-field').value);
+    if(!title.valid){setError('請填寫有效的回饋標題。','title');$('title-field').focus({preventScroll:true});return;}
     const message=$('message-field').value.trim();
     if(!core.checkMessage(message).valid){setError('回饋內容至少 10 字，最多 2000 字。');return;}
     const contact= !$('contact-value').disabled && emailCheckbox.checked ? $('contact-value').value.trim() : '';
@@ -293,7 +296,7 @@
     setError('');
     try{
       const result=await core.submit(core.normalizeFeedback({
-        source:'RealDate',category,target:targetSelect?.value||'mod',message,files,followUp:chosen,
+        source:'RealDate',category,target:targetSelect?.value||'mod',title:title.text,message,files,followUp:chosen,
         contactMethod:method,contactValue:contact,version:selected,gameVersion,
         emailNotify:chosen==='conversation' && method==='email' && !!contact && !!emailCheckbox.checked,
         language:document.documentElement.dataset.language==='en'?'en':'zh-Hant'

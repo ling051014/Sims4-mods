@@ -14,7 +14,7 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261212-admin-info-r3/);
+  assert.match(html,/admin\.css\?v=20261212-feedback-title-r1/);
   assert.match(html,/admin\.js\?v=20261212-admin-email-r5/);
 });
 
