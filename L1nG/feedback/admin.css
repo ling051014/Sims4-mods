@@ -64,6 +64,8 @@ body.admin-only{width:100%;min-height:100dvh}
   transition:transform .28s cubic-bezier(.22,.61,.36,1);
 }
 .admin-only .detail-layer.open .detail-panel{transform:translateX(0)}
+/* 程式初始焦點只定位對話容器；實際控制項仍沿用共用 focus-visible。 */
+.admin-only :is(.detail-panel,.admin-preview-card,.confirm-card)[tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){
   .admin-only .detail-layer,.admin-only .detail-panel{transition:none}
 }

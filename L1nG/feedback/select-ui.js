@@ -14,8 +14,8 @@ function refresh(entry){
   if(option.disabled||option.hidden)continue;
   const item=document.createElement('button');item.type='button';item.className='l1ng-select-item';item.role='option';item.textContent=option.textContent.trim();item.setAttribute('aria-selected',String(option.selected));
   if(option.selected)item.classList.add('selected');
-  item.addEventListener('click',()=>{
-   select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));refresh(entry);close();button.focus({preventScroll:true});
+  item.addEventListener('click',event=>{
+   select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));refresh(entry);close();if(!document.documentElement.classList.contains('admin-document')||event.detail===0)button.focus({preventScroll:true});
   });panel.appendChild(item);
  }
  position(entry);

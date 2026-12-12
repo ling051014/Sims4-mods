@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261212-feedback-title-r1/);
-  assert.match(html,/admin\.js\?v=20261212-admin-email-r5/);
+  assert.match(html,/admin\.css\?v=20261212-admin-focus-r1/);
+  assert.match(html,/admin\.js\?v=20261212-admin-focus-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -27,11 +27,11 @@ test('Drawer open, refresh without replay, and close restore list focus and scro
   const layer={inert:true,classList:{contains:key=>classes.has(key),add:key=>classes.add(key),remove:key=>classes.delete(key)},setAttribute:(k,v)=>{attrs[k]=v;}};
   const screen={inert:false};
   const control=name=>({isConnected:true,dataset:{feedbackId:'A'},focus:opts=>{assert.equal(opts.preventScroll,true);focused=name;}});
-  const opener=control('original row'),replacement=control('replacement row'),close=control('close'),refresh=control('refresh');
-  const ctx={layer,screen,opener,close,refresh,document:{querySelectorAll:()=>[replacement]},$:(id)=>({'detail-layer':layer,'admin-screen':screen,'detail-close':close,'feedback-refresh':refresh}[id]),lockDetailBackgroundScroll:()=>locks++,unlockDetailBackgroundScroll:()=>unlocks++};
+  const opener=control('original row'),replacement=control('replacement row'),close=control('dialog'),refresh=control('refresh');
+  const ctx={layer,screen,opener,close,refresh,document:{querySelectorAll:()=>[replacement]},$:(id)=>({'detail-layer':layer,'admin-screen':screen,'detail-panel':close,'feedback-refresh':refresh}[id]),lockDetailBackgroundScroll:()=>locks++,unlockDetailBackgroundScroll:()=>unlocks++};
   const api=runInNewContext('let detailOpener=null,detailOpenerId=null;\n'+js.slice(start,end)+'\n({showDetailDrawer,hideDetailDrawer})',ctx);
   api.showDetailDrawer('A',opener);
-  assert.equal(classes.has('open'),true);assert.equal(layer.inert,false);assert.equal(screen.inert,true);assert.equal(attrs['aria-hidden'],'false');assert.equal(focused,'close');assert.equal(locks,1);
+  assert.equal(classes.has('open'),true);assert.equal(layer.inert,false);assert.equal(screen.inert,true);assert.equal(attrs['aria-hidden'],'false');assert.equal(focused,'dialog');assert.equal(locks,1);
   api.showDetailDrawer('A',null);
   assert.equal(locks,1);
   opener.isConnected=false;api.hideDetailDrawer();
@@ -126,4 +126,21 @@ test('Information toggle and all seven original metadata fields preserve their b
  api.renderDetailInfo({...item,contact:null,gameVersion:''});
  assert.equal(fields.length,6);assert.equal(JSON.stringify(fields[5]),JSON.stringify(['電子郵件','未提供']));
  assert.ok(!js.includes('Discord')&&!js.includes('提交方式'));
+});
+
+test('Admin overlays focus their containers, preserving control focus indicators and keyboard return',()=>{
+ const js=read('admin.js'),html=read('admin.html'),css=read('admin.css');
+ for(const id of ['detail-panel','admin-preview-card','confirm-card']){
+   assert.match(html,new RegExp('id="'+id+'"[^>]*tabindex="-1"'));
+   assert.ok(js.includes("$('"+id+"')"));
+ }
+ assert.ok(!js.includes("$('detail-close')?.focus"));
+ assert.ok(!js.includes("$('admin-preview-close').focus"));
+ assert.match(js,/\$\('admin-preview-card'\)\.focus\(\{preventScroll:true\}\)/);
+ assert.match(js,/\$\('confirm-card'\)\?\.focus\(\{preventScroll:true\}\)/);
+ assert.match(css,/:is\(\.detail-panel,\.admin-preview-card,\.confirm-card\)\[tabindex="-1"\]:focus\{outline:none\}/);
+ assert.match(css,/\.detail-file-preview-button:focus-visible\{outline:2px/);
+ assert.match(css,/\.detail-info-trigger:focus-visible\{outline:2px/);
+ assert.match(read('admin-date-picker.js'),/close\(event\.detail===0\)/);
+ assert.match(read('select-ui.js'),/!document\.documentElement\.classList\.contains\('admin-document'\)\|\|event\.detail===0/);
 });
