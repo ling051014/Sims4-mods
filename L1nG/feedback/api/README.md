@@ -62,3 +62,11 @@
 - Resend 的 `onboarding@resend.dev` 只供首次測試，不能用來向任意玩家寄信；正式寄信前必須完成自有寄件網域驗證。
 - 如果缺少 `RESEND_API_KEY` 或呼叫失敗：回饋本身與私人憑證照常保存，Email 狀態顯示未能寄送，玩家可在限制時間後嘗試重寄。
 - Resend API 呼叫僅由 Worker 伺服器端發出，禁止將 Key 放入前端；任何測試都不得向真實玩家信箱寄信。
+
+## 2026-12-12 · 回饋標題部署
+
+1. 備份現有 D1 資料庫，確認使用 `l1ng-feedback-db`；以 D1 Console 的 `PRAGMA table_info(feedback);` 檢查尚無 title 欄位。
+2. 僅執行一次 `migrations/20261212_feedback_title.sql`。不要重跑 schema.sql；既有資料原樣保留。
+3. **部署 main 的 worker.js** 至既有 l1ng-feedback-api Worker，保留所有現有變數、Secrets、Routes、D1/R2/Email 綁定。重構分支 Worker 沒有正式分支的玩家 Email 通知，不可替換正式 Worker。
+4. 新版 `POST /v2/feedback` 共用原驗證、附件及保存流程，但拒絕缺少、空白、換行或超過 80 UTF-16 字元的標題；`POST /v1/feedback` 仍接收部署前已開啟的舊表單，未提供標題時保存 NULL。查詢、回覆、管理路由不改。
+5. 可先從正式來源發出不含標題的測試 POST 至新版端點，應回傳 400 且不寫入資料。確認 Worker 與 D1 都更新後才發布使用新版端點的官網表單；正式端到端驗收須使用自己的測試資料。

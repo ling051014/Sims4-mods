@@ -46,8 +46,8 @@ function harness({key=true,failSend=false}={}){
          },
          async run(){
            if(sql.startsWith('INSERT INTO feedback (')){
-             const [id,source,category,target,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at]=a;
-             feedback.set(id,{id,source,category,target,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at});
+             const [id,source,category,target,title,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at]=a;
+             feedback.set(id,{id,source,category,target,title,message,follow_up,receipt_hash,contact_method,contact_value,version,game_version,status,created_at,updated_at});
            }else if(sql.startsWith('INSERT INTO email_notifications')){
              notifications.set(a[0],{feedback_id:a[0],email:a[1],language:a[2],state:'pending',verify_hash:null,verify_expires_at:null,verified_at:null,last_verification_sent_at:null,unsubscribe_hash:null});
            }else if(sql.startsWith("UPDATE email_notifications SET state='pending'")){
