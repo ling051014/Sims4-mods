@@ -371,6 +371,9 @@ body.admin-only{width:100%;min-height:100dvh}
   background:var(--surface);color:var(--ink);font-size:12px;white-space:nowrap
 }
 .admin-only .admin-date-range-trigger .admin-date-value{font-variant-numeric:tabular-nums}
+.admin-only .admin-date-range-trigger .admin-date-chevron{flex-shrink:0;color:var(--muted);transition:transform .18s ease}
+.admin-only .admin-date-range-trigger[aria-expanded="true"] .admin-date-chevron{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.admin-only .admin-date-range-trigger .admin-date-chevron{transition:none}}
 .admin-only .admin-date-range-trigger:hover,
 .admin-only .admin-date-range-trigger[aria-expanded="true"]{
   border-color:var(--primary-line);background:var(--subtle)
