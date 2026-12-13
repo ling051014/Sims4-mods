@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-row-r1/);
-  assert.match(html,/admin\.js\?v=20261213-admin-inbox-r2/);
+  assert.match(html,/admin\.css\?v=20261214-admin-grid-r1/);
+  assert.match(html,/admin\.js\?v=20261214-admin-grid-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -148,12 +148,22 @@ test('Admin overlays focus their containers, preserving control focus indicators
 test('Unread indicators do not tint rows and the navigation count remains the total',()=>{
  const css=read('admin.css'),js=read('admin.js');
  assert.doesNotMatch(css,/\.feedback-row\.is-unread\s*\{[^}]*background/);
- assert.ok(css.includes('.feedback-row.is-unread .row-primary strong::before'));
+ assert.ok(css.includes('.feedback-row.is-unread .row-primary::before'));
  assert.ok(js.includes("if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);"));
 });
 
 test('Clickable feedback rows use pointer and recent rows have horizontal padding',()=>{
  const css=read('admin.css');
  assert.ok(css.includes('.admin-only #panel-feedback .feedback-row{width:100%;cursor:pointer}'));
- assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 14px;cursor:pointer/);
+ assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 18px;cursor:pointer/);
+});
+
+test('Feedback table headers and rows share column geometry and unread dots do not shift titles',()=>{
+ const css=read('admin.css'),js=read('admin.js');
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{column-gap:16px;padding-inline:20px\}/);
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,12%\)\) minmax\(0,18%\) 36px\}/);
+ assert.match(css,/\.feedback-row\.is-unread \.row-primary::before\{[^}]*position:absolute/);
+ assert.ok(!css.includes('.row-primary strong::before'));
+ assert.match(css,/\.row-meta\{display:flex;align-items:center;flex-wrap:wrap;gap:6px/);
+ assert.ok(js.includes("primary.append(meta)"));
 });

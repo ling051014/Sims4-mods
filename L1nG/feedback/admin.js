@@ -316,12 +316,14 @@
       const primary = el('div','row-primary');
       primary.append(el('strong','',item.title));
       primary.append(el('span','excerpt',item.latestPlayerMessage??item.message));
-      if(item.readSupported&&item.unread)primary.append(el('span','unread-label','未讀'+(item.unreadCount>1?' · '+item.unreadCount+' 則新訊息':'')));
-      primary.append(el('span','row-id',item.id));
+      const meta=el('div','row-meta');
+      if(item.readSupported&&item.unread)meta.append(el('span','unread-label','未讀'+(item.unreadCount>1?' · '+item.unreadCount+' 則新訊息':'')));
+      meta.append(el('span','row-id',item.id));
       const contactTag = el('span','contact-tag ' + (item.contact ? 'has-contact' : 'anonymous'),
         item.contact ? '已留聯絡方式' : '未留聯絡方式');
-      primary.append(contactTag);
-      primary.append(el('span','reply-badge ' + (replyState(item) === 'unknown' ? 'neutral' : ''),replyLabel(item)));
+      meta.append(contactTag);
+      meta.append(el('span','reply-badge ' + (replyState(item) === 'unknown' ? 'neutral' : ''),replyLabel(item)));
+      primary.append(meta);
       row.append(primary);
       row.append(el('span','row-text row-source',item.site));
       const type = el('span','row-type');
