@@ -1,4 +1,4 @@
-/* L1nG Dashboard：回饋列表與對話共用 feedback.css 的現行版面。
+/* L1nG Dashboard：收件匣由 admin.css 管理，其他共用元件沿用 feedback.css。
  * 僅呈現 Worker/D1 實際回傳的資料，不載入示範回饋。
  */
 (() => {
@@ -284,11 +284,7 @@
       render();
     }catch(error){notify(error.message);}
   }
-  const recentTimeFormatter=new Intl.DateTimeFormat('sv-SE',{timeZone:window.L1nGAdminTime.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-  function recentTime(value){
-    const date=new Date(value);
-    return value&&Number.isFinite(date.getTime())?recentTimeFormatter.format(date).slice(5).replace('-','/'):'未知';
-  }
+  const recentTime=window.L1nGAdminTime.recent;
   function renderRecent(){
     const root=$('overview-recent');if(!root)return;
     root.replaceChildren();root.removeAttribute('aria-busy');
@@ -710,6 +706,7 @@
     button.classList.toggle('chosen',(button.dataset.status) === filterStatus));
   showPage(['overview','analytics','feedback','settings'].includes(initialView.page)
     ? initialView.page : 'overview');
+  window.L1nGAdminTime.bindGreeting($('overview-greeting'));
   showListSkeleton();
   const recent=$('overview-recent');
   if(recent){

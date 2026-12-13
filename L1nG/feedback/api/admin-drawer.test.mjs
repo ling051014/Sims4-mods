@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-recent-r2/);
-  assert.match(html,/admin\.js\?v=20261214-admin-recent-r2/);
+  assert.match(html,/admin\.css\?v=20261214-inbox-architecture-r1/);
+  assert.match(html,/admin\.js\?v=20261214-inbox-architecture-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -148,21 +148,23 @@ test('Admin overlays focus their containers, preserving control focus indicators
 test('Unread indicators do not tint rows and the navigation count remains the total',()=>{
  const css=read('admin.css'),js=read('admin.js');
  assert.doesNotMatch(css,/\.feedback-row\.is-unread\s*\{[^}]*background/);
- assert.ok(css.includes('.feedback-row.is-unread .row-primary::before'));
+ assert.match(css,/\.feedback-row\.is-unread \.row-primary::before\{visibility:visible\}/);
  assert.ok(js.includes("if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);"));
 });
 
 test('Clickable feedback rows use pointer and recent rows have horizontal padding',()=>{
  const css=read('admin.css');
- assert.ok(css.includes('.admin-only #panel-feedback .feedback-row{width:100%;cursor:pointer}'));
- assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 12px 12px 26px;cursor:pointer/);
+ assert.match(css,/\.admin-only \.feedback-row\{[^}]*width:100%;[^}]*cursor:pointer/s);
+ assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 12px 12px 9px;min-height:0/);
 });
 
 test('Feedback table headers and rows share column geometry and unread dots do not shift titles',()=>{
  const css=read('admin.css'),js=read('admin.js');
- assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{column-gap:16px;padding-inline:28px 20px\}/);
- assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,10%\)\) minmax\(0,18%\) 36px\}/);
- assert.match(css,/\.feedback-row\.is-unread \.row-primary::before\{[^}]*position:absolute/);
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*column-gap:16px;padding-inline:11px 20px/);
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,10%\)\) minmax\(0,18%\) 36px/);
+ assert.match(css,/\.feedback-row \.row-primary\{[^}]*grid-template-columns:7px minmax\(0,1fr\)/);
+ assert.match(css,/\.feedback-row \.row-primary::before\{[^}]*grid-column:1;grid-row:1;align-self:center/);
+ assert.doesNotMatch(css,/\.row-primary::before\{[^}]*(?:position:absolute|inset-inline-start)/);
  assert.ok(!css.includes('.row-primary strong::before'));
  assert.match(css,/\.row-meta\{display:flex;align-items:center;flex-wrap:wrap;gap:6px/);
  assert.ok(js.includes("primary.append(meta)"));
@@ -180,9 +182,36 @@ test('Feedback menu supports independent status changes and spam uses theme red'
 test('Recent inbox uses compact time, inline unread label and expanded hover area',()=>{
  const css=read('admin.css'),js=read('admin.js');
  assert.match(css,/\.overview-recent\{margin-inline:-12px\}/);
- assert.match(css,/\.recent-feedback-row\{grid-template-columns:minmax\(0,1fr\) auto/);
+ assert.match(css,/\.recent-feedback-row\{\s*grid-template-columns:minmax\(0,1fr\) auto/);
  assert.match(css,/--unread-accent:#006be6/);
  assert.match(css,/--unread-accent:#469bff/);
  assert.match(js,/meta\.append\(el\('span','unread-label','未讀'\)\)/);
  assert.match(js,/time\.title=dateText\(item\.createdAt\)/);
+});
+
+test('Legacy preview grid is isolated from the live administration inbox',()=>{
+ const shared=read('feedback.css'),css=read('admin.css');
+ for(const match of shared.matchAll(/([^{}]*(?:\.feedback-row|\.table-header|\.row-primary|\.row-text)[^{}]*)\{[^{}]*\}/g)){
+   for(const selector of match[1].split(','))assert.match(selector,/:where\(body:not\(\.admin-only\)\)/);
+ }
+ assert.match(css,/@media\(max-width:800px\)\{[\s\S]*?#panel-feedback \.table-header\{display:none\}/);
+ assert.match(css,/--stat-grid-columns:repeat\(5,minmax\(0,1fr\)\)/);
+});
+
+test('Taipei timestamps use 24-hour time and greetings change at all five boundaries',()=>{
+ const window={};
+ runInNewContext(read('admin-time.js'),{window});
+ const t=window.L1nGAdminTime;
+ const at=(hour,minute)=>'2026-12-14T'+hour+':'+minute+':00+08:00';
+ assert.equal(t.timestamp(at('00','00')),'2026年12月14日 00:00（UTC+8）');
+ assert.equal(t.timestamp('2026-12-13T15:52:00Z'),'2026年12月13日 23:52（UTC+8）');
+ assert.equal(t.recent('2026-12-13T15:52:00Z'),'12/13 23:52');
+ assert.equal(t.clock(at('00','00')),'00:00:00（UTC+8）');
+ for(const [h,m,expected] of [['00','00','夜深了'],['04','59','夜深了'],['05','00','早安'],['10','59','早安'],['11','00','午安'],['12','59','午安'],['13','00','下午好'],['17','59','下午好'],['18','00','晚安'],['23','59','晚安']]){
+   assert.equal(t.greeting(new Date(at(h,m))),expected+'，歡迎回來。');
+ }
+ assert.equal(t.timestamp(null),'未知');
+ assert.equal(t.recent('invalid'),'未知');
+ assert.match(read('admin.html'),/id="overview-greeting"/);
+ assert.match(read('admin.js'),/L1nGAdminTime\.bindGreeting/);
 });
