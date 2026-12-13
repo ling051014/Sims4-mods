@@ -84,6 +84,59 @@
                 '<div class="sk-release-section-items">' + repeat(3, () => block("sk-wide-copy")) +
             '</div></div>') + '</div></div></div>';
 
+    // 問題反饋以初始化完成的預設狀態為準：錯誤回報、RealDate 模組、匿名對話。
+    // 模組及遊戲版本在此狀態會顯示；Email 選項預設收合。
+    const feedbackField = (key, content, extra = "") =>
+        '<div class="sk-feedback-field" data-sk-field="' + key + '">' +
+            '<div class="sk-feedback-heading">' + block("sk-feedback-label") + extra + '</div>' +
+            content + '</div>';
+    const feedbackInput = (key, select = false, info = false) => feedbackField(key,
+        '<div class="sk-feedback-input">' + block("sk-feedback-input-copy") +
+            (select ? block("sk-feedback-chevron") : "") + '</div>',
+        info ? block("sk-feedback-info") : "");
+    const feedbackChoices = () => '<div class="sk-feedback-types">' +
+        repeat(3, () => '<div class="sk-feedback-choice">' + block("sk-feedback-icon") +
+            block("sk-feedback-choice-copy") + '</div>') + '</div>';
+    const feedbackReplies = () => '<div class="sk-feedback-replies">' +
+        repeat(2, () => '<div class="sk-feedback-reply">' + block("sk-feedback-radio") +
+            '<div class="sk-feedback-copy">' + block("sk-feedback-choice-copy") +
+            block("sk-feedback-copy-line") + block("sk-feedback-copy-line short") +
+            '</div></div>') + '</div>';
+    const feedbackAside = () => '<aside class="sk-feedback-aside">' +
+        '<div class="sk-feedback-aside-title">' + block("sk-feedback-copy-line") +
+        block("sk-feedback-copy-line short") + '</div>' +
+        '<div class="sk-feedback-copy">' + repeat(3, () => block("sk-feedback-copy-line")) +
+        block("sk-feedback-copy-line short") + '</div>' +
+        '<div class="sk-feedback-tags">' + repeat(3, () => block("sk-feedback-tag")) + '</div>' +
+        '<div class="sk-feedback-aside-link">' + block("sk-feedback-choice-copy") +
+        block("sk-feedback-chevron") + '</div>' +
+        '<div class="sk-feedback-steps">' + repeat(3, () =>
+            '<div class="sk-feedback-step">' + block("sk-feedback-icon") +
+            '<div class="sk-feedback-copy">' + block("sk-feedback-choice-copy") +
+            block("sk-feedback-copy-line") + '</div></div>') + '</div></aside>';
+    const feedbackForm = () => '<div class="sk-feedback-form"><div class="sk-feedback-fields">' +
+        feedbackField("type", feedbackChoices()) +
+        feedbackInput("target", true) +
+        feedbackInput("module-version", true, true) +
+        feedbackInput("game-version", false, true) +
+        feedbackInput("title") +
+        feedbackField("message", '<div class="sk-feedback-textarea">' +
+            block("sk-feedback-copy-line") + block("sk-feedback-copy-line short") + '</div>') +
+        feedbackField("attachment", '<div class="sk-feedback-upload">' +
+            block("sk-feedback-upload-icon") + block("sk-feedback-choice-copy") +
+            block("sk-feedback-copy-line short") + '</div>') +
+        feedbackField("reply", feedbackReplies()) +
+        '<div class="sk-feedback-field" data-sk-field="contact"><div class="sk-feedback-contact">' +
+            block("sk-feedback-contact-icon") + '<div class="sk-feedback-copy">' +
+            block("sk-feedback-choice-copy") + block("sk-feedback-copy-line") + '</div>' +
+            block("sk-feedback-chevron") + '</div></div>' +
+        feedbackField("verification", block("sk-feedback-verification")) +
+        '</div><div class="sk-feedback-footer">' +
+        '<div class="sk-feedback-policy">' + block("sk-feedback-icon") +
+        '<div class="sk-feedback-copy">' + block("sk-feedback-copy-line") +
+        block("sk-feedback-copy-line short") + '</div></div>' +
+        block("sk-feedback-submit") + '</div></div>';
+
     // 與首頁更新日誌共用的五筆佔位；網路請求尚未完成時持續顯示。
     const homeUpdates = () =>
         '<div class="sk-home-updates" aria-hidden="true">' +
@@ -218,12 +271,8 @@
                 '</div>' + twoButtons()) +
                 '<div class="sk-realdate-body sk-changelog-list">' + repeat(8, releaseRow) + '</div>',
 
-        "realdate-content": () => rd() + '<div class="sk-realdate-body sk-feedback-layout">' +
-            '<aside class="sk-feedback-aside">' + title() + rowLines() + rowLines() + '</aside>' +
-            '<div class="sk-feedback-form">' + title() +
-            repeat(5, () => '<div class="sk-feedback-field">' + block("sk-medium-copy") +
-                block("sk-feedback-input") + '</div>') +
-            block("sk-button") + '</div></div>',
+        "realdate-content": () => rd(block("sk-wide-copy"), true) +
+            '<div class="sk-feedback-layout">' + feedbackAside() + feedbackForm() + '</div>',
         "l1ng-content": () => bar("home") + '<div class="sk-realdate-body">' + title() + feature() + '</div>',
         "product": () => bar("product") + '<div class="sk-realdate-body">' + title() + feature() + '</div>'
     };
