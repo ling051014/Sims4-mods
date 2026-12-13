@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-select-r1/);
-  assert.match(html,/admin\.js\?v=20261214-inbox-date-r2/);
+  assert.match(html,/admin\.css\?v=20261214-unread-count-r1/);
+  assert.match(html,/admin\.js\?v=20261214-unread-count-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -179,13 +179,13 @@ test('Feedback menu supports independent status changes and spam uses theme red'
  assert.match(css,/\.stat-card\[data-status="spam"\] \.stat-icon\{background:var\(--red-bg\);color:var\(--red\)\}/);
 });
 
-test('Recent inbox uses compact time, inline unread label and expanded hover area',()=>{
+test('Recent inbox uses compact time, shared unread count and expanded hover area',()=>{
  const css=read('admin.css'),js=read('admin.js');
  assert.match(css,/\.overview-recent\{margin-inline:-12px\}/);
  assert.match(css,/\.recent-feedback-row\{\s*grid-template-columns:minmax\(0,1fr\) auto/);
  assert.match(css,/--unread-accent:#006be6/);
  assert.match(css,/--unread-accent:#469bff/);
- assert.match(js,/meta\.append\(el\('span','unread-label','未讀'\)\)/);
+ assert.match(js,/renderReadState\(row,meta,item,item\.title\+/);
  assert.match(js,/time\.title=dateText\(item\.createdAt\)/);
 });
 
@@ -266,4 +266,29 @@ test('Admin select and calendar chevrons rotate with their real expanded state',
  assert.match(date,/setAttribute\('aria-expanded','false'\)/);
  assert.match(shared,/@media\(prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{[^}]*transition-duration:\.01ms/);
  assert.match(css,/\.ops-guide-topic\[open\] summary::after\{transform:translateY\(4px\) rotate\(225deg\)/);
+});
+
+test('Both inbox views omit redundant unread text and share the multi-message count',()=>{
+ const js=read('admin.js'),css=read('admin.css');
+ const source=js.slice(js.indexOf('  function renderReadState('),js.indexOf('  const recentTime='));
+ const render=runInNewContext(source+'\nrenderReadState',{el:(tag,className,textContent)=>({tag,className,textContent})});
+ const cases=[
+   [{readSupported:true,unread:false,unreadCount:3},false,''],
+   [{readSupported:true,unread:true,unreadCount:0},true,''],
+   [{readSupported:true,unread:true,unreadCount:1},true,''],
+   [{readSupported:true,unread:true,unreadCount:2},true,'2 則新訊息'],
+   [{readSupported:true,unread:true,unreadCount:3},true,'3 則新訊息'],
+   [{readSupported:false,unread:true,unreadCount:3},false,'']
+ ];
+ for(const [item,unread,count] of cases){
+   const attrs={},classes={},children=[];
+   render({classList:{toggle:(key,value)=>classes[key]=value},setAttribute:(key,value)=>attrs[key]=value},{append:node=>children.push(node)},item,'查看回饋');
+   assert.equal(classes['is-unread'],unread);
+   assert.equal(attrs['aria-label'],'查看回饋'+(unread?'，未讀'+(count?'，'+count:''):''));
+   assert.equal(children.length,count?1:0);
+   if(count){assert.equal(children[0].className,'unread-count');assert.equal(children[0].textContent,count);}
+ }
+ assert.equal((js.match(/renderReadState\(row,meta,item,/g)||[]).length,3);
+ assert.doesNotMatch(js+css,/unread-label/);
+ assert.match(css,/\.unread-count\{[^}]*color:var\(--unread-accent\)/);
 });

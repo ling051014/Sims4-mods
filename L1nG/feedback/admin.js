@@ -284,6 +284,13 @@
       render();
     }catch(error){notify(error.message);}
   }
+  function renderReadState(row,meta,item,accessibleLabel){
+    const unread=Boolean(item.readSupported&&item.unread===true);
+    const count=unread&&item.unreadCount>1?item.unreadCount+' 則新訊息':'';
+    row.classList.toggle('is-unread',unread);
+    row.setAttribute('aria-label',accessibleLabel+(unread?'，未讀'+(count?'，'+count:''):''));
+    if(count)meta.append(el('span','unread-count',count));
+  }
   const recentTime=window.L1nGAdminTime.recent;
   function renderRecent(){
     const root=$('overview-recent');if(!root)return;
@@ -291,13 +298,12 @@
     if(!entries.length){root.append(el('p','hint','目前沒有回饋紀錄。'));return;}
     for(const item of entries.slice(0,3)){
       const row=el('button','feedback-row recent-feedback-row');row.type='button';row.dataset.feedbackId=item.id;
-      row.classList.toggle('is-unread',item.readSupported&&item.unread===true);
       const primary=el('div','row-primary');primary.append(el('strong','',item.title));
       const meta=el('div','recent-meta');
       meta.append(el('span','excerpt',item.site+' · '+categoryLabel(item.category)+' · '+label(item.status)));
-      if(item.readSupported&&item.unread)meta.append(el('span','unread-label','未讀'));
       primary.append(meta);
       const time=el('span','row-text',recentTime(item.createdAt));time.title=dateText(item.createdAt);
+      renderReadState(row,meta,item,item.title+'，'+meta.textContent+'，'+time.textContent);
       row.append(primary,time);
       row.addEventListener('click',()=>openDetail(item.id,row));root.append(row);
     }
@@ -339,14 +345,12 @@
     for (const item of selected) {
       const row = el('div','feedback-row');
       row.tabIndex=0;row.setAttribute('role','button');
-      row.classList.toggle('is-unread',item.readSupported&&item.unread===true);
       row.dataset.feedbackId = item.id;
-      row.setAttribute('aria-label','查看 ' + item.title + ' 的詳細內容');
       const primary = el('div','row-primary');
       primary.append(el('strong','',item.title));
       primary.append(el('span','excerpt',item.latestPlayerMessage??item.message));
       const meta=el('div','row-meta');
-      if(item.readSupported&&item.unread)meta.append(el('span','unread-label','未讀'+(item.unreadCount>1?' · '+item.unreadCount+' 則新訊息':'')));
+      renderReadState(row,meta,item,'查看 '+item.title+' 的詳細內容');
       meta.append(el('span','row-id',item.id));
       const contactTag = el('span','contact-tag ' + (item.contact ? 'has-contact' : 'anonymous'),
         item.contact ? '已留聯絡方式' : '未留聯絡方式');
