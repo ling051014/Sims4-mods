@@ -553,7 +553,7 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .feedback-row .row-meta .row-id{overflow-wrap:anywhere}
 .admin-only .feedback-more{justify-self:end}
 .admin-only .feedback-read-menu{z-index:150}
-.admin-only .recent-feedback-row{grid-template-columns:minmax(0,1fr) minmax(0,auto);min-height:0;padding:12px 18px;cursor:pointer}
+.admin-only .recent-feedback-row{grid-template-columns:minmax(0,1fr) minmax(0,30%);min-height:0;padding:12px 18px 12px 34px;cursor:pointer}
 .admin-only .recent-feedback-row .row-text{white-space:normal;overflow-wrap:anywhere;text-align:right}
 .admin-only .recent-feedback-row .row-primary{grid-column:1;grid-row:1}
 .admin-only .recent-feedback-row .row-text{grid-column:2;grid-row:1}

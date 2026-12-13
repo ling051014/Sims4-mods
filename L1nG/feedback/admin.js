@@ -166,6 +166,7 @@
     // 若回傳資料缺少最後一則訊息作者，顯示未知狀態以避免誤判等待對象。
     return 'unknown';
   };
+  const conversationKind = item => item.followUp === 'conversation' ? '匿名對話' : '單次回饋';
   const replyLabel = item => {
     if (item.followUp !== 'conversation') return '單次回饋';
     if (item.status === 'done' || item.status === 'spam') return '已結案';
@@ -346,7 +347,9 @@
       const contactTag = el('span','contact-tag ' + (item.contact ? 'has-contact' : 'anonymous'),
         item.contact ? '已留聯絡方式' : '未留聯絡方式');
       meta.append(contactTag);
-      meta.append(el('span','reply-badge ' + (replyState(item) === 'unknown' ? 'neutral' : ''),replyLabel(item)));
+      const kind = conversationKind(item), state = replyLabel(item);
+      meta.append(el('span','reply-badge',kind));
+      if(state !== kind)meta.append(el('span','reply-badge neutral',state));
       primary.append(meta);
       row.append(primary);
       row.append(el('span','row-text row-source',item.site));
@@ -515,7 +518,7 @@
   }
   function updateDetailTags(item){
     const tags=$('detail-head-tags');if(!tags)return;tags.replaceChildren();
-    const typeName = item.followUp === 'conversation' ? '匿名對話' : '單次回饋';
+    const typeName = conversationKind(item);
     const stateName = replyLabel(item);
     const kind = stateName === typeName ? typeName : typeName + ' · ' + stateName;
     tags.append(
