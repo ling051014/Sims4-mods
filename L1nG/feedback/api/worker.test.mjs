@@ -219,10 +219,10 @@ function offlineFeedbackHarness(){
               attachments.push({id,feedback_id,reply_id,r2_key,name,content_type,size,created_at});
               return;
             }
-            if(sql.startsWith("UPDATE feedback SET status='progress'")){
+            if(sql.startsWith("UPDATE feedback SET updated_at=")||sql.startsWith("UPDATE feedback SET status='progress'")){
               const row=feedback.get(values[1]);
               if(!row)throw new Error('Missing offline feedback');
-              row.status='progress';
+              if(sql.includes("status='progress'"))row.status='progress';
               row.updated_at=values[0];
               return;
             }
@@ -280,7 +280,7 @@ test('離線完整流程：通過驗證後提交、取得私人憑證、查詢�
     const second=await lookup(item.receipt);
     assert.equal(second.status,200);
     const data=(await second.json()).feedback;
-    assert.equal(data.status,'progress');
+    assert.equal(data.status,'pending');
     assert.equal(data.messages.length,1);
     assert.equal(data.messages[0].author,'player');
     assert.equal(data.messages[0].body,'玩家追問：測試匿名回覆可否正常保存');

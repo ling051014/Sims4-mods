@@ -416,7 +416,7 @@ async function reply(req,env,origin,ctx){
     saved=await saveFiles(inspected.files,row.id,env);
     const statements=[
       env.DB.prepare("INSERT INTO replies (id,feedback_id,author,body,created_at) VALUES (?,?,?,?,?)").bind(id,row.id,"player",body,created),
-      env.DB.prepare("UPDATE feedback SET status='progress',updated_at=? WHERE id=?").bind(created,row.id)
+      env.DB.prepare("UPDATE feedback SET updated_at=? WHERE id=?").bind(created,row.id)
     ];
     for(const a of saved)statements.push(env.DB.prepare("INSERT INTO attachments (id,feedback_id,reply_id,r2_key,name,content_type,size,created_at) VALUES (?,?,?,?,?,?,?,?)").bind(a.id,row.id,id,a.key,a.name,a.type,a.size,created));
     await env.DB.batch(statements);
@@ -451,16 +451,47 @@ async function checkAdmin(request,env){
     return await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,signature,enc.encode(pieces[0]+"."+pieces[1]));
   }catch(_){return false;}
 }
+// 管理員共用已讀紀錄，不改動案件處理狀態或公開玩家資料。
+const adminReadColumns = `COALESCE(a.read_count,0) AS read_count, COALESCE(a.manual_unread,0) AS manual_unread,
+  1+(SELECT count(*) FROM replies r WHERE r.feedback_id=f.id AND r.author='player') AS player_count,
+  (SELECT author FROM replies r WHERE r.feedback_id=f.id ORDER BY created_at DESC,id DESC LIMIT 1) AS last_reply_author,
+  (SELECT body FROM replies r WHERE r.feedback_id=f.id AND r.author='player' ORDER BY created_at DESC,id DESC LIMIT 1) AS latest_player_message`;
+const adminReadFields = row => ({
+  readSupported:true, playerCount:Number(row.player_count),
+  unreadCount:Math.max(0,Number(row.player_count)-Number(row.read_count)),
+  unread:!!row.manual_unread || Number(row.player_count)>Number(row.read_count),
+  lastReplyAuthor:row.last_reply_author??null, latestPlayerMessage:row.latest_player_message??row.message
+});
+async function adminReadRow(env,id){
+  return env.DB.prepare(`SELECT f.*, ${adminReadColumns} FROM feedback f LEFT JOIN admin_feedback_read a ON a.feedback_id=f.id WHERE f.id=?`).bind(id).first();
+}
 async function admin(req,env,path,ctx){
   if(!await checkAdmin(req,env))return fail("未授權的管理操作。",403);
   const bits=path.split("/").filter(Boolean),id=bits[3];
   if(req.method==="GET" && bits.length===3){
-    const result=await env.DB.prepare("SELECT id,source,category,target,title,message,follow_up,status,created_at,updated_at,contact_method,contact_value,version,game_version FROM feedback ORDER BY created_at DESC LIMIT 200").all();
-    return json({ok:true,items:result.results.map(r=>formatFeedback(r,[],[],true))});
+    const result=await env.DB.prepare(`SELECT f.*, ${adminReadColumns} FROM feedback f LEFT JOIN admin_feedback_read a ON a.feedback_id=f.id ORDER BY f.created_at DESC,f.id DESC LIMIT 200`).all();
+    return json({ok:true,items:result.results.map(r=>({...formatFeedback(r,[],[],true),...adminReadFields(r)}))});
   }
   if(!/^LNG-[A-Z0-9]{12}$/.test(id||""))return fail("回饋編號不正確。",404);
   const record=await readRecord(env,id);if(!record)return fail("找不到回饋。",404);
-  if(req.method==="GET"&&bits.length===4)return json({ok:true,feedback:formatFeedback(record.row,record.messages,record.attachments,true)});
+  if(req.method==="GET"&&bits.length===4){
+    const row=await adminReadRow(env,id);
+    if(!row)return fail("找不到回饋。",404);
+    // 只標記實際傳回的玩家訊息數；載入期間抵達的新訊息仍是未讀。
+    const fields=adminReadFields(row);
+    fields.playerCount=1+record.messages.filter(m=>m.author==="player").length;
+    return json({ok:true,feedback:{...formatFeedback(record.row,record.messages,record.attachments,true),...fields}});
+  }
+  if(req.method==="PATCH"&&bits.length===5&&bits[4]==="read"){
+    let body;try{body=await req.json();}catch(_){return fail("內容格式不正確。");}
+    if(typeof body?.unread!=="boolean"||!Number.isSafeInteger(body.playerCount)||body.playerCount<1)return fail("已讀狀態不正確。");
+    const row=await adminReadRow(env,id);
+    if(!row||body.playerCount>Number(row.player_count))return fail("訊息版本不正確。",409);
+    await env.DB.prepare(`INSERT INTO admin_feedback_read(feedback_id,read_count,manual_unread) VALUES (?,?,?)
+      ON CONFLICT(feedback_id) DO UPDATE SET read_count=MAX(admin_feedback_read.read_count,excluded.read_count),manual_unread=excluded.manual_unread`).bind(id,body.unread?0:body.playerCount,body.unread?1:0).run();
+    const updated=await adminReadRow(env,id);
+    return json({ok:true,...adminReadFields(updated)});
+  }
   if(req.method==="PATCH"&&bits.length===4){
     let body;try{body=await req.json();}catch(_){return fail("內容格式不正確。");}
     if(!["pending","progress","done","spam"].includes(body.status))return fail("狀態不正確。");

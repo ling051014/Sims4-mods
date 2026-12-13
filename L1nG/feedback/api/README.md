@@ -70,3 +70,6 @@
 3. **部署 main 的 worker.js** 至既有 l1ng-feedback-api Worker，保留所有現有變數、Secrets、Routes、D1/R2/Email 綁定。重構分支 Worker 沒有正式分支的玩家 Email 通知，不可替換正式 Worker。
 4. 新版 `POST /v2/feedback` 共用原驗證、附件及保存流程，但拒絕缺少、空白、換行或超過 80 UTF-16 字元的標題；`POST /v1/feedback` 仍接收部署前已開啟的舊表單，未提供標題時保存 NULL。查詢、回覆、管理路由不改。
 5. 可先從正式來源發出不含標題的測試 POST 至新版端點，應回傳 400 且不寫入資料。確認 Worker 與 D1 都更新後才發布使用新版端點的官網表單；正式端到端驗收須使用自己的測試資料。
+
+## 未讀管理部署
+先備份 D1，執行 `migrations/20261213_admin_read.sql` 一次（既有案件初始化為已讀），再部署 main Worker。保留既有綁定。管理 API 的 PATCH /feedback/:id/read 接受 unread 與實際已載入的 playerCount；不更改處理狀態。舊 Worker 不提供 readSupported，前端不啟用已讀操作。

@@ -234,25 +234,66 @@
     const area = document.querySelector('.admin-main');
     if (area) area.scrollTop = 0;
   }
+  let readMenu=null;
+  function closeReadMenu(){readMenu?.remove();readMenu=null;}
+  function openReadMenu(item,trigger){
+    if(readMenu){closeReadMenu();return;}
+    const menu=el('div','l1ng-select-panel feedback-read-menu');readMenu=menu;
+    const action=el('button','l1ng-select-item',item.unread?'標記為已讀':'標記為未讀');action.type='button';
+    action.addEventListener('click',()=>{closeReadMenu();void updateRead(item,!item.unread);});
+    menu.append(action);document.body.append(menu);
+    const rect=trigger.getBoundingClientRect();
+    menu.style.width='150px';menu.style.left=Math.max(8,Math.min(innerWidth-158,rect.right-150))+'px';
+    menu.style.top=Math.max(8,Math.min(innerHeight-menu.offsetHeight-8,rect.bottom+5))+'px';
+    action.focus({preventScroll:true});
+  }
+  document.addEventListener('pointerdown',e=>{if(readMenu&&!readMenu.contains(e.target)&&!e.target.closest('.feedback-more'))closeReadMenu();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReadMenu();});
+  async function updateRead(item,unread){
+    if(!item.readSupported)return;
+    try{
+      const result=await api('/feedback/'+encodeURIComponent(item.id)+'/read','PATCH',{unread,playerCount:item.playerCount});
+      const entry=entries.find(e=>e.id===item.id);
+      if(entry)Object.assign(entry,result);
+      if(current?.id===item.id)Object.assign(current,result);
+      render();
+    }catch(error){notify(error.message);}
+  }
+  function renderRecent(){
+    const root=$('overview-recent');if(!root)return;
+    root.replaceChildren();root.removeAttribute('aria-busy');
+    if(!entries.length){root.append(el('p','hint','目前沒有回饋紀錄。'));return;}
+    for(const item of entries.slice(0,3)){
+      const row=el('button','feedback-row recent-feedback-row');row.type='button';row.dataset.feedbackId=item.id;
+      row.classList.toggle('is-unread',item.readSupported&&item.unread===true);
+      const primary=el('div','row-primary');primary.append(el('strong','',item.title));
+      primary.append(el('span','excerpt',item.site+' · '+categoryLabel(item.category)+' · '+label(item.status)));
+      if(item.readSupported&&item.unread)primary.append(el('span','unread-label','未讀'));
+      row.append(primary,el('span','row-text',dateText(item.createdAt)));
+      row.addEventListener('click',()=>openDetail(item.id,row));root.append(row);
+    }
+  }
   function render() {
+    closeReadMenu();
     for (const key of idList) {
       const n = key === 'all' ? entries.length : entries.filter(e => e.status === key).length;
       if ($('count-' + key)) $('count-' + key).textContent = String(n);
-      if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);
+      if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(entries.filter(e=>e.readSupported&&e.unread).length);
     }
     if ($('ov-pending')) $('ov-pending').textContent = String(entries.filter(e => e.status === 'pending').length);
     const search = ($('search-input')?.value || '').trim().toLocaleLowerCase('zh-TW');
     const site = $('site-filter')?.value || 'all';
-    const contact = $('contact-filter')?.value || 'all';
-    const reply = $('reply-filter')?.value || 'all';
+    const category = $('category-filter')?.value || 'all';
+    const read = $('read-filter')?.value || 'all';
     const selected = entries.filter(item =>
       (filterStatus === 'all' || item.status === filterStatus) &&
       (site === 'all' || item.site === site) &&
-      (contact === 'all' || (!!item.contact === (contact === 'contact'))) &&
-      (reply === 'all' || replyState(item) === reply) &&
+      (category === 'all' || item.category === category) &&
+      (read === 'all' || (item.readSupported && item.unread === (read === 'unread'))) &&
       (!search || [item.title,item.message,item.id,item.site,categoryLabel(item.category)]
         .join(' ').toLocaleLowerCase('zh-TW').includes(search))
     );
+    renderRecent();
     const root = $('feedback-rows');
     if (!root) return;
     root.replaceChildren();
@@ -267,13 +308,15 @@
     }
     const fragment = document.createDocumentFragment();
     for (const item of selected) {
-      const row = el('button','feedback-row');
-      row.type = 'button';
+      const row = el('div','feedback-row');
+      row.tabIndex=0;row.setAttribute('role','button');
+      row.classList.toggle('is-unread',item.readSupported&&item.unread===true);
       row.dataset.feedbackId = item.id;
       row.setAttribute('aria-label','查看 ' + item.title + ' 的詳細內容');
       const primary = el('div','row-primary');
       primary.append(el('strong','',item.title));
-      primary.append(el('span','excerpt',item.message));
+      primary.append(el('span','excerpt',item.latestPlayerMessage??item.message));
+      if(item.readSupported&&item.unread)primary.append(el('span','unread-label','未讀'+(item.unreadCount>1?' · '+item.unreadCount+' 則新訊息':'')));
       primary.append(el('span','row-id',item.id));
       const contactTag = el('span','contact-tag ' + (item.contact ? 'has-contact' : 'anonymous'),
         item.contact ? '已留聯絡方式' : '未留聯絡方式');
@@ -288,7 +331,12 @@
       status.append(el('span','status-badge ' + item.status,label(item.status)));
       row.append(status);
       row.append(el('span','row-text row-date',dateText(item.createdAt)));
-      row.addEventListener('click',() => openDetail(item.id,row));
+      const more=el('button','icon-btn feedback-more');more.type='button';more.setAttribute('aria-label','更多操作');more.append(icon('more'));
+      more.disabled=!item.readSupported;
+      more.addEventListener('click',event=>{event.stopPropagation();openReadMenu(item,more);});
+      row.append(more);
+      row.addEventListener('click',event=>{if(!event.target.closest('button'))openDetail(item.id,row);});
+      row.addEventListener('keydown',event=>{if(event.target===row&&['Enter',' '].includes(event.key)){event.preventDefault();openDetail(item.id,row);}});
       fragment.append(row);
     }
     root.appendChild(fragment);
@@ -319,11 +367,7 @@
       if(shouldNotify)$('feedback-sync-status').textContent='收到 '+additions.length+' 則新回饋或更新';
       else if(manual)$('feedback-sync-status').textContent='已更新 · '+window.L1nGAdminTime.clock();
       else if(wasDisconnected)$('feedback-sync-status').textContent='已恢復連線 · '+window.L1nGAdminTime.clock();
-      if ($('overview-recent')) {
-        $('overview-recent').textContent = entries.length
-          ? '最新回饋：' + entries[0].title : '目前沒有回饋紀錄。';
-        $('overview-recent').removeAttribute('aria-busy');
-      }
+
     } catch (error) {
       feedbackReadFailed=true;
       $('feedback-sync-status').textContent=
@@ -353,6 +397,7 @@
       renderMessage(stack,'player',item.message,item.createdAt,attachments.filter(f=>f.replyId==null),detailRequest);
       for(const msg of item.messages||[])renderMessage(stack,msg.author,msg.body,msg.created_at||msg.createdAt,attachments.filter(f=>f.replyId===msg.id),detailRequest);
       root.scrollTop=scroll;current=item;updateDetailTags(item);renderDetailInfo(item);
+      if(item.unread&&document.visibilityState==='visible')void updateRead(item,false);
       $('detail-status').value=item.status;window.L1nGRefreshSelect?.($('detail-status'));
     }catch(_){/* keep prior conversation and unsent reply */}
     finally{detailBusy=false;}
@@ -502,6 +547,7 @@
       const info = await api('/feedback/' + encodeURIComponent(id));
       if (requestId !== detailRequest) return;
       populateDetail(info.feedback,requestId);
+      if(info.feedback.unread&&document.visibilityState==='visible')void updateRead(info.feedback,false);
     } catch (error) {
       if (requestId === detailRequest) {
         activeDetailId = null;
@@ -530,17 +576,17 @@
     button.addEventListener('click',() => showPage(button.dataset.adminpage)));
   document.querySelectorAll('[data-jump]').forEach(button =>
     button.addEventListener('click',() => showPage(button.dataset.jump)));
-  document.querySelectorAll('[data-status],[data-mobilefilter]').forEach(button =>
+  document.querySelectorAll('[data-status]').forEach(button =>
     button.addEventListener('click',() => {
-      filterStatus = button.dataset.status || button.dataset.mobilefilter || 'all';
+      filterStatus = button.dataset.status || 'all';
       saveView();
       showPage('feedback');
-      document.querySelectorAll('[data-status],[data-mobilefilter]').forEach(other =>
-        other.classList.toggle('active',
-          (other.dataset.status || other.dataset.mobilefilter) === filterStatus));
+      document.querySelectorAll('[data-status]').forEach(other =>
+        other.classList.toggle('chosen',
+          (other.dataset.status) === filterStatus));
       render();
     }));
-  for (const id of ['search-input','site-filter','contact-filter','reply-filter']) {
+  for (const id of ['search-input','site-filter','category-filter','read-filter']) {
     $(id)?.addEventListener('input',render);
   }
   // GA4 date filters are managed by the dedicated, live report module.
@@ -624,15 +670,15 @@
     else if ($('detail-layer')?.classList.contains('open')) closeDetail();
   });
   if (idList.includes(initialView.filterStatus)) filterStatus = initialView.filterStatus;
-  document.querySelectorAll('[data-status],[data-mobilefilter]').forEach(button =>
-    button.classList.toggle('active',(button.dataset.status || button.dataset.mobilefilter) === filterStatus));
+  document.querySelectorAll('[data-status]').forEach(button =>
+    button.classList.toggle('chosen',(button.dataset.status) === filterStatus));
   showPage(['overview','analytics','feedback','settings'].includes(initialView.page)
     ? initialView.page : 'overview');
   showListSkeleton();
   const recent=$('overview-recent');
   if(recent){
     recent.replaceChildren();
-    for(let i=0;i<2;i++){const skeleton=el('div','feedback-overview-skeleton');skeleton.setAttribute('aria-hidden','true');recent.append(skeleton);}
+    for(let i=0;i<3;i++){const skeleton=el('div','feedback-overview-skeleton');skeleton.setAttribute('aria-hidden','true');recent.append(skeleton);}
     recent.setAttribute('aria-busy','true');
   }
   refresh({quiet:true}).then(()=>{
