@@ -18,7 +18,18 @@
   const genealogyStyle = !!document.querySelector('body[data-theme] #topbarMoreMenu');
   let previewChoice = null;
   const key = 'l1ng_analytics_consent';
-  const scriptUrl = new URL('analytics.js?v=20261015-ga4-region-r1', document.currentScript.src);
+  const scriptUrl = new URL('analytics.js?v=20261213-game-source-r1', document.currentScript.src);
+  // 僅辨識固定的遊戲入口；同意前只保留於本頁記憶體，不寫入 Cookie 或儲存空間。
+  let gameFeedbackEntry = false;
+  if (production && !embedded && location.hostname === 'realdate.by-l1ng.com' && /^\/feedback(?:\.html)?\/?$/.test(location.pathname)) {
+    const url = new URL(location.href);
+    const expected = {utm_source:'the_sims_4',utm_medium:'in_game',utm_campaign:'realdate_feedback'};
+    if (Object.entries(expected).every(([key,value]) => url.searchParams.getAll(key).length === 1 && url.searchParams.get(key) === value)) {
+      gameFeedbackEntry = true;
+      for (const key of Object.keys(expected)) url.searchParams.delete(key);
+      try { history.replaceState(history.state, '', url.pathname + url.search + url.hash); } catch (_) {}
+    }
+  }
   const regionUrl = new URL('l1ng-analytics-region', document.currentScript.src);
   let regionMode = 'opt-in'; // Safe default; never rely on language or time zone.
   let regionResolved = false;
@@ -94,6 +105,7 @@
     analyticsLoaded = true;
     const script = document.createElement('script');
     script.src = scriptUrl.href;
+    if (gameFeedbackEntry) script.dataset.gameFeedbackEntry = 'true';
     script.async = true;
     document.head.appendChild(script);
   }
@@ -148,6 +160,7 @@
     closePreferences();
     if (accepted) loadAnalytics();
     else {
+      gameFeedbackEntry = false;
       forgetAnalyticsCookies();
       if (analyticsLoaded || previous === 'accepted') location.reload(); // Stop already-loaded gtag.
     }

@@ -117,6 +117,7 @@
     const raw = String(value || '').trim();
     if (!raw || raw === '(not set)') return '無法辨識來源';
     if (raw === '(direct) / (none)') return '直接造訪';
+    if (raw === 'the_sims_4 / in_game') return '模擬市民 4／遊戲內轉跳';
     const match = /^(.+) \/ (referral|organic|cpc|paid|email|social|none)$/i.exec(raw);
     if (!match) return raw;
     const categories = {referral:'推薦連結',organic:'自然搜尋',cpc:'付費點擊',paid:'付費流量',email:'電子郵件',social:'社群',none:'無'};

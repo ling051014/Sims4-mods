@@ -194,3 +194,40 @@ test('GA4 SVG focus has no border and chart readout mounts only on mobile',()=>{
   assert.match(js,/else readout\.remove\(\)/);
   assert.match(js,/chartMediaCleanups\.get\(root\)\?\.\(\)/);
 });
+
+test('Game feedback campaign is fixed, cleaned before consent, and never forwards arbitrary query values',()=>{
+ const cookie=fs.readFileSync(new URL('../cookie-consent.js',folder),'utf8');
+ const analytics=fs.readFileSync(new URL('../analytics.js',folder),'utf8');
+ const start=cookie.indexOf('  let gameFeedbackEntry = false;');
+ const end=cookie.indexOf('  const regionUrl',start);
+ assert.ok(start>=0&&end>start);
+ const detect=(href,production=true,embedded=false)=>{
+   const location=new URL(href);let cleaned=null;
+   const detected=vm.runInNewContext(cookie.slice(start,end)+'\n gameFeedbackEntry',{URL,location,production,embedded,history:{state:{},replaceState:(state,title,url)=>{cleaned=url;}}});
+   return {detected,cleaned};
+ };
+ const query='utm_source=the_sims_4&utm_medium=in_game&utm_campaign=realdate_feedback';
+ const origin='https://realdate.by-l1ng.com';
+ assert.deepEqual(detect(origin+'/feedback?'+query+'&other=private#section'),{detected:true,cleaned:'/feedback?other=private#section'});
+ assert.equal(detect(origin+'/feedback?'+query+'&utm_source=other').detected,false);
+ assert.equal(detect(origin+'/feedback?'+query.replace('in_game','unknown')).detected,false);
+ assert.equal(detect(origin+'/download?'+query).detected,false);
+ assert.equal(detect(origin+'/feedback?'+query,false).detected,false);
+ assert.equal(detect(origin+'/feedback?'+query,true,true).detected,false);
+ assert.match(cookie,/if \(!production \|\| analyticsLoaded \|\| !permittedToTrack\(\) \|\| embedded\) return;/);
+ assert.match(cookie,/if \(gameFeedbackEntry\) script.dataset.gameFeedbackEntry = 'true'/);
+ assert.match(cookie,/gameFeedbackEntry = false;\s+forgetAnalyticsCookies\(\)/);
+ const run=(marked)=>{
+   const location=new URL(origin+'/feedback?receipt=private');
+   const window={location};
+   const document={currentScript:{dataset:marked?{gameFeedbackEntry:'true'}:{}},title:'Feedback',createElement:()=>({}),head:{appendChild(){}},addEventListener(){}};
+   vm.runInNewContext(analytics,{window,document,URL});
+   return window.dataLayer.find(args=>args[0]==='config')[2];
+ };
+ const config=run(true);
+ assert.equal(config.campaign_source,'the_sims_4');assert.equal(config.campaign_medium,'in_game');assert.equal(config.campaign_name,'realdate_feedback');
+ assert.equal(config.page_location,origin+'/feedback');
+ assert.equal(run(false).campaign_source,undefined);
+ const dashboard=fs.readFileSync(new URL('ga4-dashboard.js',folder),'utf8');
+ assert.ok(dashboard.includes("if (raw === 'the_sims_4 / in_game') return '模擬市民 4／遊戲內轉跳'"));
+});

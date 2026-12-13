@@ -14,11 +14,16 @@
   if (!site) return; // Excludes pages.dev, local hosts and branch previews.
 
   const pageLocation = global.location.origin + global.location.pathname;
+  const gameFeedbackEntry = site === 'realdate' && document.currentScript?.dataset.gameFeedbackEntry === 'true';
+  const campaign = gameFeedbackEntry ? {
+    campaign_source: 'the_sims_4', campaign_medium: 'in_game', campaign_name: 'realdate_feedback'
+  } : {};
   global.dataLayer = global.dataLayer || [];
   function gtag() { global.dataLayer.push(arguments); }
   if (typeof global.gtag !== 'function') global.gtag = gtag;
   global.gtag('js', new Date());
   global.gtag('config', measurementId, {
+    ...campaign,
     send_page_view: true,
     page_location: pageLocation, // Never send query strings or conversation receipts.
     page_path: global.location.pathname,
