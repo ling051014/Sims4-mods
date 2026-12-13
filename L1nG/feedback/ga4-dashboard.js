@@ -368,13 +368,23 @@
     }
     root.append(ring,legend);
   }
-  let overviewReady=false,analyticsReady=false,hasAnalyticsData=false,hasOverviewData=false;
+  const skeleton=window.L1nGAdminSkeleton;
+  let hasAnalyticsData=false,hasOverviewData=false;
+  const overviewValues=['ov-users','ov-views','ov-downloads'];
+  const analyticsValues=['ga-users','ga-views','ga-downloads','ga-new','ga-feedback-totals'];
+  const rankIds=['ga-pages','ga-countries','ga-referrals','ga-feedback-events','ga-download-items'];
   function reportLoading(section,loading){
-    const panel=$(section);
-    if(!panel)return;
-    panel.classList.toggle('ga4-first-loading',loading);
-    if(loading)panel.setAttribute('aria-busy','true');
-    else panel.removeAttribute('aria-busy');
+    const overview=section==='panel-overview';
+    const values=overview?overviewValues:analyticsValues;
+    const chartId=overview?'overview-chart':'ga-trend-chart';
+    for(const id of values)skeleton.value(id,loading);
+    if(loading){
+      skeleton.chart(chartId);
+      if(!overview){for(const id of rankIds)skeleton.ranks(id,id==='ga-referrals'?3:5);skeleton.devices();}
+    }else{
+      skeleton.busy(chartId,false);
+      if(!overview){for(const id of rankIds)skeleton.busy(id,false);skeleton.busy('ga-device',false);}
+    }
   }
   function renderAnalytics(data) {
     const s=data.summary||{};
@@ -417,8 +427,7 @@
     }
     const id=++requestId,range=dateRange(),site=$('analytics-site')?.value||'all';
     setText('ga-load-status','正在讀取 GA4 真實數據…');
-    if(!analyticsReady)reportLoading('panel-analytics',true);
-    if(!hasAnalyticsData)resetDetails('正在載入…');
+    if(!hasAnalyticsData)reportLoading('panel-analytics',true);
     try{
       const data=await fetchReport(site,range);
       if(requestId!==id)return;
@@ -430,7 +439,7 @@
       if(!hasAnalyticsData)resetDetails('目前無法顯示資料，請查看上方提示。');
       setText('ga-load-status',e.message);
     }finally{
-      if(requestId===id){analyticsReady=true;reportLoading('panel-analytics',false);}
+      if(requestId===id)reportLoading('panel-analytics',false);
     }
   }
   async function refreshOverview() {
@@ -441,7 +450,7 @@
       return;
     }
     const end=today();
-    if(!overviewReady)reportLoading('panel-overview',true);
+    if(!hasOverviewData)reportLoading('panel-overview',true);
     try{
       renderOverview(await fetchReport('all',{start:daysBefore(end,29),end}));
       hasOverviewData=true;
@@ -452,7 +461,7 @@
         for(const id of ['ov-users','ov-views','ov-downloads'])setText(id,'—');
         empty('overview-chart',e.message);
       }
-    }finally{overviewReady=true;reportLoading('panel-overview',false);}
+    }finally{reportLoading('panel-overview',false);}
   }
   function initialize() {
     const end=today();
