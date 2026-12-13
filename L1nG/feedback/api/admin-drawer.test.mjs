@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-recent-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-recent-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-recent-r2/);
+  assert.match(html,/admin\.js\?v=20261214-admin-recent-r2/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -155,7 +155,7 @@ test('Unread indicators do not tint rows and the navigation count remains the to
 test('Clickable feedback rows use pointer and recent rows have horizontal padding',()=>{
  const css=read('admin.css');
  assert.ok(css.includes('.admin-only #panel-feedback .feedback-row{width:100%;cursor:pointer}'));
- assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 18px 12px 34px;cursor:pointer/);
+ assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 12px 12px 26px;cursor:pointer/);
 });
 
 test('Feedback table headers and rows share column geometry and unread dots do not shift titles',()=>{
@@ -175,4 +175,14 @@ test('Feedback menu supports independent status changes and spam uses theme red'
  assert.match(js,/async function updateRowStatus\(item,status\)/);
  assert.ok(!js.includes('more.disabled=!item.readSupported'));
  assert.match(css,/\.stat-card\[data-status="spam"\] \.stat-icon\{background:var\(--red-bg\);color:var\(--red\)\}/);
+});
+
+test('Recent inbox uses compact time, inline unread label and expanded hover area',()=>{
+ const css=read('admin.css'),js=read('admin.js');
+ assert.match(css,/\.overview-recent\{margin-inline:-12px\}/);
+ assert.match(css,/\.recent-feedback-row\{grid-template-columns:minmax\(0,1fr\) auto/);
+ assert.match(css,/--unread-accent:#006be6/);
+ assert.match(css,/--unread-accent:#469bff/);
+ assert.match(js,/meta\.append\(el\('span','unread-label','未讀'\)\)/);
+ assert.match(js,/time\.title=dateText\(item\.createdAt\)/);
 });

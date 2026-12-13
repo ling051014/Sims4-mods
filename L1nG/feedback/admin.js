@@ -284,6 +284,11 @@
       render();
     }catch(error){notify(error.message);}
   }
+  const recentTimeFormatter=new Intl.DateTimeFormat('sv-SE',{timeZone:window.L1nGAdminTime.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  function recentTime(value){
+    const date=new Date(value);
+    return value&&Number.isFinite(date.getTime())?recentTimeFormatter.format(date).slice(5).replace('-','/'):'未知';
+  }
   function renderRecent(){
     const root=$('overview-recent');if(!root)return;
     root.replaceChildren();root.removeAttribute('aria-busy');
@@ -292,9 +297,12 @@
       const row=el('button','feedback-row recent-feedback-row');row.type='button';row.dataset.feedbackId=item.id;
       row.classList.toggle('is-unread',item.readSupported&&item.unread===true);
       const primary=el('div','row-primary');primary.append(el('strong','',item.title));
-      primary.append(el('span','excerpt',item.site+' · '+categoryLabel(item.category)+' · '+label(item.status)));
-      if(item.readSupported&&item.unread)primary.append(el('span','unread-label','未讀'));
-      row.append(primary,el('span','row-text',dateText(item.createdAt)));
+      const meta=el('div','recent-meta');
+      meta.append(el('span','excerpt',item.site+' · '+categoryLabel(item.category)+' · '+label(item.status)));
+      if(item.readSupported&&item.unread)meta.append(el('span','unread-label','未讀'));
+      primary.append(meta);
+      const time=el('span','row-text',recentTime(item.createdAt));time.title=dateText(item.createdAt);
+      row.append(primary,time);
       row.addEventListener('click',()=>openDetail(item.id,row));root.append(row);
     }
   }
