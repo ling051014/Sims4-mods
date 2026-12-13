@@ -51,13 +51,6 @@
     const {hour,minute}=timeParts(date);
     return month+'/'+day+' '+hour+':'+minute;
   }
-  function mobileTime(value,now=new Date()){
-    if(value===null||value===undefined||value==='')return '未知';
-    const date=validDate(value);
-    if(!date)return '未知';
-    const compact=recent(date);
-    return today(date)===today(now)?compact.slice(-5):compact;
-  }
   function greeting(value=new Date()){
     const hour=Number(timeParts(value).hour);
     return (hour<5?'夜深了':hour<11?'早安':hour<13?'午安':hour<18?'下午好':'晚安')+'，歡迎回來。';
@@ -99,5 +92,5 @@
       return {date:date.replace(/-/g,''),value:reported.has(date)?reported.get(date):null,reported:reported.has(date)};
     });
   }
-  window.L1nGAdminTime=Object.freeze({timeZone:TIME_ZONE,today,daysBefore,timestamp,clock,recent,mobileTime,greeting,bindGreeting,normalizeDailyTrend});
+  window.L1nGAdminTime=Object.freeze({timeZone:TIME_ZONE,today,daysBefore,timestamp,clock,recent,greeting,bindGreeting,normalizeDailyTrend});
 })();
