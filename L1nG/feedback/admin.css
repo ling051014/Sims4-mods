@@ -540,7 +540,6 @@ body.admin-only{width:100%;min-height:100dvh}
 
 /* 回饋列表與總覽共用已讀視覺；不改動資料排序。 */
 .admin-only #panel-feedback .feedback-row .row-primary strong{font-weight:550}
-.admin-only .feedback-row.is-unread{background:var(--blue-bg)}
 .admin-only .feedback-row.is-unread .row-primary strong{font-weight:760}
 .admin-only .feedback-row.is-unread .row-primary strong::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--blue);vertical-align:middle}
 .admin-only .unread-label{display:inline-block;color:var(--blue);font-size:11px;font-weight:700;margin:4px 6px 0 0}

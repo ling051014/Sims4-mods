@@ -278,7 +278,7 @@
     for (const key of idList) {
       const n = key === 'all' ? entries.length : entries.filter(e => e.status === key).length;
       if ($('count-' + key)) $('count-' + key).textContent = String(n);
-      if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(entries.filter(e=>e.readSupported&&e.unread).length);
+      if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);
     }
     if ($('ov-pending')) $('ov-pending').textContent = String(entries.filter(e => e.status === 'pending').length);
     const search = ($('search-input')?.value || '').trim().toLocaleLowerCase('zh-TW');
