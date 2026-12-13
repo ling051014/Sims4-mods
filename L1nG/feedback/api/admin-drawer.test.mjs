@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-inbox-mobile-r1/);
-  assert.match(html,/admin\.js\?v=20261214-inbox-mobile-r1/);
+  assert.match(html,/admin\.css\?v=20261214-inbox-date-r2/);
+  assert.match(html,/admin\.js\?v=20261214-inbox-date-r2/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -216,17 +216,13 @@ test('Taipei timestamps use 24-hour time and greetings change at all five bounda
  assert.match(read('admin.js'),/L1nGAdminTime\.bindGreeting/);
 });
 
-test('Mobile inbox displays compact submission time and centers the unread marker across both rows',()=>{
- const css=read('admin.css'),js=read('admin.js'),window={};
- runInNewContext(read('admin-time.js'),{window});
- const t=window.L1nGAdminTime,now=new Date('2026-12-14T04:26:00+08:00');
- assert.equal(t.mobileTime('2026-12-13T16:01:00Z',now),'00:01');
- assert.equal(t.mobileTime('2026-12-13T15:52:00Z',now),'12/13 23:52');
- assert.equal(t.mobileTime(null,now),'未知');
- assert.match(css,/\.row-mobile-date\{display:none\}/);
- assert.match(css,/\.row-mobile-date\{\s*display:block;flex:none;white-space:nowrap/);
- assert.match(css,/grid-template-rows:auto auto;gap:8px;padding-block:15px/);
- assert.match(css,/\.feedback-row::before\{[^}]*grid-row:1\/-1;align-self:center/);
- assert.match(js,/mobileTime\(item\.createdAt\)/);
- assert.match(js,/mobileDate\.title=dateText\(item\.createdAt\)/);
+test('Mobile uses the existing full date in the bottom row between source and status',()=>{
+ const css=read('admin.css'),js=read('admin.js'),time=read('admin-time.js');
+ assert.match(css,/grid-template-columns:auto minmax\(0,1fr\) auto;grid-template-rows:auto auto/);
+ assert.match(css,/\.row-source\{\s*grid-column:1;grid-row:2/);
+ assert.match(css,/\.row-date\{\s*grid-column:2;grid-row:2;text-align:center/);
+ assert.match(css,/\.row-status\{grid-column:3;grid-row:2/);
+ assert.match(css,/\.row-primary\{grid-column:1\/3;grid-row:1\}/);
+ assert.match(js,/row.append\(el\('span','row-text row-date',dateText\(item.createdAt\)\)\)/);
+ assert.doesNotMatch(css+js+time,/row-mobile-date|mobileTime\(|row-title/);
 });
