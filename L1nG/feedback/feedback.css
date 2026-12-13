@@ -227,6 +227,10 @@ body.realdate-only #realdate-turnstile-retry[hidden]{display:none}
 .l1ng-select{display:block;position:relative;width:100%}
 .l1ng-select-trigger{appearance:none;-webkit-appearance:none;width:100%;min-height:43px;text-align:left;padding:10px 39px 10px 13px;border:1px solid var(--stroke);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;line-height:1.5;position:relative;cursor:pointer}
 .l1ng-select-trigger::after{content:"";position:absolute;right:15px;top:calc(50% - 5px);width:8px;height:8px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg)}
+/* 管理中心沿用既有箭頭，與族譜工具一致以 180° 旋轉表示展開狀態。 */
+.admin-only .l1ng-select-trigger::after{transition:transform .18s ease;pointer-events:none}
+.admin-only .l1ng-select-trigger[aria-expanded="true"]::after{transform:translateY(4px) rotate(225deg)}
+@media(prefers-reduced-motion:reduce){.admin-only .l1ng-select-trigger::after{transition:none}}
 .l1ng-select-trigger:hover{border-color:var(--primary-line)}
 .l1ng-select-trigger[aria-expanded="true"],.l1ng-select-trigger:focus-visible{border-color:var(--primary);outline:none;box-shadow:none}
 .l1ng-select-trigger:disabled{opacity:.45;cursor:not-allowed}

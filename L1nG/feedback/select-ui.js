@@ -2,7 +2,23 @@
 (()=>{'use strict';
 const registry=new Map();let opened=null;
 function close(){if(!opened)return;opened.panel.hidden=true;opened.button.setAttribute('aria-expanded','false');opened=null;}
-function position(entry){if(!entry||entry.panel.hidden)return;const r=entry.button.getBoundingClientRect();const w=entry.button.closest('#panel-feedback .feedback-filter-grid')?r.width:Math.max(180,r.width);const roomBelow=innerHeight-r.bottom;const roomAbove=r.top;const below=roomBelow>210||roomBelow>=roomAbove;const max=Math.min(320,Math.max(110,(below?roomBelow:roomAbove)-14));entry.panel.style.width=Math.min(w,innerWidth-20)+'px';entry.panel.style.left=Math.max(10,Math.min(r.left,innerWidth-Math.min(w,innerWidth-20)-10))+'px';entry.panel.style.maxHeight=max+'px';entry.panel.style.top=below?(r.bottom+5)+'px':'';entry.panel.style.bottom=below?'':(innerHeight-r.top+5)+'px';}
+function position(entry){
+ if(!entry||entry.panel.hidden)return;
+ const r=entry.button.getBoundingClientRect();
+ // 管理中心的所有選單直接沿用觸發器寬度；舊預覽保留原有最小寬度。
+ const admin=document.documentElement.classList.contains('admin-document');
+ const width=admin?Math.min(r.width,innerWidth):Math.min(Math.max(180,r.width),Math.max(1,innerWidth-20));
+ const gutter=admin?0:10;
+ const left=Math.max(gutter,Math.min(r.left,innerWidth-width-gutter));
+ const roomBelow=innerHeight-r.bottom,roomAbove=r.top;
+ const below=roomBelow>210||roomBelow>=roomAbove;
+ const max=Math.min(320,Math.max(110,(below?roomBelow:roomAbove)-14));
+ entry.panel.style.width=width+'px';
+ entry.panel.style.left=left+'px';
+ entry.panel.style.maxHeight=max+'px';
+ entry.panel.style.top=below?(r.bottom+5)+'px':'';
+ entry.panel.style.bottom=below?'':(innerHeight-r.top+5)+'px';
+}
 function refresh(entry){
  const {select,button,panel}=entry;
  const selected=select.options[select.selectedIndex];

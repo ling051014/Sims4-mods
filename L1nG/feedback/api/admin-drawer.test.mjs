@@ -14,7 +14,7 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-inbox-date-r2/);
+  assert.match(html,/admin\.css\?v=20261214-admin-select-r1/);
   assert.match(html,/admin\.js\?v=20261214-inbox-date-r2/);
 });
 
@@ -225,4 +225,45 @@ test('Mobile uses the existing full date in the bottom row between source and st
  assert.match(css,/\.row-primary\{grid-column:1\/3;grid-row:1\}/);
  assert.match(js,/row.append\(el\('span','row-text row-date',dateText\(item.createdAt\)\)\)/);
  assert.doesNotMatch(css+js+time,/row-mobile-date|mobileTime\(|row-title/);
+});
+
+test('All five administration selects match their trigger width on desktop and mobile',()=>{
+ const html=read('admin.html'),js=read('select-ui.js'),shared=read('feedback.css');
+ const ids=Array.from(html.matchAll(/<select\b[^>]*\bid="([^"]+)"/g),m=>m[1]);
+ assert.equal(ids.join(','),'site-filter,category-filter,read-filter,analytics-site,detail-status');
+ assert.doesNotMatch(js,/#panel-feedback \.feedback-filter-grid/);
+ const positionSource=js.slice(js.indexOf('function position(entry)'),js.indexOf('function refresh(entry)'));
+ const measure=(width,left,top=80,viewport=390,admin=true)=>{
+   const panel={hidden:false,style:{}},entry={panel,button:{getBoundingClientRect:()=>({width,left,top,bottom:top+38})}};
+   const document={documentElement:{classList:{contains:()=>admin}}};
+   runInNewContext(positionSource+'\nposition(entry)',{entry,document,innerWidth:viewport,innerHeight:800});
+   return panel.style;
+ };
+ for(const [width,left,viewport] of [[118,16,390],[118,142,390],[118,268,390],[158,900,1280],[170,1050,1280],[110,200,390],[358,16,390]]){
+   const style=measure(width,left,80,viewport);
+   assert.equal(style.width,width+'px');
+   assert.equal(style.left,left+'px');
+ }
+ assert.equal(measure(110,275,730).bottom,'75px');
+ assert.equal(measure(118,300).left,'272px');
+ assert.equal(measure(500,0).width,'390px');
+ assert.equal(measure(110,20,80,390,false).width,'180px');
+ assert.match(shared,/\*\{box-sizing:border-box\}/);
+ assert.match(shared,/\.l1ng-select-item\{[^}]*width:100%/);
+});
+
+test('Admin select and calendar chevrons rotate with their real expanded state',()=>{
+ const shared=read('feedback.css'),css=read('admin.css'),html=read('admin.html'),js=read('select-ui.js'),date=read('admin-date-picker.js');
+ assert.match(shared,/\.admin-only \.l1ng-select-trigger::after\{[^}]*transition:transform \.18s ease/);
+ assert.match(shared,/\.admin-only \.l1ng-select-trigger\[aria-expanded="true"\]::after\{transform:translateY\(4px\) rotate\(225deg\)/);
+ assert.match(css,/\.admin-date-range-trigger \.admin-date-chevron\{[^}]*transition:transform \.18s ease/);
+ assert.match(css,/\.admin-date-range-trigger\[aria-expanded="true"\] \.admin-date-chevron\{transform:rotate\(180deg\)/);
+ assert.match(html,/<symbol id="ico-chevron-down" viewBox="0 0 16 16">/);
+ assert.match(html,/class="i sm admin-date-chevron"[^>]*><use href="#ico-chevron-down"/);
+ assert.match(js,/setAttribute\('aria-expanded','true'\)/);
+ assert.match(js,/setAttribute\('aria-expanded','false'\)/);
+ assert.match(date,/setAttribute\('aria-expanded','true'\)/);
+ assert.match(date,/setAttribute\('aria-expanded','false'\)/);
+ assert.match(shared,/@media\(prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{[^}]*transition-duration:\.01ms/);
+ assert.match(css,/\.ops-guide-topic\[open\] summary::after\{transform:translateY\(4px\) rotate\(225deg\)/);
 });
