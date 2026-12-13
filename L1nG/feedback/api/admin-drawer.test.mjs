@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-grid-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-grid-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-menu-r1/);
+  assert.match(html,/admin\.js\?v=20261214-admin-menu-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -160,10 +160,19 @@ test('Clickable feedback rows use pointer and recent rows have horizontal paddin
 
 test('Feedback table headers and rows share column geometry and unread dots do not shift titles',()=>{
  const css=read('admin.css'),js=read('admin.js');
- assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{column-gap:16px;padding-inline:20px\}/);
- assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,12%\)\) minmax\(0,18%\) 36px\}/);
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{column-gap:16px;padding-inline:28px 20px\}/);
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,10%\)\) minmax\(0,18%\) 36px\}/);
  assert.match(css,/\.feedback-row\.is-unread \.row-primary::before\{[^}]*position:absolute/);
  assert.ok(!css.includes('.row-primary strong::before'));
  assert.match(css,/\.row-meta\{display:flex;align-items:center;flex-wrap:wrap;gap:6px/);
  assert.ok(js.includes("primary.append(meta)"));
+});
+
+test('Feedback menu supports independent status changes and spam uses theme red',()=>{
+ const js=read('admin.js'),css=read('feedback.css');
+ assert.match(js,/Object\.entries\(statuses\)/);
+ assert.match(js,/if\(status!==item\.status\)addAction/);
+ assert.match(js,/async function updateRowStatus\(item,status\)/);
+ assert.ok(!js.includes('more.disabled=!item.readSupported'));
+ assert.match(css,/\.stat-card\[data-status="spam"\] \.stat-icon\{background:var\(--red-bg\);color:var\(--red\)\}/);
 });

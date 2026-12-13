@@ -234,21 +234,45 @@
     const area = document.querySelector('.admin-main');
     if (area) area.scrollTop = 0;
   }
-  let readMenu=null;
-  function closeReadMenu(){readMenu?.remove();readMenu=null;}
-  function openReadMenu(item,trigger){
-    if(readMenu){closeReadMenu();return;}
-    const menu=el('div','l1ng-select-panel feedback-read-menu');readMenu=menu;
-    const action=el('button','l1ng-select-item',item.unread?'標記為已讀':'標記為未讀');action.type='button';
-    action.addEventListener('click',()=>{closeReadMenu();void updateRead(item,!item.unread);});
-    menu.append(action);document.body.append(menu);
+  let readMenu=null,readMenuTrigger=null;
+  function closeReadMenu(restore=false){
+    const trigger=readMenuTrigger;
+    readMenu?.remove();readMenu=null;readMenuTrigger=null;
+    if(restore&&trigger?.isConnected)trigger.focus({preventScroll:true});
+  }
+  function openReadMenu(item,trigger,keyboard=false){
+    if(readMenuTrigger===trigger){closeReadMenu(keyboard);return;}
+    closeReadMenu();
+    const menu=el('div','l1ng-select-panel feedback-read-menu');readMenu=menu;readMenuTrigger=trigger;
+    menu.setAttribute('aria-label','回饋操作');
+    const addAction=(label,handler)=>{
+      const action=el('button','l1ng-select-item',label);action.type='button';
+      action.addEventListener('click',()=>{closeReadMenu();void handler();});menu.append(action);
+    };
+    if(item.readSupported)addAction(item.unread?'標記為已讀':'標記為未讀',()=>updateRead(item,!item.unread));
+    for(const [status,label] of Object.entries(statuses)){
+      if(status!==item.status)addAction('移至'+label,()=>updateRowStatus(item,status));
+    }
+    document.body.append(menu);
     const rect=trigger.getBoundingClientRect();
-    menu.style.width='150px';menu.style.left=Math.max(8,Math.min(innerWidth-158,rect.right-150))+'px';
-    menu.style.top=Math.max(8,Math.min(innerHeight-menu.offsetHeight-8,rect.bottom+5))+'px';
-    action.focus({preventScroll:true});
+    menu.style.width='180px';menu.style.left=Math.max(8,Math.min(innerWidth-188,rect.right-180))+'px';
+    const below=rect.bottom+5;
+    menu.style.top=Math.max(8,Math.min(innerHeight-menu.offsetHeight-8,below))+'px';
+    if(keyboard)menu.querySelector('button')?.focus({preventScroll:true});
   }
   document.addEventListener('pointerdown',e=>{if(readMenu&&!readMenu.contains(e.target)&&!e.target.closest('.feedback-more'))closeReadMenu();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeReadMenu();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&readMenu){e.preventDefault();closeReadMenu(true);}});
+  async function updateRowStatus(item,status){
+    if(!Object.hasOwn(statuses,status)||status===item.status)return;
+    try{
+      await api('/feedback/'+encodeURIComponent(item.id),'PATCH',{status});
+      const entry=entries.find(e=>e.id===item.id);
+      if(entry)entry.status=status;
+      render();
+      await refresh();
+      notify('已更新處理狀態。');
+    }catch(error){notify(error.message);}
+  }
   async function updateRead(item,unread){
     if(!item.readSupported)return;
     try{
@@ -334,8 +358,7 @@
       row.append(status);
       row.append(el('span','row-text row-date',dateText(item.createdAt)));
       const more=el('button','icon-btn feedback-more');more.type='button';more.setAttribute('aria-label','更多操作');more.append(icon('more'));
-      more.disabled=!item.readSupported;
-      more.addEventListener('click',event=>{event.stopPropagation();openReadMenu(item,more);});
+      more.addEventListener('click',event=>{event.stopPropagation();openReadMenu(item,more,event.detail===0);});
       row.append(more);
       row.addEventListener('click',event=>{if(!event.target.closest('button'))openDetail(item.id,row);});
       row.addEventListener('keydown',event=>{if(event.target===row&&['Enter',' '].includes(event.key)){event.preventDefault();openDetail(item.id,row);}});
