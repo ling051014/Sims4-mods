@@ -203,7 +203,7 @@ body.admin-only{width:100%;min-height:100dvh}
   box-sizing:border-box;min-width:0;max-width:100%
 }
 .admin-only #panel-feedback .feedback-row{width:100%;cursor:pointer}
-.admin-only #panel-feedback :is(.table-header,.feedback-row){column-gap:16px;padding-inline:20px}
+.admin-only #panel-feedback :is(.table-header,.feedback-row){column-gap:16px;padding-inline:28px 20px}
 .admin-only #panel-feedback :is(.table-header,.feedback-row)>:not(:first-child){text-align:center;justify-self:center}
 .admin-only #panel-feedback .feedback-row .row-date{line-height:1.6;overflow-wrap:anywhere}
 .admin-only #panel-feedback .feedback-row .row-primary{text-align:left;justify-self:stretch}
@@ -546,7 +546,7 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .feedback-row .row-primary{position:relative}
 .admin-only .feedback-row .row-primary strong{font-weight:550}
 .admin-only .feedback-row.is-unread .row-primary strong{font-weight:760}
-.admin-only .feedback-row.is-unread .row-primary::before{content:"";position:absolute;inset-inline-start:-12px;top:calc(12px * 1.6 / 2);transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--blue);pointer-events:none}
+.admin-only .feedback-row.is-unread .row-primary::before{content:"";position:absolute;inset-inline-start:-17px;top:calc(12px * 1.6 / 2);transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--blue);pointer-events:none}
 .admin-only .unread-label{display:inline-block;color:var(--blue);font-size:11px;font-weight:700}
 .admin-only .feedback-row .row-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px}
 .admin-only .feedback-row .row-meta > *{margin:0}
@@ -559,7 +559,7 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .recent-feedback-row .row-text{grid-column:2;grid-row:1}
 @media(min-width:801px){
  .admin-only #panel-feedback .stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
- .admin-only #panel-feedback :is(.table-header,.feedback-row){grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,12%)) minmax(0,18%) 36px}
+ .admin-only #panel-feedback :is(.table-header,.feedback-row){grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,10%)) minmax(0,18%) 36px}
 }
 @media(max-width:800px){
  .admin-only #panel-feedback .feedback-more{grid-column:2;grid-row:1;justify-self:end}
