@@ -5,12 +5,11 @@
   const dateFormatter=new Intl.DateTimeFormat('en-US',{
     timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'
   });
-  const timestampFormatter=new Intl.DateTimeFormat('zh-TW',{
-    timeZone:TIME_ZONE,dateStyle:'medium',timeStyle:'short'
+  const clockFormatter=new Intl.DateTimeFormat('en-GB',{
+    timeZone:TIME_ZONE,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
   });
-  const clockFormatter=new Intl.DateTimeFormat('zh-TW',{
-    timeZone:TIME_ZONE,hour:'2-digit',minute:'2-digit',second:'2-digit'
-  });
+  const timeParts=value=>Object.fromEntries(clockFormatter.formatToParts(value)
+    .filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
   function today(value=new Date()){
     const parts={};
     for(const part of dateFormatter.formatToParts(value))
@@ -34,12 +33,36 @@
   const timestamp=value=>{
     if(value===null||value===undefined||value==='')return '未知';
     const date=validDate(value);
-    return date?timestampFormatter.format(date)+'（UTC+8）':'未知';
+    if(!date)return '未知';
+    const [year,month,day]=today(date).split('-');
+    const {hour,minute}=timeParts(date);
+    return year+'年'+Number(month)+'月'+Number(day)+'日 '+hour+':'+minute+'（UTC+8）';
   };
   const clock=(value=new Date())=>{
     const date=validDate(value);
     return date?clockFormatter.format(date)+'（UTC+8）':'未知';
   };
+
+  function recent(value){
+    if(value===null||value===undefined||value==='')return '未知';
+    const date=validDate(value);
+    if(!date)return '未知';
+    const [,month,day]=today(date).split('-');
+    const {hour,minute}=timeParts(date);
+    return month+'/'+day+' '+hour+':'+minute;
+  }
+  function greeting(value=new Date()){
+    const hour=Number(timeParts(value).hour);
+    return (hour<5?'夜深了':hour<11?'早安':hour<13?'午安':hour<18?'下午好':'晚安')+'，歡迎回來。';
+  }
+  function bindGreeting(element){
+    if(!element)return;
+    const update=()=>{element.textContent=greeting();};
+    update();
+    window.setInterval(update,30000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')update();});
+    window.addEventListener('focus',update);
+  }
 
   /* 折線圖的曆日以查詢範圍為準，API 未回傳的日期不得猜測成零。 */
   function normalizeDailyTrend(range,rows=[]){
@@ -69,5 +92,5 @@
       return {date:date.replace(/-/g,''),value:reported.has(date)?reported.get(date):null,reported:reported.has(date)};
     });
   }
-  window.L1nGAdminTime=Object.freeze({timeZone:TIME_ZONE,today,daysBefore,timestamp,clock,normalizeDailyTrend});
+  window.L1nGAdminTime=Object.freeze({timeZone:TIME_ZONE,today,daysBefore,timestamp,clock,recent,greeting,bindGreeting,normalizeDailyTrend});
 })();
