@@ -162,19 +162,47 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only #detail-update{white-space:nowrap;flex-shrink:0}
 .admin-only .detail-foot .danger{margin-left:auto;flex:0 0 40px}
 .admin-only .detail-body .conversation-message .detail-file .thumb{flex:0 0 44px;width:44px;height:44px}
-.admin-only .feedback-skeleton-row{display:flex;align-items:center;gap:15px;padding:22px 18px;border-bottom:1px solid var(--stroke)}
-.admin-only .feedback-skeleton-main,.admin-only .feedback-skeleton-short,.admin-only .feedback-detail-skeleton{display:block;background:var(--subtle);border-radius:8px;animation:l1ng-dashboard-pulse 1.3s ease-in-out infinite alternate}
-.admin-only .feedback-overview-skeleton{height:44px;margin:10px 0;border-radius:9px;background:var(--subtle);animation:l1ng-dashboard-pulse 1.3s ease-in-out infinite alternate}
-.admin-only .ga4-first-loading .stat-card .num{color:transparent;background:var(--subtle);border-radius:7px;width:60%;max-width:140px;min-height:26px;animation:l1ng-dashboard-pulse 1.3s ease-in-out infinite alternate}
-.admin-only .ga4-first-loading #overview-chart,.admin-only .ga4-first-loading #ga-trend-chart{min-height:170px;border-radius:10px;background:var(--subtle);animation:l1ng-dashboard-pulse 1.3s ease-in-out infinite alternate}
-.admin-only .ga4-first-loading .rank-list,.admin-only .ga4-first-loading #ga-device{color:transparent;min-height:78px;border-radius:9px;background:var(--subtle);animation:l1ng-dashboard-pulse 1.3s ease-in-out infinite alternate}
-.admin-only .ga4-first-loading .rank-list>*{visibility:hidden}
-.admin-only .feedback-skeleton-main{height:13px;width:62%}.admin-only .feedback-skeleton-short{height:13px;width:18%}
-.admin-only .feedback-detail-skeleton{height:55px;margin-bottom:15px}
-.admin-only .feedback-detail-skeleton:nth-child(2){width:78%}
+/* 管理中心局部骨架：正式元件負責排版；全站 l1ng-sk-block 負責 shimmer 與減少動態效果。 */
+.admin-only{--sk-block:var(--line);--sk-shine:var(--surface)}
+.admin-only .admin-sk-block{width:var(--admin-sk-width,100%);max-width:100%;border-radius:4px;flex-shrink:1}
+.admin-only .admin-sk-title{height:12px}
+.admin-only .admin-sk-line{height:10px}
+.admin-only .admin-sk-tag{height:19px;border-radius:7px}
+.admin-only .admin-sk-more{height:18px;border-radius:5px}
+.admin-only .admin-sk-row{cursor:default;pointer-events:none}
+.admin-only .admin-sk-row .row-primary strong{min-height:19px;display:flex;align-items:center}
+.admin-only .admin-sk-row .excerpt{min-height:13px;display:flex;align-items:center}
+.admin-only .admin-sk-row .row-meta{min-height:19px}
+.admin-only .admin-sk-row .row-meta>span{min-width:0;max-width:100%}
+.admin-only .admin-sk-row .row-meta>span .admin-sk-block{max-width:100%}
+.admin-only .admin-sk-row :is(.row-source,.row-date,.row-type,.row-status){width:100%}
+.admin-only .admin-sk-row :is(.row-source,.row-date,.row-type,.row-status) .admin-sk-block{margin-inline:auto}
+.admin-only .admin-sk-row .feedback-more{width:36px;height:36px;display:grid;place-items:center}
+.admin-only .admin-sk-row .recent-meta{min-height:13px}
+.admin-only .admin-sk-value{color:transparent;display:inline-block;border-radius:6px;max-width:100%}
+.admin-only .stat-card .admin-sk-value{width:min(60%,100px)}
+.admin-only .side-item .count.admin-sk-value{min-width:24px;background-color:var(--sk-block)}
+.admin-only .list-count.admin-sk-value{min-width:36px}
+.admin-only .admin-sk-message .conversation-bubble{width:100%;display:grid;gap:9px;background:var(--surface);border-color:var(--stroke)}
+.admin-only .admin-sk-message :is(.conversation-label,.conversation-time){max-width:100%}
+.admin-only .admin-sk-message .conversation-label{width:64px}
+.admin-only .admin-sk-message .conversation-time{width:104px}
+.admin-only .admin-sk-track{height:100%;border-radius:inherit}
+.admin-only .rank-row:has(.admin-sk-track) .rank-title{flex:1;min-width:0}
+.admin-only .admin-sk-donut{border-radius:50%}
+.admin-only .admin-sk-chart{overflow:hidden;pointer-events:none}
+.admin-only .admin-sk-readout{display:none}
+@media(max-width:800px){
+  .admin-only #panel-feedback .admin-sk-row .row-source .admin-sk-block{margin-inline:0}
+  .admin-only #panel-feedback .admin-sk-row .row-status .admin-sk-block{margin-inline:auto 0}
+}
+@media(max-width:700px){
+  .admin-only .admin-sk-readout,.admin-only #panel-analytics .admin-sk-readout{display:flex}
+}
+@media(min-width:701px){
+  .admin-only #panel-analytics .admin-sk-readout{display:none}
+}
 .admin-only .is-loading{cursor:progress;opacity:.7}
-@keyframes l1ng-dashboard-pulse{to{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.admin-only .feedback-skeleton-main,.admin-only .feedback-skeleton-short,.admin-only .feedback-detail-skeleton,.admin-only .feedback-overview-skeleton,.admin-only .ga4-first-loading .stat-card .num,.admin-only .ga4-first-loading #overview-chart,.admin-only .ga4-first-loading #ga-trend-chart,.admin-only .ga4-first-loading .rank-list,.admin-only .ga4-first-loading #ga-device{animation:none}}
 @media(max-width:980px){
  .admin-only .admin-app{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr);height:auto;min-height:100dvh;overflow:visible}
  .admin-only .admin-main{width:100%;max-width:100%;min-width:0;height:auto;overflow:visible}

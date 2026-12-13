@@ -10,6 +10,7 @@
     if (value !== undefined) node.textContent = String(value);
     return node;
   };
+  const skeleton=window.L1nGAdminSkeleton;
   const API = '/feedback/admin-api';
   const statuses = {pending:'尚未處理',progress:'處理中',done:'已完成',spam:'垃圾訊息'};
   const categories = {bug:'錯誤回報',feature:'功能建議',other:'其他意見'};
@@ -309,6 +310,9 @@
     }
   }
   function render() {
+    // 篩選或切換頁面不能把尚未取得的回饋誤呈現成零筆。
+    if(!listLoaded)return;
+    feedbackLoading(false);
     closeReadMenu();
     for (const key of idList) {
       const n = key === 'all' ? entries.length : entries.filter(e => e.status === key).length;
@@ -377,16 +381,25 @@
     }
     root.appendChild(fragment);
   }
-  function showListSkeleton(){
-    const root=$('feedback-rows');if(!root)return;root.replaceChildren();
-    for(let i=0;i<4;i++){const row=el('div','feedback-skeleton-row');row.setAttribute('aria-hidden','true');row.append(el('span','feedback-skeleton-main'),el('span','feedback-skeleton-short'));root.append(row);}
-    root.setAttribute('aria-busy','true');
+  const feedbackValueIds=[...idList.map(k=>'count-'+k),...idList.map(k=>'nav-count-'+k),'ov-pending','list-count'];
+  function feedbackLoading(on){
+    for(const id of feedbackValueIds){
+      if(on&&$(id))$(id).textContent='—';
+      skeleton.value(id,on);
+    }
+    if(on){
+      $('list-bottom').textContent='';
+      skeleton.inbox();
+    }else{
+      skeleton.busy('feedback-rows',false);
+      skeleton.busy('overview-recent',false);
+    }
   }
   const revisionOf=item=>[item.updatedAt,item.lastReplyAuthor,item.status].join('|');
   async function refresh({manual=false,quiet=false}={}){
     if(listBusy)return;
     listBusy=true;const button=$('feedback-refresh');if(button)button.disabled=true;
-    if(!listLoaded)showListSkeleton();
+    if(!listLoaded)feedbackLoading(true);
     if(manual)$('feedback-sync-status').textContent='正在更新回饋…';
     try {
       const data = await api('/feedback');
@@ -413,6 +426,7 @@
         notify(error.message,{kind:'feedback-read'});
       // 背景輪詢失敗不彈出全域警告；已載入的列表與對話維持原狀。
       if(!listLoaded){
+        feedbackLoading(false);
         const root=$('feedback-rows');root.replaceChildren(el('p','empty-list','回饋載入失敗，請按「立即更新」重試。'));
         const recent=$('overview-recent');
         if(recent){recent.textContent='近期回饋暫時無法載入。';recent.removeAttribute('aria-busy');}
@@ -569,8 +583,14 @@
   }
   async function openDetail(id, opener=null) {
     const requestId = ++detailRequest;detailBusy=true;
-    const root=$('detail-body');root.replaceChildren();for(let i=0;i<3;i++)root.append(el('div','feedback-detail-skeleton'));
-    root.setAttribute('aria-busy','true');
+    const root=$('detail-body');
+    const opening=!$('detail-layer').classList.contains('open');
+    if(opening){
+      const cached=entries.find(item=>item.id===id);
+      const compose=document.querySelector('.admin-reply-compose');
+      if(compose)compose.hidden=!(cached?.followUp==='conversation'&&!['done','spam'].includes(cached.status));
+    }
+    for(const selector of ['.detail-foot','.admin-reply-compose']){const control=document.querySelector(selector);if(control)control.inert=true;}
     if(!$('detail-layer').classList.contains('open')){
       $('detail-title').textContent='回饋詳情';
       $('detail-head-tags').replaceChildren();
@@ -578,6 +598,7 @@
       $('detail-info-toggle').disabled=true;
       $('detail-info-fields').replaceChildren();
     }
+    skeleton.conversation();
     showDetailDrawer(id,opener);
     try {
       const info = await api('/feedback/' + encodeURIComponent(id));
@@ -590,11 +611,18 @@
         saveView();
         notify(error.message);closeDetail();
       }
-    }finally{detailBusy=false;root.removeAttribute('aria-busy');}
+    }finally{
+      if(requestId===detailRequest){detailBusy=false;finishDetailLoading();}
+    }
+  }
+  function finishDetailLoading(){
+    skeleton.busy('detail-body',false);skeleton.busy('detail-head-tags',false);
+    for(const selector of ['.detail-foot','.admin-reply-compose']){const control=document.querySelector(selector);if(control)control.inert=false;}
   }
   function closeDetail() {
     setDetailInfoOpen(false);
     detailRequest++;
+    detailBusy=false;finishDetailLoading();
     closeFullPreview(false);
     releasePreviews();
     current = null;
@@ -711,13 +739,6 @@
   showPage(['overview','analytics','feedback','settings'].includes(initialView.page)
     ? initialView.page : 'overview');
   window.L1nGAdminTime.bindGreeting($('overview-greeting'));
-  showListSkeleton();
-  const recent=$('overview-recent');
-  if(recent){
-    recent.replaceChildren();
-    for(let i=0;i<3;i++){const skeleton=el('div','feedback-overview-skeleton');skeleton.setAttribute('aria-hidden','true');recent.append(skeleton);}
-    recent.setAttribute('aria-busy','true');
-  }
   refresh({quiet:true}).then(()=>{
     if (initialView.detailId && page === 'feedback') openDetail(initialView.detailId);
   });

@@ -6,13 +6,15 @@
         <meta name="theme-color" content="#f7f7f5">
         <title>管理中心 · L1nG</title>
         <link rel="stylesheet" href="feedback.css?v=20261214-admin-select-r1">
-        <link rel="stylesheet" href="admin.css?v=20261214-unread-count-r1">
+        <link rel="stylesheet" href="../../site-skeleton.css?v=20261214-admin-skeleton-r1">
+        <link rel="stylesheet" href="admin.css?v=20261214-admin-skeleton-r1">
         <script src="select-ui.js?v=20261214-admin-select-r1" defer></script>
         <script src="admin-network.js?v=20261020-access-recovery-r1" defer></script>
         <script src="ga4-country-labels.js?v=20261018-dashboard-regions-r1" defer></script>
         <script src="admin-time.js?v=20261214-inbox-date-r2" defer></script>
-        <script src="admin.js?v=20261214-unread-count-r1" defer></script>
-        <script src="ga4-dashboard.js?v=20261213-game-source-r1" defer></script>
+        <script src="admin-skeleton.js?v=20261214-admin-skeleton-r1" defer></script>
+        <script src="admin.js?v=20261214-admin-skeleton-r1" defer></script>
+        <script src="ga4-dashboard.js?v=20261214-admin-skeleton-r1" defer></script>
         <script src="admin-date-picker.js?v=20261212-admin-focus-r1" defer></script>
     <link rel="stylesheet" href="../../site-user-select.css?v=20261212-admin-info-r3">
     </head>
@@ -63,7 +65,7 @@
                         <svg class="i"><use href="#ico-chart"></use></svg>網站分析 <span class="count">GA4</span>
                     </button>
                     <button class="side-item dash-side" data-adminpage="feedback" type="button">
-                        <svg class="i"><use href="#ico-inbox"></use></svg>問題反饋 <span class="count" id="nav-count-all">0</span>
+                        <svg class="i"><use href="#ico-inbox"></use></svg>問題反饋 <span class="count" id="nav-count-all">—</span>
                     </button>
                     <button class="side-item dash-side" data-adminpage="settings" type="button">
                         <svg class="i"><use href="#ico-shield"></use></svg>設定</button>
@@ -96,37 +98,37 @@
                         <button class="stat-card chosen" data-stat="all" data-status="all" type="button">
                             <div class="topline">全部回饋 <span class="stat-icon"><svg class="i sm"><use href="#ico-inbox"></use></svg></span>
                             </div>
-                            <div class="num" id="count-all">0</div>
+                            <div class="num" id="count-all">—</div>
                             <div class="stat-footer">來自所有網站</div>
                         </button>
                         <button class="stat-card" data-stat="pending" data-status="pending" type="button">
                             <div class="topline">尚未處理 <span class="stat-icon"><svg class="i sm"><use href="#ico-clock"></use></svg></span>
                             </div>
-                            <div class="num" id="count-pending">0</div>
+                            <div class="num" id="count-pending">—</div>
                             <div class="stat-footer">等待確認的問題</div>
                         </button>
                         <button class="stat-card" data-stat="progress" data-status="progress" type="button">
                             <div class="topline">處理中 <span class="stat-icon"><svg class="i sm"><use href="#ico-refresh"></use></svg></span>
                             </div>
-                            <div class="num" id="count-progress">0</div>
+                            <div class="num" id="count-progress">—</div>
                             <div class="stat-footer">正在調查或改善</div>
                         </button>
                         <button class="stat-card" data-stat="done" data-status="done" type="button">
                             <div class="topline">已完成 <span class="stat-icon"><svg class="i sm"><use href="#ico-check"></use></svg></span>
                             </div>
-                            <div class="num" id="count-done">0</div>
+                            <div class="num" id="count-done">—</div>
                             <div class="stat-footer">已處理的回饋</div>
                         </button>
                         <button class="stat-card" data-stat="spam" data-status="spam" type="button">
                             <div class="topline">垃圾訊息 <span class="stat-icon"><svg class="i sm"><use href="#ico-trash"></use></svg></span></div>
-                            <div class="num" id="count-spam">0</div>
+                            <div class="num" id="count-spam">—</div>
                             <div class="stat-footer">已標記的垃圾訊息</div>
                         </button>
                     </section>
                     
                     <section aria-label="回饋列表">
                         <div class="section-toolbar">
-                            <h2>回饋列表 <span class="list-count" id="list-count">0 則</span></h2>
+                            <h2>回饋列表 <span class="list-count" id="list-count">—</span></h2>
                             <div class="toolbar-tools">
                                 <label class="search-field"><svg class="i sm"><use href="#ico-search"></use></svg><input aria-label="搜尋回饋" id="search-input" placeholder="搜尋標題或回饋內容…" type="search"/></label><button class="secondary feedback-refresh-button" id="feedback-refresh" type="button"><svg class="i sm"><use href="#ico-refresh"></use></svg>立即更新</button></div></div><div class="feedback-filter-grid"><select aria-label="來源網站" class="toolbar-select" id="site-filter"><option value="all">所有網站</option><option value="Genealogy">Genealogy</option><option value="RealDate">RealDate</option></select><select aria-label="回饋類型" class="toolbar-select" id="category-filter"><option value="all">所有回饋類型</option><option value="bug">錯誤回報</option><option value="feature">功能建議</option><option value="other">其他意見</option></select><select aria-label="已讀狀態" class="toolbar-select" id="read-filter"><option value="all">所有已讀狀態</option><option value="unread">未讀</option><option value="read">已讀</option></select></div><p class="feedback-sync-status" id="feedback-sync-status" role="status" aria-live="polite"></p>
                         <div class="feedback-table">
