@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261213-admin-inbox-r1/);
-  assert.match(html,/admin\.js\?v=20261213-admin-inbox-r1/);
+  assert.match(html,/admin\.css\?v=20261213-admin-inbox-r2/);
+  assert.match(html,/admin\.js\?v=20261213-admin-inbox-r2/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -143,4 +143,11 @@ test('Admin overlays focus their containers, preserving control focus indicators
  assert.match(css,/\.detail-info-trigger:focus-visible\{outline:2px/);
  assert.match(read('admin-date-picker.js'),/close\(event\.detail===0\)/);
  assert.match(read('select-ui.js'),/!document\.documentElement\.classList\.contains\('admin-document'\)\|\|event\.detail===0/);
+});
+
+test('Unread indicators do not tint rows and the navigation count remains the total',()=>{
+ const css=read('admin.css'),js=read('admin.js');
+ assert.doesNotMatch(css,/\.feedback-row\.is-unread\s*\{[^}]*background/);
+ assert.ok(css.includes('.feedback-row.is-unread .row-primary strong::before'));
+ assert.ok(js.includes("if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);"));
 });
