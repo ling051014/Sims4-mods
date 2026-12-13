@@ -343,7 +343,12 @@
       row.dataset.feedbackId = item.id;
       row.setAttribute('aria-label','查看 ' + item.title + ' 的詳細內容');
       const primary = el('div','row-primary');
-      primary.append(el('strong','',item.title));
+      const titleRow=el('div','row-title');
+      titleRow.append(el('strong','',item.title));
+      const mobileDate=el('span','row-text row-mobile-date',window.L1nGAdminTime.mobileTime(item.createdAt));
+      mobileDate.title=dateText(item.createdAt);
+      titleRow.append(mobileDate);
+      primary.append(titleRow);
       primary.append(el('span','excerpt',item.latestPlayerMessage??item.message));
       const meta=el('div','row-meta');
       if(item.readSupported&&item.unread)meta.append(el('span','unread-label','未讀'+(item.unreadCount>1?' · '+item.unreadCount+' 則新訊息':'')));
