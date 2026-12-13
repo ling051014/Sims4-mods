@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-inbox-architecture-r1/);
-  assert.match(html,/admin\.js\?v=20261214-inbox-architecture-r1/);
+  assert.match(html,/admin\.css\?v=20261214-inbox-mobile-r1/);
+  assert.match(html,/admin\.js\?v=20261214-inbox-mobile-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -148,7 +148,7 @@ test('Admin overlays focus their containers, preserving control focus indicators
 test('Unread indicators do not tint rows and the navigation count remains the total',()=>{
  const css=read('admin.css'),js=read('admin.js');
  assert.doesNotMatch(css,/\.feedback-row\.is-unread\s*\{[^}]*background/);
- assert.match(css,/\.feedback-row\.is-unread \.row-primary::before\{visibility:visible\}/);
+ assert.match(css,/\.feedback-row\.is-unread::before\{visibility:visible\}/);
  assert.ok(js.includes("if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);"));
 });
 
@@ -162,9 +162,9 @@ test('Feedback table headers and rows share column geometry and unread dots do n
  const css=read('admin.css'),js=read('admin.js');
  assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*column-gap:16px;padding-inline:11px 20px/);
  assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,10%\)\) minmax\(0,18%\) 36px/);
- assert.match(css,/\.feedback-row \.row-primary\{[^}]*grid-template-columns:7px minmax\(0,1fr\)/);
- assert.match(css,/\.feedback-row \.row-primary::before\{[^}]*grid-column:1;grid-row:1;align-self:center/);
- assert.doesNotMatch(css,/\.row-primary::before\{[^}]*(?:position:absolute|inset-inline-start)/);
+ assert.match(css,/\.feedback-row \.row-primary\{[^}]*padding-inline-start:17px/);
+ assert.match(css,/\.feedback-row::before\{[^}]*grid-column:1;grid-row:1\/-1;align-self:center;justify-self:start/);
+ assert.doesNotMatch(css,/\.feedback-row::before\{[^}]*(?:position:absolute|inset-inline-start)/);
  assert.ok(!css.includes('.row-primary strong::before'));
  assert.match(css,/\.row-meta\{display:flex;align-items:center;flex-wrap:wrap;gap:6px/);
  assert.ok(js.includes("primary.append(meta)"));
@@ -214,4 +214,19 @@ test('Taipei timestamps use 24-hour time and greetings change at all five bounda
  assert.equal(t.recent('invalid'),'未知');
  assert.match(read('admin.html'),/id="overview-greeting"/);
  assert.match(read('admin.js'),/L1nGAdminTime\.bindGreeting/);
+});
+
+test('Mobile inbox displays compact submission time and centers the unread marker across both rows',()=>{
+ const css=read('admin.css'),js=read('admin.js'),window={};
+ runInNewContext(read('admin-time.js'),{window});
+ const t=window.L1nGAdminTime,now=new Date('2026-12-14T04:26:00+08:00');
+ assert.equal(t.mobileTime('2026-12-13T16:01:00Z',now),'00:01');
+ assert.equal(t.mobileTime('2026-12-13T15:52:00Z',now),'12/13 23:52');
+ assert.equal(t.mobileTime(null,now),'未知');
+ assert.match(css,/\.row-mobile-date\{display:none\}/);
+ assert.match(css,/\.row-mobile-date\{\s*display:block;flex:none;white-space:nowrap/);
+ assert.match(css,/grid-template-rows:auto auto;gap:8px;padding-block:15px/);
+ assert.match(css,/\.feedback-row::before\{[^}]*grid-row:1\/-1;align-self:center/);
+ assert.match(js,/mobileTime\(item\.createdAt\)/);
+ assert.match(js,/mobileDate\.title=dateText\(item\.createdAt\)/);
 });
