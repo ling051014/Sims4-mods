@@ -202,7 +202,7 @@ body.admin-only{width:100%;min-height:100dvh}
 {
   box-sizing:border-box;min-width:0;max-width:100%
 }
-.admin-only #panel-feedback .feedback-row{width:100%}
+.admin-only #panel-feedback .feedback-row{width:100%;cursor:pointer}
 .admin-only #panel-feedback .feedback-row > *,
 .admin-only #panel-feedback .row-primary{min-width:0;max-width:100%}
 .admin-only #panel-feedback .feedback-filter-grid .l1ng-select-trigger{
@@ -539,13 +539,14 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .toast.show[data-kind="auth"] .dashboard-auth-link{pointer-events:auto;cursor:pointer}
 
 /* 回饋列表與總覽共用已讀視覺；不改動資料排序。 */
-.admin-only #panel-feedback .feedback-row .row-primary strong{font-weight:550}
+.admin-only .feedback-row .row-primary strong{font-weight:550}
 .admin-only .feedback-row.is-unread .row-primary strong{font-weight:760}
 .admin-only .feedback-row.is-unread .row-primary strong::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--blue);vertical-align:middle}
 .admin-only .unread-label{display:inline-block;color:var(--blue);font-size:11px;font-weight:700;margin:4px 6px 0 0}
 .admin-only .feedback-more{justify-self:end}
 .admin-only .feedback-read-menu{z-index:150}
-.admin-only .recent-feedback-row{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:12px 0}
+.admin-only .recent-feedback-row{grid-template-columns:minmax(0,1fr) minmax(0,auto);min-height:0;padding:12px 14px;cursor:pointer}
+.admin-only .recent-feedback-row .row-text{white-space:normal;overflow-wrap:anywhere;text-align:right}
 .admin-only .recent-feedback-row .row-primary{grid-column:1;grid-row:1}
 .admin-only .recent-feedback-row .row-text{grid-column:2;grid-row:1}
 @media(min-width:801px){

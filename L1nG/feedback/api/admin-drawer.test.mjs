@@ -14,7 +14,7 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261213-admin-inbox-r2/);
+  assert.match(html,/admin\.css\?v=20261214-admin-row-r1/);
   assert.match(html,/admin\.js\?v=20261213-admin-inbox-r2/);
 });
 
@@ -150,4 +150,10 @@ test('Unread indicators do not tint rows and the navigation count remains the to
  assert.doesNotMatch(css,/\.feedback-row\.is-unread\s*\{[^}]*background/);
  assert.ok(css.includes('.feedback-row.is-unread .row-primary strong::before'));
  assert.ok(js.includes("if ($('nav-count-' + key)) $('nav-count-' + key).textContent = String(n);"));
+});
+
+test('Clickable feedback rows use pointer and recent rows have horizontal padding',()=>{
+ const css=read('admin.css');
+ assert.ok(css.includes('.admin-only #panel-feedback .feedback-row{width:100%;cursor:pointer}'));
+ assert.match(css,/\.recent-feedback-row\{[^}]*padding:12px 14px;cursor:pointer/);
 });
