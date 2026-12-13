@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261212-admin-focus-r1/);
-  assert.match(html,/admin\.js\?v=20261212-admin-focus-r1/);
+  assert.match(html,/admin\.css\?v=20261213-admin-inbox-r1/);
+  assert.match(html,/admin\.js\?v=20261213-admin-inbox-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
