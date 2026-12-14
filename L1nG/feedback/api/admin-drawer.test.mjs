@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-status-svg-r2/);
-  assert.match(html,/admin\.js\?v=20261214-admin-status-svg-r2/);
+  assert.match(html,/admin\.css\?v=20261214-admin-interaction-r1/);
+  assert.match(html,/admin\.js\?v=20261214-admin-interaction-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -142,7 +142,7 @@ test('Admin overlays focus their containers, preserving control focus indicators
  assert.match(css,/\.detail-file-preview-button:focus-visible\{outline:2px/);
  assert.match(css,/\.detail-info-trigger:focus-visible\{outline:2px/);
  assert.match(read('admin-date-picker.js'),/close\(event\.detail===0\)/);
- assert.match(read('select-ui.js'),/!document\.documentElement\.classList\.contains\('admin-document'\)\|\|event\.detail===0/);
+ assert.match(read('select-ui.js'),/\(!admin\|\|event\.detail===0\)&&!button\.disabled/);
 });
 
 test('Unread indicators do not tint rows and the navigation count remains the total',()=>{
@@ -367,4 +367,53 @@ test('Status SVGs preserve card meanings, share option mapping and retire admin 
  assert.match(css,/\.feedback-row\.is-unread::before\{visibility:visible\}/);
  assert.match(css,/width:132px;flex:0 0 132px/);
  assert.match(sk,/block\('admin-sk-tag','132px'\)/);
+});
+
+
+test('Feedback status filters bind only real statistic cards, never detail dropdowns',()=>{
+ const js=read('admin.js'),select=read('select-ui.js'),css=read('admin.css');
+ const make=status=>({dataset:{status},chosen:false,click:null,classList:{toggle(){}}});
+ const cards=['all','pending','progress','done','spam'].map(make);
+ for(const card of cards){card.classList.toggle=(cls,on)=>{assert.equal(cls,'chosen');card.chosen=on;};card.addEventListener=(type,fn)=>{assert.equal(type,'click');card.click=fn;};}
+ const other=make('progress');other.addEventListener=()=>{throw Error('detail dropdown was bound as a filter');};
+ let pages=[],saved=0,rendered=0;
+ const document={querySelectorAll:selector=>selector==='#panel-feedback .stat-card[data-status]'?cards:[...cards,other]};
+ const start=js.indexOf('  const statusFilterCards='),end=js.indexOf("  for (const id of ['search-input'",start);
+ const ctx={document,filterStatus:'all',idList:['all','pending','progress','done','spam'],saveView:()=>saved++,showPage:p=>pages.push(p),render:()=>rendered++};
+ const readState=runInNewContext(js.slice(start,end)+'\nsyncStatusFilterCards();()=>filterStatus',ctx);
+ assert.equal(cards[0].chosen,true);assert.equal(other.click,null);
+ assert.equal(readState(),'all');assert.equal(rendered,0);
+ cards[2].click();assert.equal(readState(),'progress');assert.equal(cards[2].chosen,true);assert.equal(cards[0].chosen,false);assert.equal(saved,1);assert.equal(rendered,1);assert.deepEqual(pages,['feedback']);
+ assert.doesNotMatch(js,/querySelectorAll\('\[data-status\]'\)/);
+ assert.match(select,/target\.dataset\.feedbackStatus=option\.value/);
+ assert.doesNotMatch(select,/target\.dataset\.status\b/);
+ for(const status of ['pending','progress','done','spam'])assert.ok(css.includes('[data-feedback-status="'+status+'"]>.select-status-icon'));
+});
+test('Reply heading is non-interactive but still names the textarea',()=>{
+ const html=read('admin.html'),js=read('admin.js'),select=read('select-ui.js');
+ assert.match(html,/<span class="field-label" id="admin-reply-label" hidden>回覆匿名玩家/);
+ assert.match(html,/<textarea id="admin-reply" aria-labelledby="admin-reply-label"/);
+ assert.doesNotMatch(html,/<label\b[^>]*for="admin-reply"|<textarea\b[^>]*\bautofocus\b/);
+ assert.doesNotMatch(js,/\$\('admin-reply'\)\??\.\s*focus\s*\(/);
+ assert.match(select,/if\(document\.documentElement\.classList\.contains\('admin-document'\)\)select\.tabIndex=-1/);
+});
+test('Detail select pointer activation closes before mutation, never forces focus; keyboard return stays local',()=>{
+ const js=read('select-ui.js');
+ const make=()=>({children:[],dataset:{},attrs:{},classList:{add(){}},replaceChildren(){this.children=[];},appendChild(n){this.children.push(n);},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,f){this[k]=f;}});
+ const options=[{value:'pending',textContent:'尚未處理',dataset:{icon:'clock'},selected:true},{value:'progress',textContent:'處理中',dataset:{icon:'refresh'},selected:false}];
+ const button=make(),panel=make(),events=[],focus=[];
+ button.focus=()=>focus.push('trigger');panel.hidden=false;
+ const select={options,selectedIndex:0,disabled:false,value:'pending',getAttribute:()=>null,id:'detail-status',dispatchEvent(e){events.push(e.type);assert.equal(panel.hidden,true);}};
+ const entry={select,button,panel};
+ const document={documentElement:{classList:{contains:()=>true}},createElement:make,createElementNS:make};
+ const start=js.indexOf('function adminIcon('),end=js.indexOf('function position(entry)');
+ const refreshStart=js.indexOf('function refresh(entry)'),refreshEnd=js.indexOf('function enhance(select)');
+ const ctx={document,opened:entry,close:()=>{panel.hidden=true;events.push('close');},position:()=>{},Event:class{constructor(type){this.type=type;}}};
+ const refresh=runInNewContext(js.slice(start,end)+js.slice(refreshStart,refreshEnd)+'\nrefresh',ctx);
+ refresh(entry);assert.equal(button.dataset.feedbackStatus,'pending');assert.equal(panel.children[1].dataset.feedbackStatus,'progress');
+ panel.children[1].click({detail:1});
+ assert.deepEqual(events,['close','input','change']);assert.equal(select.value,'progress');assert.deepEqual(focus,[]);
+ events.length=0;panel.hidden=false;panel.children[0].click({detail:0});
+ assert.deepEqual(events,['close','input','change']);assert.deepEqual(focus,['trigger']);
+ events.length=0;focus.length=0;select.disabled=true;panel.children[1].click({detail:1});assert.deepEqual(events,[]);assert.deepEqual(focus,[]);
 });
