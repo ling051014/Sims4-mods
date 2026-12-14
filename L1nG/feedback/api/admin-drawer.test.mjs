@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-skeleton-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-skeleton-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-settings-r1/);
+  assert.match(html,/admin\.js\?v=20261214-admin-settings-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -265,7 +265,7 @@ test('Admin select and calendar chevrons rotate with their real expanded state',
  assert.match(date,/setAttribute\('aria-expanded','true'\)/);
  assert.match(date,/setAttribute\('aria-expanded','false'\)/);
  assert.match(shared,/@media\(prefers-reduced-motion:reduce\)\{\*,\*::before,\*::after\{[^}]*transition-duration:\.01ms/);
- assert.match(css,/\.ops-guide-topic\[open\] summary::after\{transform:translateY\(4px\) rotate\(225deg\)/);
+ assert.match(css,/\.settings-disclosure\[open\]:not\(\.is-closing\)>summary \.settings-chevron\{transform:rotate\(180deg\)/);
 });
 
 test('Both inbox views omit redundant unread text and share the multi-message count',()=>{
