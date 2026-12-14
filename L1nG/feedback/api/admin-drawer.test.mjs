@@ -350,7 +350,7 @@ test('Status SVGs preserve card meanings, share option mapping and retire admin 
    const card=html.match(new RegExp('data-status="'+status+'"[^>]*>[\\s\\S]*?</button>'))[0];
    assert.ok(card.includes('href="#ico-'+name+'"'));
  }
- assert.match(html,/<symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 0 17.657 17.657"><\/path><path d="M20 7v5h-5"><\/path>/);
+ assert.ok(html.includes("<symbol id=\"ico-refresh\" viewBox=\"0 0 24 24\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path></symbol>"));
  const src=js.slice(js.indexOf('  function statusBadge('),js.indexOf('  let toastTimer'));
  const options=mapping.map(([value,icon])=>({value,dataset:{icon}}));
  const badge=runInNewContext(src+'\nstatusBadge',{
