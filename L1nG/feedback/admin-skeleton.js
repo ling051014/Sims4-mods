@@ -61,6 +61,16 @@
     }
     fill('detail-body',[stack]);fill('detail-head-tags',[...['52px','58px','76px','84px'].map(w=>block('admin-sk-tag',w))]);
   }
+  function detailControls(loading){
+    const dock=$('detail-compose'),placeholder=$('detail-compose-placeholder');
+    if(!dock||!placeholder)return;
+    dock.classList.toggle('is-detail-loading',loading);
+    placeholder.hidden=!loading;
+    const sendPlaceholder=$('detail-send-placeholder');if(sendPlaceholder)sendPlaceholder.hidden=!loading;
+    if(loading)placeholder.replaceChildren(block('admin-sk-tag','112px'),block('admin-sk-more','34px'));
+    else placeholder.replaceChildren();
+    busy(dock,loading);
+  }
   function ranks(id,count=5){
     const rows=Array.from({length:count},(_,i)=>{
       const row=node('div','rank-row'),heading=node('div','rank-top'),index=node('span','rank-index'),title=node('span','rank-title'),amount=node('strong','rank-value'),track=node('div','rank-bar-bg');
@@ -91,5 +101,5 @@
     for(const x of [35,360,685])rect(x,202,56,9);
     scroll.append(svg);fill(id,[readout,scroll]);
   }
-  window.L1nGAdminSkeleton=Object.freeze({busy,value,inbox,conversation,ranks,devices,chart});
+  window.L1nGAdminSkeleton=Object.freeze({busy,value,inbox,conversation,detailControls,ranks,devices,chart});
 })();

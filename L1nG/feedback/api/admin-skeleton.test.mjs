@@ -43,3 +43,16 @@ test('Independent data values and existing shared animation',()=>{
   assert.ok(html.indexOf('admin-skeleton.js')<html.indexOf('admin.js'));
   assert.doesNotMatch(css,/feedback-skeleton-row|ga4-first-loading|l1ng-dashboard-pulse/);
 });
+
+
+test('Detail controls skeleton uses the compact two-control layout and cleans up',()=>{
+ const {s,get}=setup();s.detailControls(true);
+ assert.equal(get('detail-compose-placeholder').hidden,false);
+ assert.equal(get('detail-compose-placeholder').children.length,2);
+ assert.equal(get('detail-send-placeholder').hidden,false);
+ assert.equal(get('detail-compose').attributes['aria-busy'],'true');
+ s.detailControls(false);assert.equal(get('detail-compose-placeholder').hidden,true);
+ assert.equal(get('detail-compose-placeholder').children.length,0);
+ assert.equal(get('detail-send-placeholder').hidden,true);
+ assert.equal(get('detail-compose').attributes['aria-busy'],undefined);
+});
