@@ -183,6 +183,13 @@
     svg.appendChild(use);
     return svg;
   };
+  function statusBadge(status){
+    const badge=el('span','status-badge '+status);
+    const option=Array.from($('detail-status').options).find(o=>o.value===status);
+    if(option?.dataset.icon)badge.append(icon(option.dataset.icon));
+    badge.append(el('span','status-badge-label',label(status)));
+    return badge;
+  }
   let toastTimer=null,feedbackReadFailed=false;
   function dismissToast(kind) {
     const toast=$('toast');
@@ -301,7 +308,7 @@
       const row=el('button','feedback-row recent-feedback-row');row.type='button';row.dataset.feedbackId=item.id;
       const primary=el('div','row-primary');primary.append(el('strong','',item.title));
       const meta=el('div','recent-meta');
-      meta.append(el('span','excerpt',item.site+' · '+categoryLabel(item.category)+' · '+label(item.status)));
+      meta.append(el('span','excerpt',item.site+' · '+categoryLabel(item.category)),statusBadge(item.status));
       primary.append(meta);
       const time=el('span','row-text',recentTime(item.createdAt));time.title=dateText(item.createdAt);
       renderReadState(row,meta,item,item.title+'，'+meta.textContent+'，'+time.textContent);
@@ -369,7 +376,7 @@
       type.append(el('span','type-badge '+categoryBadgeClass(item.category),categoryLabel(item.category)));
       row.append(type);
       const status = el('span','row-status');
-      status.append(el('span','status-badge ' + item.status,label(item.status)));
+      status.append(statusBadge(item.status));
       row.append(status);
       row.append(el('span','row-text row-date',dateText(item.createdAt)));
       const more=el('button','icon-btn feedback-more');more.type='button';more.setAttribute('aria-label','更多操作');more.append(icon('more'));
@@ -545,7 +552,7 @@
     const stateName = replyLabel(item);
     const kind = stateName === typeName ? typeName : typeName + ' · ' + stateName;
     tags.append(
-      el('span','status-badge '+item.status,label(item.status)),
+      statusBadge(item.status),
       el('span','type-badge '+categoryBadgeClass(item.category),categoryLabel(item.category)),
       el('span','contact-tag '+(item.contact?'has-contact':'anonymous'),item.contact?'已留聯絡方式':'未留聯絡方式'),
       el('span','detail-feedback-kind',kind)

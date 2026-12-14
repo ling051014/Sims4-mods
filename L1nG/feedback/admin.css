@@ -164,10 +164,25 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .detail-compose{flex:none;min-width:0;width:100%;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--stroke);background:var(--surface);display:grid;gap:8px}
 .admin-only .detail-compose-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .admin-only .detail-compose-head>.field-label{min-width:0;white-space:nowrap}
+/* 管理中心狀態與選單共用 SVG；保留訪客原有元件。 */
+.admin-only .status-badge>.i{width:12px;height:12px;flex:none}
+.admin-only .status-badge-label{min-width:0;white-space:nowrap}
+.admin-only .l1ng-select-trigger{display:flex;align-items:center;gap:6px;padding:10px 13px}
+.admin-only .l1ng-select-trigger>.select-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-only .l1ng-select-trigger>.select-chevron{width:14px;height:14px;flex:none;color:var(--muted);transform-origin:center;transition:transform .18s ease;pointer-events:none}
+.admin-only .l1ng-select-trigger[aria-expanded="true"]>.select-chevron{transform:rotate(180deg)}
+.admin-only .l1ng-select-item:has(>.select-label){display:flex;align-items:center;gap:6px}
+.admin-only .l1ng-select-item>.select-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-only .select-status-icon{width:13px;height:13px;flex:none}
+.admin-only [data-status="pending"]>.select-status-icon{color:var(--amber)}
+.admin-only [data-status="progress"]>.select-status-icon{color:var(--blue)}
+.admin-only [data-status="done"]>.select-status-icon{color:var(--green)}
+.admin-only [data-status="spam"]>.select-status-icon{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.admin-only .l1ng-select-trigger>.select-chevron{transition:none}}
+
 .admin-only .detail-compose-controls,.admin-only .detail-compose-placeholder{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
-.admin-only .detail-compose-controls>.l1ng-select,.admin-only .detail-compose-controls>select:not(.l1ng-select-native){width:112px;flex:0 0 112px;min-width:0}
-.admin-only .detail-compose-controls .l1ng-select-trigger,.admin-only .detail-compose-controls>select:not(.l1ng-select-native){min-height:34px;height:34px;padding:6px 28px 6px 10px;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.admin-only .detail-compose-controls .l1ng-select-trigger::after{right:11px}
+.admin-only .detail-compose-controls>.l1ng-select,.admin-only .detail-compose-controls>select:not(.l1ng-select-native){width:132px;flex:0 0 132px;min-width:0}
+.admin-only .detail-compose-controls .l1ng-select-trigger,.admin-only .detail-compose-controls>select:not(.l1ng-select-native){min-height:34px;height:34px;padding:6px 10px;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .admin-only .detail-compose-controls>.danger{width:34px;height:34px;flex:0 0 34px;padding:0;display:grid;place-items:center}
 .admin-only .admin-reply-compose{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;min-width:0}
 .admin-only .admin-reply-compose textarea{min-width:0;width:100%;resize:vertical;min-height:58px;max-height:120px}
@@ -292,7 +307,7 @@ body.admin-only{width:100%;min-height:100dvh}
 /* 完整列表與表頭共用欄位，首欄保留 17px 未讀軌道。 */
 .admin-only #panel-feedback .stat-grid{--stat-grid-columns:repeat(5,minmax(0,1fr))}
 .admin-only #panel-feedback :is(.table-header,.feedback-row){
-  display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,10%)) minmax(0,18%) 36px;
+  display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,10%)) minmax(82px,10%) minmax(0,18%) 36px;
   column-gap:16px;padding-inline:11px 20px
 }
 .admin-only #panel-feedback .table-header{
@@ -318,7 +333,8 @@ body.admin-only{width:100%;min-height:100dvh}
 }
 .admin-only .recent-feedback-row .recent-meta{display:flex;align-items:center;gap:6px;min-width:0;margin-top:3px}
 .admin-only .recent-feedback-row .recent-meta .excerpt{min-width:0;margin:0}
-.admin-only .recent-feedback-row .recent-meta .unread-count{flex:none}
+.admin-only .recent-feedback-row .recent-meta :is(.unread-count,.status-badge){flex:none}
+.admin-only .recent-feedback-row .recent-meta .status-badge{padding:2px 6px}
 .admin-only #panel-feedback .feedback-filter-grid .l1ng-select-trigger{
   min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
@@ -351,7 +367,7 @@ body.admin-only{width:100%;min-height:100dvh}
   flex:0 0 158px;width:158px;min-width:0;max-width:158px;margin-left:auto
 }
 .admin-only #panel-analytics .analytics-filters > .l1ng-select .l1ng-select-trigger{
-  width:100%;min-width:0;min-height:38px;padding:8px 30px 8px 11px;
+  width:100%;min-width:0;min-height:38px;padding:8px 11px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px
 }
 
@@ -496,9 +512,8 @@ body.admin-only{width:100%;min-height:100dvh}
   .admin-only #panel-feedback .stat-card .topline{min-width:0}
   .admin-only #panel-feedback .feedback-filter-grid{width:100%;min-width:0}
   .admin-only #panel-feedback .feedback-filter-grid .l1ng-select-trigger{
-    width:100%;padding-inline:8px 23px;font-size:11px
+    width:100%;padding-inline:8px;font-size:11px
   }
-  .admin-only #panel-feedback .feedback-filter-grid .l1ng-select-trigger::after{right:10px}
   .admin-only #panel-feedback .section-toolbar{
     display:flex;flex-direction:column;align-items:stretch
   }

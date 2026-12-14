@@ -27,7 +27,7 @@
     const primary=node('div','row-primary');
     const title=node('strong');title.append(block('admin-sk-title','68%'));primary.append(title);
     if(recent){
-      const meta=node('div','recent-meta');meta.append(block('admin-sk-line','82%'));primary.append(meta);
+      const meta=node('div','recent-meta');meta.append(block('admin-sk-line','62%'),block('admin-sk-tag','72px'));primary.append(meta);
       const time=node('span','row-text');time.append(block('admin-sk-line','58px'));row.append(primary,time);return row;
     }
     const excerpt=node('span','excerpt');excerpt.append(block('admin-sk-line','90%'));primary.append(excerpt);
@@ -38,7 +38,7 @@
     primary.append(meta);row.append(primary);
     for(const [cls,shape,width] of [
       ['row-text row-source','admin-sk-line','56px'],['row-type','admin-sk-tag','58px'],
-      ['row-status','admin-sk-tag','48px'],['row-text row-date','admin-sk-line','112px']
+      ['row-status','admin-sk-tag','76px'],['row-text row-date','admin-sk-line','112px']
     ]){
       const part=node('span',cls);part.append(block(shape,width));row.append(part);
     }
@@ -67,7 +67,7 @@
     dock.classList.toggle('is-detail-loading',loading);
     placeholder.hidden=!loading;
     const sendPlaceholder=$('detail-send-placeholder');if(sendPlaceholder)sendPlaceholder.hidden=!loading;
-    if(loading)placeholder.replaceChildren(block('admin-sk-tag','112px'),block('admin-sk-more','34px'));
+    if(loading)placeholder.replaceChildren(block('admin-sk-tag','132px'),block('admin-sk-more','34px'));
     else placeholder.replaceChildren();
     busy(dock,loading);
   }
