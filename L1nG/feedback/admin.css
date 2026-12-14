@@ -13,6 +13,13 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .admin-notice{display:none}
 .admin-only .demo-label{display:none}
 .admin-only .empty-inbox{display:flex;align-items:center;justify-content:center;text-align:center;padding:46px 20px;color:var(--muted);font-size:13px;line-height:1.85}
+/* 文字轉跳沿用官網整體右移規格，保留管理中心主題色。 */
+.admin-only .arrow-link-motion{transition:color 0.2s ease,transform 0.2s ease}
+.admin-only .arrow-link-motion:hover,.admin-only .arrow-link-motion:focus-visible{color:var(--primary-hover);transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){
+  .admin-only .arrow-link-motion{transition:none}
+  .admin-only .arrow-link-motion:hover,.admin-only .arrow-link-motion:focus-visible{transform:none}
+}
 .admin-only .overview-chart{min-height:175px;display:flex;align-items:center;justify-content:center}
 .admin-only #panel-analytics .analytics-lower > .analytics-download-details{margin-top:0}
 .admin-only #panel-analytics .analytics-feedback{margin-top:16px}
