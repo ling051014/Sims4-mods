@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-compose-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-compose-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-status-svg-r2/);
+  assert.match(html,/admin\.js\?v=20261214-admin-status-svg-r2/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -63,7 +63,7 @@ test('Feedback kind and reply state are plain text in the header, never a chat h
  const replyStart=js.indexOf('  const replyState ='),replyEnd=js.indexOf('  const icon =',replyStart);
  assert.ok(begin>=0&&end>begin&&replyStart>=0&&replyEnd>replyStart);
  const children=[];
- const ctx={$:()=>({replaceChildren:()=>{children.length=0;},append:(...nodes)=>children.push(...nodes)}),el:(tag,cls,value)=>({tag,cls,value}),label:v=>v,categoryBadgeClass:v=>v,categoryLabel:v=>v};
+ const ctx={$:()=>({replaceChildren:()=>{children.length=0;},append:(...nodes)=>children.push(...nodes)}),el:(tag,cls,value)=>({tag,cls,value}),label:v=>v,categoryBadgeClass:v=>v,categoryLabel:v=>v,statusBadge:v=>({cls:'status-badge',value:v})};
  const update=runInNewContext(js.slice(replyStart,replyEnd)+js.slice(begin,end)+'\nupdateDetailTags',ctx);
  for(const [item,expected] of [
    [{followUp:'single',status:'pending'},'單次回饋'],
@@ -161,7 +161,7 @@ test('Clickable feedback rows use pointer and recent rows have horizontal paddin
 test('Feedback table headers and rows share column geometry and unread dots do not shift titles',()=>{
  const css=read('admin.css'),js=read('admin.js');
  assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*column-gap:16px;padding-inline:11px 20px/);
- assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*grid-template-columns:minmax\(0,1fr\) repeat\(3,minmax\(0,10%\)\) minmax\(0,18%\) 36px/);
+ assert.match(css,/#panel-feedback :is\(\.table-header,\.feedback-row\)\{[^}]*grid-template-columns:minmax\(0,1fr\) repeat\(2,minmax\(0,10%\)\) minmax\(82px,10%\) minmax\(0,18%\) 36px/);
  assert.match(css,/\.feedback-row \.row-primary\{[^}]*padding-inline-start:17px/);
  assert.match(css,/\.feedback-row::before\{[^}]*grid-column:1;grid-row:1\/-1;align-self:center;justify-self:start/);
  assert.doesNotMatch(css,/\.feedback-row::before\{[^}]*(?:position:absolute|inset-inline-start)/);
@@ -254,8 +254,8 @@ test('All six administration selects match their trigger width on desktop and mo
 
 test('Admin select and calendar chevrons rotate with their real expanded state',()=>{
  const shared=read('feedback.css'),css=read('admin.css'),html=read('admin.html'),js=read('select-ui.js'),date=read('admin-date-picker.js');
- assert.match(shared,/\.admin-only \.l1ng-select-trigger::after\{[^}]*transition:transform \.18s ease/);
- assert.match(shared,/\.admin-only \.l1ng-select-trigger\[aria-expanded="true"\]::after\{transform:translateY\(4px\) rotate\(225deg\)/);
+ assert.match(css,/\.l1ng-select-trigger>\.select-chevron\{[^}]*transition:transform \.18s ease/);
+ assert.match(css,/\.l1ng-select-trigger\[aria-expanded="true"\]>\.select-chevron\{transform:rotate\(180deg\)/);
  assert.match(css,/\.admin-date-range-trigger \.admin-date-chevron\{[^}]*transition:transform \.18s ease/);
  assert.match(css,/\.admin-date-range-trigger\[aria-expanded="true"\] \.admin-date-chevron\{transform:rotate\(180deg\)/);
  assert.match(html,/<symbol id="ico-chevron-down" viewBox="0 0 16 16">/);
@@ -339,4 +339,32 @@ test('Automatic status update keeps the drawer and draft, rolls back on failure,
  nodes['detail-status'].value='progress';pending=a.saveDetailStatus();release({ok:true});await pending;
  assert.equal(nodes['admin-reply-compose'].hidden,false);assert.equal(nodes['admin-send'].disabled,false);
  a.syncDetailStatus({...item,followUp:'single'});assert.equal(nodes['admin-reply-compose'].hidden,true);assert.equal(nodes['detail-status'].disabled,false);
+});
+
+
+test('Status SVGs preserve card meanings, share option mapping and retire admin dots',()=>{
+ const html=read('admin.html'),js=read('admin.js'),css=read('admin.css'),shared=read('feedback.css'),select=read('select-ui.js'),sk=read('admin-skeleton.js');
+ const mapping=[...html.matchAll(/<option value="(pending|progress|done|spam)" data-icon="([^"]+)">/g)].map(m=>[m[1],m[2]]);
+ assert.deepEqual(mapping,[['pending','clock'],['progress','refresh'],['done','check'],['spam','trash']]);
+ for(const [status,name] of mapping){
+   const card=html.match(new RegExp('data-status="'+status+'"[^>]*>[\\s\\S]*?</button>'))[0];
+   assert.ok(card.includes('href="#ico-'+name+'"'));
+ }
+ assert.match(html,/<symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 0 17.657 17.657"><\/path><path d="M20 7v5h-5"><\/path>/);
+ const src=js.slice(js.indexOf('  function statusBadge('),js.indexOf('  let toastTimer'));
+ const options=mapping.map(([value,icon])=>({value,dataset:{icon}}));
+ const badge=runInNewContext(src+'\nstatusBadge',{
+  $:()=>({options}),el:(tag,cls,value)=>({tag,cls,value,children:[],append(...nodes){this.children.push(...nodes);}}),icon:name=>({name}),label:v=>v
+ });
+ for(const [status,name] of mapping){const b=badge(status);assert.equal(b.children[0].name,name);assert.equal(b.children[1].value,status);}
+ assert.match(js,/status.append\(statusBadge\(item.status\)\)/);
+ assert.match(js,/statusBadge\(item.status\),/);
+ assert.match(select,/adminOption\(button,selected,text\)/);
+ assert.match(select,/adminOption\(item,option,option.textContent.trim\(\)\)/);
+ assert.match(select,/adminIcon\('chevron-down','select-chevron'\)/);
+ assert.doesNotMatch(css+shared,/\.admin-only \.l1ng-select-trigger::after/);
+ assert.match(shared,/:where\(body:not\(\.admin-only\)\) \.status-badge:before/);
+ assert.match(css,/\.feedback-row\.is-unread::before\{visibility:visible\}/);
+ assert.match(css,/width:132px;flex:0 0 132px/);
+ assert.match(sk,/block\('admin-sk-tag','132px'\)/);
 });

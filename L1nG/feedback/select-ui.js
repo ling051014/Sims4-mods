@@ -2,6 +2,20 @@
 (()=>{'use strict';
 const registry=new Map();let opened=null;
 function close(){if(!opened)return;opened.panel.hidden=true;opened.button.setAttribute('aria-expanded','false');opened=null;}
+function adminIcon(name,cls){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','i sm '+cls);svg.setAttribute('aria-hidden','true');
+ const use=document.createElementNS('http://www.w3.org/2000/svg','use');
+ use.setAttribute('href','#ico-'+name);svg.appendChild(use);return svg;
+}
+function adminOption(target,option,text){
+ const label=document.createElement('span');label.className='select-label';label.textContent=text;
+ if(option?.dataset.icon){
+  target.dataset.status=option.value;
+  target.appendChild(adminIcon(option.dataset.icon,'select-status-icon'));
+ }else delete target.dataset.status;
+ target.appendChild(label);
+}
 function position(entry){
  if(!entry||entry.panel.hidden)return;
  const r=entry.button.getBoundingClientRect();
@@ -21,14 +35,18 @@ function position(entry){
 }
 function refresh(entry){
  const {select,button,panel}=entry;
- const selected=select.options[select.selectedIndex];
- button.textContent=selected?selected.textContent.trim():'請選擇';
+ const selected=select.options[select.selectedIndex],text=selected?selected.textContent.trim():'請選擇';
+ const admin=document.documentElement.classList.contains('admin-document');
+ if(admin){
+  button.replaceChildren();adminOption(button,selected,text);
+  button.appendChild(adminIcon('chevron-down','select-chevron'));
+ }else button.textContent=text;
  button.disabled=select.disabled;
- button.setAttribute('aria-label',(select.getAttribute('aria-label')||select.id||'選擇')+'：'+button.textContent);
+ button.setAttribute('aria-label',(select.getAttribute('aria-label')||select.id||'選擇')+'：'+text);
  panel.replaceChildren();
  for(const option of select.options){
   if(option.disabled||option.hidden)continue;
-  const item=document.createElement('button');item.type='button';item.className='l1ng-select-item';item.role='option';item.textContent=option.textContent.trim();item.setAttribute('aria-selected',String(option.selected));
+  const item=document.createElement('button');item.type='button';item.className='l1ng-select-item';item.role='option';if(admin)adminOption(item,option,option.textContent.trim());else item.textContent=option.textContent.trim();item.setAttribute('aria-selected',String(option.selected));
   if(option.selected)item.classList.add('selected');
   item.addEventListener('click',event=>{
    select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));refresh(entry);close();if(!document.documentElement.classList.contains('admin-document')||event.detail===0)button.focus({preventScroll:true});
