@@ -5,15 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="theme-color" content="#f7f7f5">
         <title>管理中心 · L1nG</title>
-        <link rel="stylesheet" href="feedback.css?v=20261214-admin-select-r1">
+        <link rel="stylesheet" href="feedback.css?v=20261214-admin-settings-r1">
         <link rel="stylesheet" href="../../site-skeleton.css?v=20261214-admin-skeleton-r1">
-        <link rel="stylesheet" href="admin.css?v=20261214-admin-skeleton-r1">
+        <link rel="stylesheet" href="admin.css?v=20261214-admin-settings-r1">
         <script src="select-ui.js?v=20261214-admin-select-r1" defer></script>
         <script src="admin-network.js?v=20261020-access-recovery-r1" defer></script>
         <script src="ga4-country-labels.js?v=20261018-dashboard-regions-r1" defer></script>
         <script src="admin-time.js?v=20261214-inbox-date-r2" defer></script>
         <script src="admin-skeleton.js?v=20261214-admin-skeleton-r1" defer></script>
-        <script src="admin.js?v=20261214-admin-skeleton-r1" defer></script>
+        <script src="admin.js?v=20261214-admin-settings-r1" defer></script>
         <script src="ga4-dashboard.js?v=20261214-admin-skeleton-r1" defer></script>
         <script src="admin-date-picker.js?v=20261212-admin-focus-r1" defer></script>
     <link rel="stylesheet" href="../../site-user-select.css?v=20261212-admin-info-r3">
@@ -320,59 +320,55 @@
                 <section aria-label="管理設定" class="panel-view" hidden="" id="panel-settings">
                     <div class="admin-head">
                         <div>
-                            <span class="eyebrow">WORKSPACE / SETTINGS</span><h1>設定</h1><p>匿名雙向回覆、管理權限與資料來源的設定。</p>
+                            <span class="eyebrow">WORKSPACE / SETTINGS</span><h1>設定</h1><p>管理介面偏好、網站服務與管理權限。</p>
                         </div>
                     </div>
-                    <div class="setting-layout">
-                        <section class="dash-card">
-                            <span class="eyebrow">APPEARANCE</span><h3>介面外觀</h3><p class="hint">沿用 L1nG 的明亮 / 深色主題，後台與訪客介面共用視覺語言。</p>
-                            <button class="secondary" id="settings-theme" type="button">切換深色 / 淺色主題</button>
-                        </section>
-                        <section class="dash-card">
-                            <span class="eyebrow">FEEDBACK</span><h3>匿名回饋設定</h3>
-                            <div class="setting-list">
-                                <div>
-                                    <strong>附件限制</strong><small>最多 3 個，總計 20 MB</small>
-                                </div>
-                                <div>
-                                    <strong>匿名回覆</strong><small>私人憑證取回對話；聯絡資訊保持選填</small>
-                                </div>
-                                <div>
-                                    <strong>安全防護</strong><small>Turnstile 與限流防護</small>
-                                </div>
+                    <div class="settings-layout">
+                        <section class="settings-group" aria-labelledby="settings-general-title">
+                            <h2 id="settings-general-title">一般設定</h2>
+                            <div class="settings-card">
+                                <div class="settings-row"><div class="settings-copy"><strong>介面主題</strong><small>選擇管理中心的顯示主題；偏好儲存在此瀏覽器。</small></div><select class="field settings-theme-control" id="settings-theme" aria-label="介面主題"><option value="light">淺色</option><option value="dark">深色</option><option value="system">跟隨系統</option></select></div>
                             </div>
                         </section>
-                        <section class="dash-card">
-                            <span class="eyebrow">INTEGRATIONS</span><h3>資料與權限</h3>
-                            <div class="setting-list">
-                                <div>
-                                    <strong>GA4</strong><small>伺服器端取得網站分析資料</small>
-                                </div>
-                                <div>
-                                    <strong>Cloudflare D1 / R2</strong><small>回饋內容與附件分開儲存</small>
-                                </div>
-                                <div>
-                                    <strong>管理員登入</strong><small>管理員權限與存取控制</small>
-                                </div>
+                        <section class="settings-group" aria-labelledby="settings-feedback-title">
+                            <h2 id="settings-feedback-title">問題反饋</h2>
+                            <div class="settings-card">
+                                <details class="settings-disclosure">
+                                    <summary><span class="settings-copy"><strong>回饋機制與限制</strong><small>目前的程式規則 · 唯讀資訊</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                    <div class="settings-disclosure-content"><dl class="settings-rules">
+                                        <div><dt>提交方式</dt><dd>匿名提交，無需登入</dd></div>
+                                        <div><dt>回覆方式</dt><dd>單次回饋／匿名對話</dd></div>
+                                        <div><dt>標題長度</dt><dd>最多 80 字</dd></div>
+                                        <div><dt>回饋內容</dt><dd>10–2,000 字</dd></div>
+                                        <div><dt>附件數量</dt><dd>最多 3 個</dd></div>
+                                        <div><dt>附件容量</dt><dd>單檔 10 MB，合計 20 MB</dd></div>
+                                        <div><dt>回覆通知</dt><dd>Email 選填，需驗證</dd></div>
+                                        <div><dt>安全防護</dt><dd>Cloudflare Turnstile 與限流</dd></div>
+                                    </dl></div>
+                                </details>
                             </div>
                         </section>
-                    </div>
-
-                    <section class="dash-card ops-guide" aria-labelledby="ops-guide-title">
-                        <header class="ops-guide-head">
-                            <span class="eyebrow">WEBSITE OPERATIONS / HANDBOOK</span>
-                            <h3 id="ops-guide-title">網站管理與維運手冊</h3>
-                            <p>不知道設定要去哪裡改時，先在這裡找。依目前 L1nG 的網站架構整理：每個項目都有操作位置、步驟和可直接開啟的官方入口。</p>
-                            <p class="ops-guide-muted">本頁是操作說明，不會讀取或改動 Cloudflare、Google 帳號設定；顯示的是程式配置，不代表線上環境的即時狀態。控制台選單名稱可能隨官方介面更新。</p>
-                        </header>
-                        <div class="ops-guide-entry">
-                            <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 控制台 <span aria-hidden="true">↗</span></a>
-                            <a href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Zero Trust <span aria-hidden="true">↗</span></a>
-                            <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Google Analytics <span aria-hidden="true">↗</span></a>
-                            <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud <span aria-hidden="true">↗</span></a>
-                            <a href="https://github.com/ling051014/Sims4-mods" target="_blank" rel="noopener noreferrer">GitHub 專案 <span aria-hidden="true">↗</span></a>
-                        </div>
-                        <div class="ops-guide-map">
+                        <section class="settings-group" aria-labelledby="settings-services-title">
+                            <h2 id="settings-services-title">網站服務</h2>
+                            <p class="settings-group-note">外部服務管理入口，不代表即時運作狀態。Cloudflare 項目請於控制台選擇對應服務。</p>
+                            <div class="settings-card">
+                                <div class="settings-row"><div class="settings-copy"><strong>Cloudflare Pages</strong><small>網站部署</small></div><a class="settings-external" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Cloudflare Workers</strong><small>回饋 API</small></div><a class="settings-external" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Cloudflare D1</strong><small>回饋資料庫</small></div><a class="settings-external" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Cloudflare R2</strong><small>附件儲存</small></div><a class="settings-external" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Cloudflare Turnstile</strong><small>人機驗證</small></div><a class="settings-external" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Cloudflare Zero Trust</strong><small>管理員存取控制</small></div><a class="settings-external" href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Google Analytics 4</strong><small>網站分析</small></div><a class="settings-external" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Google Cloud</strong><small>GA4 API 授權</small></div><a class="settings-external" href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>Resend</strong><small>Email 回覆通知</small></div><a class="settings-external" href="https://resend.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>GitHub</strong><small>原始碼與版本管理</small></div><a class="settings-external" href="https://github.com/ling051014/Sims4-mods" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                            </div>
+                        </section>
+                        <section class="settings-group settings-handbook" aria-labelledby="ops-guide-title">
+                            <h2 id="ops-guide-title">網站管理與維運手冊</h2>
+                            <p class="settings-group-note">操作位置、步驟及官方文件；唯讀說明，不會讀取或改動外部帳號設定。控制台選單名稱可能隨官方介面更新。</p>
+                            <div class="settings-card">
+                                <details class="settings-disclosure"><summary><span class="settings-copy"><strong>網站與網域</strong><small>正式網址及負責服務</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary><div class="settings-disclosure-content"><div class="ops-guide-map">
                             <h4>目前網站與負責服務</h4>
                             <p>五個子網域共用 <code>by-l1ng.com</code>，網頁部署由各自的 Cloudflare Pages 專案承接；主網域不等於首頁。</p>
                             <div class="ops-guide-table-wrap">
@@ -388,12 +384,10 @@
                                 </table>
                             </div>
                             <p class="ops-guide-muted">例如 <code>family-tree.by-l1ng.com</code> 目前只是討論中的候選網址，不能把它當成已啟用的正式網站。</p>
-                        </div>
-                        <h4 class="ops-guide-group-title">按要做的事情查找</h4>
-                        <div class="ops-guide-topics">
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>01　新增或更換子網域</strong><small>Pages 自訂網域、DNS、舊網址 301 轉址，以及程式設定</small></span></summary>
-                                <div class="ops-guide-content">
+                        </div></div></details>
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>01　新增或更換子網域</strong><small>Pages 自訂網域、DNS、舊網址 301 轉址，以及程式設定</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <p><strong>什麼時候看這裡？</strong>例如決定將 <code>genealogy-tool.by-l1ng.com</code> 改為 <code>family-tree.by-l1ng.com</code>，或為新作品開設另一個子網域。</p>
                                     <ol>
                                         <li><strong>先新增新網址，不要先刪舊網址。</strong>至 <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare</a> → Workers &amp; Pages → 找到對應網站的 Pages 專案 → Custom domains → Set up a domain，新增新子網域。族譜網頁請找現有的族譜工具 Pages 專案，不是 <code>l1ng-home</code>。</li>
@@ -407,9 +401,9 @@
                                     <div class="ops-guide-links"><a href="https://developers.cloudflare.com/pages/configuration/custom-domains/" target="_blank" rel="noopener noreferrer">Pages 自訂網域官方教學 ↗</a><a href="https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/" target="_blank" rel="noopener noreferrer">Cloudflare 301 轉址教學 ↗</a></div>
                                 </div>
                             </details>
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>02　網站沒有更新或部署失敗</strong><small>GitHub 分支、Cloudflare Pages Deployments、正式站與預覽站</small></span></summary>
-                                <div class="ops-guide-content">
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>02　網站沒有更新或部署失敗</strong><small>GitHub 分支、Cloudflare Pages Deployments、正式站與預覽站</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <ol>
                                         <li>到 <a href="https://github.com/ling051014/Sims4-mods/branches" target="_blank" rel="noopener noreferrer">GitHub 分支</a>確認修改究竟在 <code>main</code> 還是 <code>genealogy-structural-optimization-20260926</code>；分支預覽不代表正式站已更新。</li>
                                         <li>到 Cloudflare → Workers &amp; Pages → 對應 Pages 專案 → Deployments，確認 Production 是否使用預期分支、最新部署是否成功及部署時間。<code>l1ng-home</code> 是首頁 Pages 專案。</li>
@@ -420,9 +414,9 @@
                                     <div class="ops-guide-links"><a href="https://github.com/ling051014/Sims4-mods/actions" target="_blank" rel="noopener noreferrer">查看 GitHub Actions ↗</a><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">開啟 Workers &amp; Pages ↗</a></div>
                                 </div>
                             </details>
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>03　管理中心登入、403 或 Failed to fetch</strong><small>Cloudflare Zero Trust、Access 政策、Pages Function 與 Worker Route</small></span></summary>
-                                <div class="ops-guide-content">
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>03　管理中心登入、403 或 Failed to fetch</strong><small>Cloudflare Zero Trust、Access 政策、Pages Function 與 Worker Route</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <p>到 <a href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Zero Trust</a> → Access controls → Applications → <code>L1nG Dashboard</code>。確認只有授權管理員可以通過 Allow 政策，且下列路徑均受保護：</p>
                                     <ul>
                                         <li><code>home.by-l1ng.com/feedback/admin.html</code>：管理中心頁面，由 Pages Function 驗證。</li>
@@ -438,9 +432,9 @@
                                     <div class="ops-guide-links"><a href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">開啟 Zero Trust ↗</a><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/" target="_blank" rel="noopener noreferrer">Access 網址路徑官方說明 ↗</a></div>
                                 </div>
                             </details>
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>04　GA4 沒資料、流量異常或 API 失敗</strong><small>Google Analytics、Google Cloud 與 Pages 環境變數</small></span></summary>
-                                <div class="ops-guide-content">
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>04　GA4 沒資料、流量異常或 API 失敗</strong><small>Google Analytics、Google Cloud 與 Pages 環境變數</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <ol>
                                         <li>到 <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Google Analytics</a>，選取 L1nG 的 GA4 資源；在 Admin 中核對 Property details、Data streams、Property access management，確認網站使用的衡量 ID 與服務帳戶讀取權限。</li>
                                         <li>到 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud</a>，選取 <code>l1ng-ga4-dashboard</code> 專案，確認 APIs &amp; Services 中 Google Analytics Data API 已啟用，並檢查 IAM &amp; Admin → Service Accounts 的對應帳戶。</li>
@@ -452,9 +446,9 @@
                                     <div class="ops-guide-links"><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">開啟 GA4 ↗</a><a href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com" target="_blank" rel="noopener noreferrer">Analytics Data API ↗</a><a href="https://console.cloud.google.com/iam-admin/serviceaccounts" target="_blank" rel="noopener noreferrer">Google Cloud 服務帳戶 ↗</a></div>
                                 </div>
                             </details>
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>05　玩家回饋、附件或安全驗證異常</strong><small>Cloudflare Worker、D1、R2、Turnstile 與網域允許清單</small></span></summary>
-                                <div class="ops-guide-content">
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>05　玩家回饋、附件或安全驗證異常</strong><small>Cloudflare Worker、D1、R2、Turnstile 與網域允許清單</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <p>這套回饋系統與首頁 Pages 的 GA4 Function 是不同服務：<code>l1ng-feedback-api</code> 處理玩家回饋與管理操作；<code>l1ng-feedback-db</code>（D1）保存紀錄；<code>l1ng-feedback-attachments</code>（R2）存放私人附件。</p>
                                     <ol>
                                         <li>到 Cloudflare → Workers &amp; Pages → <code>l1ng-feedback-api</code>，查看 Deployments／Logs、Settings → Variables and Secrets，確認 <code>TURNSTILE_SECRET_KEY</code>、<code>ACCESS_TEAM_DOMAIN</code>、<code>ACCESS_AUD</code>、<code>ADMIN_EMAIL</code> 等設定存在且環境正確。</li>
@@ -467,9 +461,9 @@
                                     <div class="ops-guide-links"><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Worker / D1 / R2 ↗</a><a href="https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/" target="_blank" rel="noopener noreferrer">Turnstile 管理教學 ↗</a><a href="https://developers.cloudflare.com/workers/configuration/routing/routes/" target="_blank" rel="noopener noreferrer">Worker Route 官方教學 ↗</a></div>
                                 </div>
                             </details>
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>06　Cookie、隱私與跨站統計</strong><small>五個子網域共用 Cookie，訪客的統計同意與拒絕</small></span></summary>
-                                <div class="ops-guide-content">
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>06　Cookie、隱私與跨站統計</strong><small>五個子網域共用 Cookie，訪客的統計同意與拒絕</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <ol>
                                         <li>共用 Cookie 的 Domain 是 <code>.by-l1ng.com</code>；不要因為只改一個子網域，就把共用 Cookie Domain 改成單一網站。</li>
                                         <li>可在 <a href="https://github.com/ling051014/Sims4-mods/blob/main/L1nG/cookie-consent.js" target="_blank" rel="noopener noreferrer"><code>L1nG/cookie-consent.js</code></a> 檢查已允許的網站名稱及統計載入政策；更換網域時同步新增或移除已授權的主機名稱。</li>
@@ -478,9 +472,9 @@
                                     <div class="ops-guide-links"><a href="https://github.com/ling051014/Sims4-mods/blob/main/L1nG/cookie-consent.js" target="_blank" rel="noopener noreferrer">查看 Cookie 程式 ↗</a><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">比對 GA4 報表 ↗</a></div>
                                 </div>
                             </details>
-                            <details class="ops-guide-topic">
-                                <summary><span class="ops-guide-summary"><strong>07　故障速查與修改前後驗收</strong><small>不知道從哪裡查起時，先依症狀定位</small></span></summary>
-                                <div class="ops-guide-content">
+                                <details class="settings-disclosure">
+                                <summary><span class="settings-copy"><strong>07　故障速查與修改前後驗收</strong><small>不知道從哪裡查起時，先依症狀定位</small></span><svg class="i sm settings-chevron" aria-hidden="true"><use href="#ico-chevron-down"></use></svg></summary>
+                                <div class="settings-disclosure-content ops-guide-content">
                                     <div class="ops-guide-table-wrap">
                                         <table class="ops-guide-table">
                                             <thead><tr><th scope="col">症狀</th><th scope="col">先檢查哪裡</th></tr></thead>
@@ -502,9 +496,19 @@
                                     <p class="ops-guide-muted">安全原則：<code>GA4_SERVICE_ACCOUNT_JSON</code>、<code>TURNSTILE_SECRET_KEY</code>、Access JWT 與私人憑證都不能貼在 GitHub、聊天室、公開 HTML 或玩家回饋裡。這份手冊只列變數名稱，不儲存任何密鑰。</p>
                                 </div>
                             </details>
-                        </div>
-                        <p class="ops-guide-footnote">手冊內容以 2026/10/18 的專案程式架構為基礎；新增站點、調整部署或改動安全配置後，也應同步更新此頁，避免教學過期。</p>
-                    </section>
+                            </div>
+                            <p class="ops-guide-footnote">手冊內容以 2026/10/18 的專案程式架構為基礎；新增站點、調整部署或改動安全配置後，也應同步更新此頁，避免教學過期。</p>
+                        </section>
+                        <section class="settings-group" aria-labelledby="settings-account-title">
+                            <h2 id="settings-account-title">帳號與安全性</h2>
+                            <div class="settings-card">
+                                <div class="settings-row"><div class="settings-copy"><strong>管理員登入</strong><small>Cloudflare Access 管理員存取控制</small></div><a class="settings-external" href="https://one.dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">管理<svg class="i sm" aria-hidden="true"><use href="#ico-external"></use></svg></a></div>
+                                <div class="settings-row"><div class="settings-copy"><strong>登出</strong><small>結束此管理中心的 Access 工作階段。再次開啟時需重新驗證。</small></div><button class="danger" id="settings-logout" type="button">登出</button></div>
+                            </div>
+                            <p class="settings-group-note" id="settings-logout-note" hidden>分支預覽不提供正式管理中心的登出功能。</p>
+                        </section>
+                    </div>
+
                 </section>
             </div>
         </div>

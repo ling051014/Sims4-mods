@@ -567,37 +567,58 @@ body.admin-only{width:100%;min-height:100dvh}
 }
 
 
-/* 管理中心設定內的唯讀維運手冊；使用原站主題色，不引入外部元件。 */
-.admin-only .ops-guide{grid-column:1/-1;width:100%;min-width:0;align-items:stretch;gap:16px}
-.admin-only .ops-guide-head{display:grid;gap:7px}
-.admin-only .ops-guide-head h3{margin:0;font-size:20px}
-.admin-only .ops-guide-head p,.admin-only .ops-guide-map p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.admin-only .ops-guide .ops-guide-muted{font-size:11px;color:var(--muted);line-height:1.8}
-.admin-only .ops-guide-entry,.admin-only .ops-guide-links{display:flex;flex-wrap:wrap;gap:8px}
-.admin-only .ops-guide-entry a,.admin-only .ops-guide-links a{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;background:var(--subtle);border:1px solid var(--stroke);border-radius:8px;text-decoration:none;color:var(--primary);font-size:12px;font-weight:650;min-height:36px;overflow-wrap:anywhere}
-.admin-only .ops-guide-entry a:hover,.admin-only .ops-guide-links a:hover{background:var(--primary-pale);border-color:var(--primary-line)}
-.admin-only .ops-guide-entry a:focus-visible,.admin-only .ops-guide-links a:focus-visible,.admin-only .ops-guide-topic summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.admin-only .ops-guide-map{display:grid;gap:10px;padding:16px;border:1px solid var(--stroke);background:var(--subtle);border-radius:11px;min-width:0}
-.admin-only .ops-guide-map h4,.admin-only .ops-guide-group-title{margin:0;font-size:14px;font-weight:750}
+/* 管理中心設定：單欄分組、共用正式表單控制項與主題變數。 */
+.admin-only .settings-layout{display:grid;gap:26px;margin-top:23px;min-width:0}
+.admin-only .settings-group{display:grid;gap:10px;min-width:0}
+.admin-only .settings-group h2{font-size:16px;font-weight:750;letter-spacing:-.02em;margin:0}
+.admin-only .settings-group-note{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.admin-only .settings-group-note[hidden]{display:none}
+.admin-only .settings-card{min-width:0;background:var(--surface);border:1px solid var(--stroke);border-radius:14px}
+.admin-only .settings-row,.admin-only .settings-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 19px;min-width:0}
+.admin-only .settings-card>.settings-row+.settings-row,.admin-only .settings-card>.settings-disclosure+.settings-disclosure{border-top:1px solid var(--line)}
+.admin-only .settings-copy{display:grid;gap:4px;min-width:0}
+.admin-only .settings-copy strong{font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.admin-only .settings-copy small{font-size:11px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.admin-only .settings-row>.l1ng-select,.admin-only .settings-row>.settings-theme-control{width:132px;max-width:100%;flex:0 0 132px}
+.admin-only .settings-row>.l1ng-select .l1ng-select-trigger{min-height:38px;font-size:12px}
+.admin-only .settings-external{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--primary);font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;min-height:36px;flex:none}
+.admin-only .settings-external:hover{text-decoration:underline;text-underline-offset:3px}
+.admin-only .settings-external:focus-visible,.admin-only .settings-disclosure>summary:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.admin-only .settings-disclosure{min-width:0;overflow:hidden}
+.admin-only .settings-disclosure:first-child{border-radius:13px 13px 0 0}
+.admin-only .settings-disclosure:last-child{border-radius:0 0 13px 13px}
+.admin-only .settings-disclosure:only-child{border-radius:13px}
+.admin-only .settings-disclosure>summary{cursor:pointer;list-style:none}
+.admin-only .settings-disclosure>summary::-webkit-details-marker{display:none}
+.admin-only .settings-disclosure>summary:hover{background:var(--subtle)}
+.admin-only .settings-chevron{flex:none;color:var(--muted);transition:transform .18s ease}
+.admin-only .settings-disclosure[open]:not(.is-closing)>summary .settings-chevron{transform:rotate(180deg)}
+.admin-only .settings-disclosure-content{padding:15px 19px 18px;border-top:1px solid var(--line);min-width:0}
+.admin-only .settings-rules{display:grid;gap:0;margin:0}
+.admin-only .settings-rules>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.admin-only .settings-rules>div:first-child{padding-top:0}
+.admin-only .settings-rules>div:last-child{border-bottom:0;padding-bottom:0}
+.admin-only .settings-rules dt{font-size:12px;font-weight:650;flex:none}
+.admin-only .settings-rules dd{margin:0;text-align:right;color:var(--muted);font-size:12px;line-height:1.6;min-width:0}
+.admin-only .settings-row>.danger{font-size:12px;white-space:nowrap;flex:none}
+.admin-only .settings-row>.danger:disabled{opacity:.5;cursor:not-allowed}
+/* 手冊只保留內容樣式，展開列與其他設定列共用。 */
+.admin-only .ops-guide-map{display:grid;gap:10px;min-width:0}
+.admin-only .ops-guide-map h4{font-size:14px;font-weight:750;margin:0}
+.admin-only .ops-guide-map p,.admin-only .ops-guide-muted{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.admin-only .ops-guide-links{display:flex;flex-wrap:wrap;gap:8px}
+.admin-only .ops-guide-links a{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;background:var(--subtle);border:1px solid var(--stroke);border-radius:8px;text-decoration:none;color:var(--primary);font-size:12px;font-weight:650;min-height:36px;overflow-wrap:anywhere}
+.admin-only .ops-guide-links a:hover{background:var(--primary-pale);border-color:var(--primary-line)}
+.admin-only .ops-guide-links a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .admin-only .ops-guide-table-wrap{width:100%;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
-.admin-only .ops-guide-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;min-width:480px}
+.admin-only .ops-guide-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.7;min-width:440px}
 .admin-only .ops-guide-table th,.admin-only .ops-guide-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--stroke);vertical-align:top;overflow-wrap:anywhere}
 .admin-only .ops-guide-table thead th{font-size:11px;color:var(--muted);font-weight:700}
 .admin-only .ops-guide-table tbody th{font-weight:700;color:var(--ink);white-space:normal}
 .admin-only .ops-guide-table tr:last-child th,.admin-only .ops-guide-table tr:last-child td{border-bottom:0}
 .admin-only .ops-guide-table a{color:var(--primary);text-decoration:underline;text-underline-offset:2px}
-.admin-only .ops-guide code{font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--subtle);border:1px solid var(--stroke);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
-.admin-only .ops-guide-topics{display:grid;gap:8px}
-.admin-only .ops-guide-topic{border:1px solid var(--stroke);border-radius:10px;min-width:0;overflow:hidden;background:var(--surface)}
-.admin-only .ops-guide-topic summary{position:relative;display:flex;align-items:center;cursor:pointer;padding:15px 43px 15px 15px;list-style:none;min-width:0}
-.admin-only .ops-guide-topic summary::-webkit-details-marker{display:none}
-.admin-only .ops-guide-topic summary::after{content:'';position:absolute;right:18px;top:calc(50% - 5px);width:8px;height:8px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
-.admin-only .ops-guide-topic[open] summary::after{transform:translateY(4px) rotate(225deg)}
-.admin-only .ops-guide-topic summary:hover{background:var(--subtle)}
-.admin-only .ops-guide-summary{display:flex;flex-direction:column;gap:5px;min-width:0}
-.admin-only .ops-guide-summary strong{font-size:13px;line-height:1.4}
-.admin-only .ops-guide-summary small{font-size:11px;color:var(--muted);line-height:1.6}
-.admin-only .ops-guide-content{display:grid;gap:13px;padding:15px 17px 18px;border-top:1px solid var(--stroke);font-size:12px;line-height:1.85;min-width:0}
+.admin-only .settings-handbook code{font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--subtle);border:1px solid var(--stroke);border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.admin-only .ops-guide-content{display:grid;gap:13px;font-size:12px;line-height:1.85}
 .admin-only .ops-guide-content p{margin:0;line-height:1.85;overflow-wrap:anywhere}
 .admin-only .ops-guide-content ol,.admin-only .ops-guide-content ul{margin:0;padding-left:22px;display:grid;gap:9px}
 .admin-only .ops-guide-content li{padding-left:2px;overflow-wrap:anywhere}
@@ -607,14 +628,12 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .ops-guide-content .ops-guide-warning{background:var(--subtle);border-left:3px solid var(--primary);padding:10px 12px;border-radius:5px}
 .admin-only .ops-guide-footnote{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
 @media(max-width:600px){
- .admin-only .ops-guide{gap:13px}
- .admin-only .ops-guide-map{padding:11px}
- .admin-only .ops-guide-entry a{flex:1 1 135px;justify-content:center}
- .admin-only .ops-guide-topic summary{padding:13px 37px 13px 12px}
- .admin-only .ops-guide-content{padding:12px}
- .admin-only .ops-guide-table{min-width:440px}
+ .admin-only .settings-layout{gap:22px;margin-top:18px}
+ .admin-only .settings-row,.admin-only .settings-disclosure>summary{padding:13px 14px;gap:10px}
+ .admin-only .settings-disclosure-content{padding:12px 14px 15px}
+ .admin-only .settings-row>.l1ng-select,.admin-only .settings-row>.settings-theme-control{width:112px;flex-basis:112px}
 }
-@media(prefers-reduced-motion:reduce){.admin-only .ops-guide-topic summary::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.admin-only .settings-chevron{transition:none}}
 
 /* Access 逾期時提供明確的重新驗證入口；既有 toast 仍使用站點主題。 */
 .admin-only .toast .dashboard-auth-link{display:inline-flex;align-items:center;

@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+test('Settings retain all handbook topics, use real controls and retire old layouts',()=>{
+ const html=read('admin.html'),css=read('admin.css'),shared=read('feedback.css'),js=read('admin.js');
+ assert.equal((html.match(/class="settings-disclosure"/g)||[]).length,9);
+ assert.equal((html.match(/class="settings-group(?: settings-handbook)?"/g)||[]).length,5);
+ assert.match(html,/id="settings-theme"[^>]*>[\s\S]*?value="light"[\s\S]*?value="dark"[\s\S]*?value="system"/);
+ assert.match(html,/id="settings-logout"/);
+ assert.match(js,/location\.assign\('\/cdn-cgi\/access\/logout'\)/);
+ assert.doesNotMatch(shared,/\.setting-layout\b|\.setting-list\b/);
+ assert.doesNotMatch(css,/\.ops-guide-topic\b/);
+ assert.match(css,/\.settings-disclosure\[open\]:not\(\.is-closing\)/);
+ assert.match(js,/duration = 260/);
+});
+test('Theme persists, tracks system changes and tolerates unavailable storage',()=>{
+ const js=read('admin.js'),start=js.indexOf('  function bindSettingsTheme('),end=js.indexOf('  function bindSettings(){',start);
+ const window={};const bind=runInNewContext(js.slice(start,end)+'\nbindSettingsTheme',{window});
+ let value='dark',change,systemChange;
+ const root={dataset:{}},select={value:'',addEventListener(_,fn){change=fn;}},media={matches:false,addEventListener(_,fn){systemChange=fn;}};
+ bind(select,root,media,{getItem:()=>value,setItem:(_,v)=>{value=v;}});
+ assert.equal(select.value,'dark');assert.equal(root.dataset.theme,'dark');
+ select.value='system';change();assert.equal(value,'system');assert.equal(root.dataset.theme,'light');
+ media.matches=true;systemChange();assert.equal(root.dataset.theme,'dark');
+ select.value='light';change();systemChange();assert.equal(root.dataset.theme,'light');
+ bind(select,root,media,{getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}});
+ assert.equal(select.value,'system');assert.equal(root.dataset.theme,'dark');
+ select.value='light';change();assert.equal(root.dataset.theme,'light');
+});
