@@ -14,7 +14,7 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-settings-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-arrow-motion-r1/);
   assert.match(html,/admin\.js\?v=20261214-admin-settings-r1/);
 });
 
@@ -291,4 +291,16 @@ test('Both inbox views omit redundant unread text and share the multi-message co
  assert.equal((js.match(/renderReadState\(row,meta,item,/g)||[]).length,3);
  assert.doesNotMatch(js+css,/unread-label/);
  assert.match(css,/\.unread-count\{[^}]*color:var\(--unread-accent\)/);
+});
+
+
+test('Overview text links share the homepage 3px motion without changing jump targets',()=>{
+ const html=read('admin.html'),css=read('admin.css');
+ const overview=html.slice(html.indexOf('id="panel-overview"'),html.indexOf('id="panel-analytics"'));
+ assert.equal((overview.match(/class="link arrow-link-motion"/g)||[]).length,2);
+ assert.match(overview,/class="link arrow-link-motion" data-jump="analytics" type="button">完整分析 →/);
+ assert.match(overview,/class="link arrow-link-motion" data-jump="feedback" type="button">查看全部 →/);
+ assert.match(css,/\.arrow-link-motion\{transition:color 0\.2s ease,transform 0\.2s ease\}/);
+ assert.match(css,/\.arrow-link-motion:hover,\.admin-only \.arrow-link-motion:focus-visible\{color:var\(--primary-hover\);transform:translateX\(3px\)\}/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.arrow-link-motion\{transition:none\}\s*\.admin-only \.arrow-link-motion:hover,\.admin-only \.arrow-link-motion:focus-visible\{transform:none\}/);
 });
