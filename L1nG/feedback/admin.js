@@ -406,10 +406,11 @@
   let listRefreshAgain=false;
   async function refresh({manual=false,quiet=false,afterMutation=false}={}){
     if(listBusy){if(afterMutation)listRefreshAgain=true;return;}
-    listBusy=true;const button=$('feedback-refresh');if(button)button.disabled=true;
-    if(!listLoaded)feedbackLoading(true);
-    if(manual)$('feedback-sync-status').textContent='正在更新回饋…';
+    listBusy=true;const button=$('feedback-refresh');
+    if(button){button.disabled=true;button.setAttribute('aria-busy','true');}
     try {
+      if(!listLoaded)feedbackLoading(true);
+      if(manual)$('feedback-sync-status').textContent='正在更新回饋…';
       const data = await api('/feedback');
       const next=(data.items||[]).map(item=>({...item,title:item.title||item.message.slice(0,32),site:item.source||item.site}));
       const additions=next.filter(item=>!knownRevisions.has(item.id)||(knownRevisions.get(item.id)!==revisionOf(item)&&item.lastReplyAuthor==='player'));
@@ -439,7 +440,12 @@
         const recent=$('overview-recent');
         if(recent){recent.textContent='近期回饋暫時無法載入。';recent.removeAttribute('aria-busy');}
       }
-    }finally{listBusy=false;if(button)button.disabled=false;$('feedback-rows')?.removeAttribute('aria-busy');if(listRefreshAgain){listRefreshAgain=false;void refresh({quiet:true});}}
+    }finally{
+      listBusy=false;
+      if(button){button.disabled=false;button.setAttribute('aria-busy','false');}
+      $('feedback-rows')?.removeAttribute('aria-busy');
+      if(listRefreshAgain){listRefreshAgain=false;void refresh({quiet:true});}
+    }
   }
   async function refreshVisibleDetail(){
     if(detailBusy||detailMutation||!current||!$('detail-layer')?.classList.contains('open'))return;

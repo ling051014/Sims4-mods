@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-interaction-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-interaction-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-refresh-motion-r1/);
+  assert.match(html,/admin\.js\?v=20261214-admin-refresh-motion-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -350,7 +350,7 @@ test('Status SVGs preserve card meanings, share option mapping and retire admin 
    const card=html.match(new RegExp('data-status="'+status+'"[^>]*>[\\s\\S]*?</button>'))[0];
    assert.ok(card.includes('href="#ico-'+name+'"'));
  }
- assert.ok(html.includes("<symbol id=\"ico-refresh\" viewBox=\"0 0 24 24\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path></symbol>"));
+ assert.ok(html.includes("<symbol id=\"ico-refresh\" viewBox=\"0 0 24 24\"><path d=\"M19.794 16.5A9 9 0 1 1 18.364 5.636L21 8\"></path><path d=\"M21 3v5h-5\"></path></symbol>"));
  const src=js.slice(js.indexOf('  function statusBadge('),js.indexOf('  let toastTimer'));
  const options=mapping.map(([value,icon])=>({value,dataset:{icon}}));
  const badge=runInNewContext(src+'\nstatusBadge',{
@@ -416,4 +416,29 @@ test('Detail select pointer activation closes before mutation, never forces focu
  events.length=0;panel.hidden=false;panel.children[0].click({detail:0});
  assert.deepEqual(events,['close','input','change']);assert.deepEqual(focus,['trigger']);
  events.length=0;focus.length=0;select.disabled=true;panel.children[1].click({detail:1});assert.deepEqual(events,[]);assert.deepEqual(focus,[]);
+});
+
+
+test('Refresh rotates the existing open-arc SVG until success or failure',async()=>{
+ const html=read('admin.html'),css=read('admin.css'),shared=read('feedback.css'),js=read('admin.js');
+ assert.match(html,/<symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M19\.794 16\.5A9 9 0 1 1 18\.364 5\.636L21 8"><\/path><path d="M21 3v5h-5"><\/path>/);
+ assert.match(html,/id="feedback-refresh" type="button" aria-busy="false"><svg class="i sm"><use href="#ico-refresh"/);
+ assert.match(css,/\.feedback-refresh-button\[aria-busy="true"\]>\.i\{transform-origin:center;animation:l1ng-feedback-spin \.7s linear infinite\}/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\.admin-only \.feedback-refresh-button\[aria-busy="true"\]>\.i\{animation:none\}\}/);
+ assert.match(shared,/@keyframes l1ng-feedback-spin\{to\{transform:rotate\(360deg\)\}\}/);
+ const start=js.indexOf('  let listRefreshAgain=false;'),end=js.indexOf('  async function refreshVisibleDetail()',start);
+ let resolve,reject,requests=0,rendered=0;
+ const button={disabled:false,busy:'false',setAttribute(k,v){assert.equal(k,'aria-busy');this.busy=v;}};
+ const status={textContent:''},rows={removeAttribute(){}},area={scrollTop:85};
+ const ctx={listBusy:false,listLoaded:true,lastListCheck:0,knownRevisions:new Map(),current:null,feedbackReadFailed:false,entries:[],
+  $:id=>({'feedback-refresh':button,'feedback-sync-status':status,'feedback-rows':rows}[id]),
+  api:()=>{requests++;return new Promise((a,b)=>{resolve=a;reject=b;});},document:{querySelector:()=>area},
+  revisionOf:()=>'',dismissToast(){},render(){rendered++;},notify(){},window:{L1nGAdminTime:{clock:()=> '20:00'}}};
+ const refresh=runInNewContext(js.slice(start,end)+'\nrefresh',ctx);
+ let pending=refresh({manual:true});
+ assert.equal(button.disabled,true);assert.equal(button.busy,'true');assert.equal(status.textContent,'正在更新回饋…');
+ await refresh({manual:true});assert.equal(requests,1);
+ resolve({items:[]});await pending;assert.equal(button.disabled,false);assert.equal(button.busy,'false');assert.equal(rendered,1);assert.equal(area.scrollTop,85);
+ pending=refresh({manual:true});assert.equal(button.busy,'true');reject(Error('network'));await pending;
+ assert.equal(button.disabled,false);assert.equal(button.busy,'false');assert.match(status.textContent,/network/);
 });
