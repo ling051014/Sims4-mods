@@ -248,7 +248,7 @@
             rd("", true) + '<div class="sk-realdate-body sk-faq-list">' +
                 '<div class="sk-faq-row">' + block("sk-faq-line") + block("sk-faq-icon") + '</div>' +
                 '<div class="sk-faq-answer">' + block("sk-wide-copy") + block("sk-medium-copy") + '</div>' +
-                repeat(5, () => '<div class="sk-faq-row">' + block("sk-faq-line") +
+                repeat(7, () => '<div class="sk-faq-row">' + block("sk-faq-line") +
                     block("sk-faq-icon") + '</div>') + '</div>',
 
         "realdate-roadmap": () =>

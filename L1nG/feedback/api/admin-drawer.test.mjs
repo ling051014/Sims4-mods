@@ -227,10 +227,10 @@ test('Mobile uses the existing full date in the bottom row between source and st
  assert.doesNotMatch(css+js+time,/row-mobile-date|mobileTime\(|row-title/);
 });
 
-test('All five administration selects match their trigger width on desktop and mobile',()=>{
+test('All six administration selects match their trigger width on desktop and mobile',()=>{
  const html=read('admin.html'),js=read('select-ui.js'),shared=read('feedback.css');
  const ids=Array.from(html.matchAll(/<select\b[^>]*\bid="([^"]+)"/g),m=>m[1]);
- assert.equal(ids.join(','),'site-filter,category-filter,read-filter,analytics-site,detail-status');
+ assert.equal(ids.join(','),'site-filter,category-filter,read-filter,analytics-site,settings-theme,detail-status');
  assert.doesNotMatch(js,/#panel-feedback \.feedback-filter-grid/);
  const positionSource=js.slice(js.indexOf('function position(entry)'),js.indexOf('function refresh(entry)'));
  const measure=(width,left,top=80,viewport=390,admin=true)=>{
@@ -239,7 +239,7 @@ test('All five administration selects match their trigger width on desktop and m
    runInNewContext(positionSource+'\nposition(entry)',{entry,document,innerWidth:viewport,innerHeight:800});
    return panel.style;
  };
- for(const [width,left,viewport] of [[118,16,390],[118,142,390],[118,268,390],[158,900,1280],[170,1050,1280],[110,200,390],[358,16,390]]){
+ for(const [width,left,viewport] of [[118,16,390],[118,142,390],[118,268,390],[158,900,1280],[170,1050,1280],[110,200,390],[132,900,1280],[112,250,390],[358,16,390]]){
    const style=measure(width,left,80,viewport);
    assert.equal(style.width,width+'px');
    assert.equal(style.left,left+'px');
