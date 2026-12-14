@@ -63,7 +63,6 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .detail-description{font-size:13px;line-height:1.95;color:var(--muted);overflow-wrap:anywhere}
 .admin-only .detail-file-info{flex:1;min-width:0}
 .admin-only .detail-body .conversation-stack{margin:0}
-.admin-only .admin-reply-compose[hidden]{display:none}
 .admin-only .detail-panel{
   position:relative;
   min-height:0;
@@ -161,13 +160,31 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .detail-head .detail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:11px 0 0}
 .admin-only .detail-head .detail-feedback-kind{color:var(--muted);font-size:11px;line-height:1.6}
 .admin-only .detail-head h2{overflow-wrap:anywhere}
-.admin-only .detail-foot{justify-content:space-between;padding:11px 20px;gap:9px}
-.admin-only .detail-status-actions{display:flex;align-items:center;gap:8px;min-width:0}
-.admin-only .detail-status-actions .l1ng-select{flex:0 1 170px;min-width:90px;max-width:170px}
-.admin-only .detail-status-actions .l1ng-select-trigger{width:100%;white-space:nowrap}
-.admin-only .detail-status-actions>select{max-width:170px}
-.admin-only #detail-update{white-space:nowrap;flex-shrink:0}
-.admin-only .detail-foot .danger{margin-left:auto;flex:0 0 40px}
+/* 詳情底部：同一個回覆區包含狀態與刪除；沒有第二排管理列。 */
+.admin-only .detail-compose{flex:none;min-width:0;width:100%;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--stroke);background:var(--surface);display:grid;gap:8px}
+.admin-only .detail-compose-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.admin-only .detail-compose-head>.field-label{min-width:0;white-space:nowrap}
+.admin-only .detail-compose-controls,.admin-only .detail-compose-placeholder{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.admin-only .detail-compose-controls>.l1ng-select,.admin-only .detail-compose-controls>select:not(.l1ng-select-native){width:112px;flex:0 0 112px;min-width:0}
+.admin-only .detail-compose-controls .l1ng-select-trigger,.admin-only .detail-compose-controls>select:not(.l1ng-select-native){min-height:34px;height:34px;padding:6px 28px 6px 10px;font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.admin-only .detail-compose-controls .l1ng-select-trigger::after{right:11px}
+.admin-only .detail-compose-controls>.danger{width:34px;height:34px;flex:0 0 34px;padding:0;display:grid;place-items:center}
+.admin-only .admin-reply-compose{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;min-width:0}
+.admin-only .admin-reply-compose textarea{min-width:0;width:100%;resize:vertical;min-height:58px;max-height:120px}
+.admin-only #admin-send{width:44px;height:44px;padding:0;display:grid;place-items:center}
+.admin-only #admin-send .i{width:20px;height:20px}
+.admin-only #admin-reply-error{grid-column:1/-1}
+.admin-only .detail-compose [hidden]{display:none}
+.admin-only .detail-compose.is-detail-loading .detail-compose-controls{display:none}
+.admin-only .detail-compose.is-detail-loading #admin-reply{color:transparent}
+.admin-only .detail-compose.is-detail-loading #admin-reply::placeholder{color:transparent}
+.admin-only .detail-compose.is-detail-loading #admin-send{display:none}
+.admin-only .detail-send-placeholder{width:44px;height:44px;border-radius:11px}
+.admin-only .detail-compose-placeholder .admin-sk-block{height:34px;border-radius:9px;flex:none}
+@media(max-width:600px){
+  .admin-only .detail-compose{padding:12px 15px calc(12px + env(safe-area-inset-bottom))}
+  .admin-only .detail-compose-head>.field-label .optional{display:none}
+}
 .admin-only .detail-body .conversation-message .detail-file .thumb{flex:0 0 44px;width:44px;height:44px}
 /* 管理中心局部骨架：正式元件負責排版；全站 l1ng-sk-block 負責 shimmer 與減少動態效果。 */
 .admin-only{--sk-block:var(--line);--sk-shine:var(--surface)}
@@ -218,11 +235,11 @@ body.admin-only{width:100%;min-height:100dvh}
  .admin-only .stat-card,.admin-only .dash-card,.admin-only .feedback-table{min-width:0;max-width:100%}
  .admin-only .detail-panel{width:min(510px,100%);max-width:100%;overflow:hidden}
  .admin-only .detail-body{min-width:0;overflow-x:clip}
- .admin-only .detail-head,.admin-only .detail-foot,.admin-only .admin-reply-compose{min-width:0;width:100%}
+ .admin-only .detail-head{min-width:0;width:100%}
  .admin-only .detail-file{box-sizing:border-box;min-width:0;max-width:100%;width:100%}
  .admin-only .detail-file-info{min-width:0;overflow-wrap:anywhere}
 }
-@media(max-width:600px){.admin-only .detail-foot{padding:10px 12px}.admin-only .detail-head{padding:17px}.admin-only .feedback-refresh-button{font-size:11px}}
+@media(max-width:600px){.admin-only .detail-head{padding:17px}.admin-only .feedback-refresh-button{font-size:11px}}
 
 
 
@@ -309,24 +326,6 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .detail-body .conversation-bubble{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .admin-only .detail-head > div:first-child,
 .admin-only .detail-head h2{min-width:0;overflow-wrap:anywhere}
-.admin-only .admin-reply-compose,
-.admin-only .admin-reply-compose textarea{min-width:0;max-width:100%;width:100%}
-.admin-only .admin-reply-actions{display:flex;flex-wrap:wrap;min-width:0}
-.admin-only .admin-reply-actions .hint{flex:1 1 160px;min-width:0}
-@media(max-width:980px){
- .admin-only .admin-reply-actions .hint{overflow-wrap:anywhere}
- .admin-only #admin-send{flex:0 0 auto;white-space:nowrap}
-}
-@media(max-width:600px){
- .admin-only .admin-reply-compose{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:8px;row-gap:8px;align-items:center}
- .admin-only .admin-reply-compose > .field-label,.admin-only #admin-reply-error{grid-column:1 / -1}
- .admin-only #admin-reply{grid-column:1;grid-row:2}
- .admin-only .admin-reply-actions{display:contents}
- .admin-only .admin-reply-actions .hint,.admin-only .admin-send-label{display:none}
- .admin-only #admin-send{grid-column:2;grid-row:2;width:44px;height:44px;padding:0;gap:0;justify-self:center;align-self:center}
- .admin-only #admin-send .i{width:20px;height:20px}
-}
-
 /* ===== 管理中心 / GA4 範圍與網站篩選 ===== */
 .admin-only #panel-analytics .analytics-filters{
   display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;
@@ -523,11 +522,6 @@ body.admin-only{width:100%;min-height:100dvh}
   .admin-only #panel-feedback .feedback-row .row-status{grid-column:3;grid-row:2;justify-self:end}
   .admin-only #panel-feedback .feedback-row .row-type{display:none}
   .admin-only #panel-feedback .feedback-more{grid-column:3;grid-row:1;justify-self:end}
-  .admin-only .detail-status-actions{flex:1 1 auto;min-width:0}
-  .admin-only .detail-status-actions .l1ng-select{flex:1 1 110px;min-width:0}
-  .admin-only .detail-status-actions .l1ng-select-trigger{
-    min-width:0;overflow:hidden;text-overflow:ellipsis
-  }
   .admin-only .admin-mobile-nav,.admin-only .admin-mobile-nav button{min-width:0}
 }
 @media(max-width:700px){
@@ -559,11 +553,7 @@ body.admin-only{width:100%;min-height:100dvh}
     min-width:0;padding-inline:10px
   }
   .admin-only .detail-panel{width:100%;max-width:100vw}
-  .admin-only .detail-head,
-  .admin-only .detail-body,
-  .admin-only .detail-foot{min-width:0}
-  .admin-only .detail-foot .detail-status-actions{min-width:0;flex:1 1 auto}
-  .admin-only .detail-status-actions .l1ng-select{flex-basis:120px}
+  .admin-only .detail-head,.admin-only .detail-body{min-width:0}
   .admin-only #panel-analytics .analytics-range{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
     flex:0 0 100%;width:100%

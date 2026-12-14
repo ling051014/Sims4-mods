@@ -14,8 +14,8 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-arrow-motion-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-settings-r1/);
+  assert.match(html,/admin\.css\?v=20261214-admin-compose-r1/);
+  assert.match(html,/admin\.js\?v=20261214-admin-compose-r1/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
@@ -303,4 +303,40 @@ test('Overview text links share the homepage 3px motion without changing jump ta
  assert.match(css,/\.arrow-link-motion\{transition:color 0\.2s ease,transform 0\.2s ease\}/);
  assert.match(css,/\.arrow-link-motion:hover,\.admin-only \.arrow-link-motion:focus-visible\{color:var\(--primary-hover\);transform:translateX\(3px\)\}/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.arrow-link-motion\{transition:none\}\s*\.admin-only \.arrow-link-motion:hover,\.admin-only \.arrow-link-motion:focus-visible\{transform:none\}/);
+});
+
+
+test('Detail uses one compact compose dock and retains confirmation',()=>{
+ const html=read('admin.html'),css=read('admin.css'),js=read('admin.js');
+ const dock=html.slice(html.indexOf('id="detail-compose"'),html.indexOf('</aside>',html.indexOf('id="detail-compose"')));
+ assert.match(dock,/id="admin-reply-label"[\s\S]*?id="detail-status"[\s\S]*?id="detail-delete"[\s\S]*?id="admin-reply-compose"[\s\S]*?id="admin-reply"[\s\S]*?id="admin-send"/);
+ assert.doesNotMatch(html,/id="detail-update"|class="detail-foot"/);
+ assert.doesNotMatch(css,/\.detail-foot|\.detail-status-actions|#detail-update/);
+ assert.match(html,/id="confirm-delete"/);
+ assert.match(js,/\$\('detail-status'\)\?\.addEventListener\('change',saveDetailStatus\)/);
+ assert.match(css,/\.detail-compose-head>\.field-label \.optional\{display:none\}/);
+});
+test('Automatic status update keeps the drawer and draft, rolls back on failure, and locks actions',async()=>{
+ const js=read('admin.js'),start=js.indexOf('  let detailMutation=null'),end=js.indexOf('  function populateDetail(',start);
+ let release,reject,fail=false,requests=0,renders=0,refreshes=0,tagStatus='',notices=[];
+ const item={id:'A',status:'progress',followUp:'conversation'},entry={...item};
+ const nodes=Object.fromEntries(['detail-compose','detail-status','detail-delete','admin-send','admin-reply-label','admin-reply-compose','admin-reply'].map(id=>[id,{}]));
+ nodes['admin-reply'].value='draft';nodes['detail-status'].value='done';
+ const ctx={current:item,entries:[entry],statuses:{pending:'尚未處理',progress:'處理中',done:'已完成',spam:'垃圾訊息'},
+   $:id=>nodes[id],window:{},api:(path,method,body)=>{requests++;assert.equal(path,'/feedback/A');assert.equal(method,'PATCH');assert.ok(['done','progress'].includes(body.status));return new Promise((resolve,rej)=>{release=resolve;reject=rej;});},
+   updateDetailTags:i=>{tagStatus=i.status;},render:()=>renders++,refresh:async()=>{refreshes++;},notify:v=>notices.push(v)};
+ const a=runInNewContext(js.slice(start,end)+'\n({saveDetailStatus,syncDetailStatus})',ctx);
+ let pending=a.saveDetailStatus();
+ assert.equal(nodes['detail-status'].disabled,true);assert.equal(nodes['detail-delete'].disabled,true);assert.equal(nodes['admin-send'].disabled,true);
+ await a.saveDetailStatus();assert.equal(requests,1);
+ release({ok:true});await pending;
+ assert.equal(item.status,'done');assert.equal(entry.status,'done');assert.equal(tagStatus,'done');
+ assert.equal(nodes['admin-reply-compose'].hidden,true);assert.equal(nodes['admin-reply-label'].hidden,true);
+ assert.equal(nodes['detail-status'].disabled,false);assert.equal(nodes['detail-delete'].disabled,false);
+ assert.equal(nodes['admin-reply'].value,'draft');assert.equal(renders,1);assert.equal(refreshes,1);
+ nodes['detail-status'].value='progress';pending=a.saveDetailStatus();reject(Error('失敗'));await pending;
+ assert.equal(item.status,'done');assert.equal(nodes['detail-status'].value,'done');assert.equal(nodes['admin-reply'].value,'draft');assert.equal(notices.at(-1),'失敗');
+ nodes['detail-status'].value='progress';pending=a.saveDetailStatus();release({ok:true});await pending;
+ assert.equal(nodes['admin-reply-compose'].hidden,false);assert.equal(nodes['admin-send'].disabled,false);
+ a.syncDetailStatus({...item,followUp:'single'});assert.equal(nodes['admin-reply-compose'].hidden,true);assert.equal(nodes['detail-status'].disabled,false);
 });

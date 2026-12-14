@@ -396,8 +396,9 @@
     }
   }
   const revisionOf=item=>[item.updatedAt,item.lastReplyAuthor,item.status].join('|');
-  async function refresh({manual=false,quiet=false}={}){
-    if(listBusy)return;
+  let listRefreshAgain=false;
+  async function refresh({manual=false,quiet=false,afterMutation=false}={}){
+    if(listBusy){if(afterMutation)listRefreshAgain=true;return;}
     listBusy=true;const button=$('feedback-refresh');if(button)button.disabled=true;
     if(!listLoaded)feedbackLoading(true);
     if(manual)$('feedback-sync-status').textContent='正在更新回饋…';
@@ -405,7 +406,7 @@
       const data = await api('/feedback');
       const next=(data.items||[]).map(item=>({...item,title:item.title||item.message.slice(0,32),site:item.source||item.site}));
       const additions=next.filter(item=>!knownRevisions.has(item.id)||(knownRevisions.get(item.id)!==revisionOf(item)&&item.lastReplyAuthor==='player'));
-      const needsDetail=current&&next.some(item=>item.id===current.id&&knownRevisions.get(item.id)!==revisionOf(item));
+      const needsDetail=current&&next.some(item=>item.id===current.id&&revisionOf(current)!==revisionOf(item));
       const shouldNotify=listLoaded&&additions.length&&!quiet;
       const wasDisconnected=feedbackReadFailed;
       feedbackReadFailed=false;
@@ -431,14 +432,14 @@
         const recent=$('overview-recent');
         if(recent){recent.textContent='近期回饋暫時無法載入。';recent.removeAttribute('aria-busy');}
       }
-    }finally{listBusy=false;if(button)button.disabled=false;$('feedback-rows')?.removeAttribute('aria-busy');}
+    }finally{listBusy=false;if(button)button.disabled=false;$('feedback-rows')?.removeAttribute('aria-busy');if(listRefreshAgain){listRefreshAgain=false;void refresh({quiet:true});}}
   }
   async function refreshVisibleDetail(){
-    if(detailBusy||!current||!$('detail-layer')?.classList.contains('open'))return;
-    detailBusy=true;const id=current.id;
+    if(detailBusy||detailMutation||!current||!$('detail-layer')?.classList.contains('open'))return;
+    detailBusy=true;const id=current.id,requestId=detailRequest,epoch=detailMutationEpoch;
     try{
       const response=await api('/feedback/'+encodeURIComponent(id));
-      if(!current||current.id!==id)return;
+      if(!current||current.id!==id||requestId!==detailRequest||epoch!==detailMutationEpoch||detailMutation)return;
       const item=response.feedback,root=$('detail-body'),stack=root?.querySelector('.conversation-stack');
       if(!stack)return;
       const scroll=root.scrollTop;
@@ -448,9 +449,9 @@
       for(const msg of item.messages||[])renderMessage(stack,msg.author,msg.body,msg.created_at||msg.createdAt,attachments.filter(f=>f.replyId===msg.id),detailRequest);
       root.scrollTop=scroll;current=item;updateDetailTags(item);renderDetailInfo(item);
       if(item.unread&&document.visibilityState==='visible')void updateRead(item,false);
-      $('detail-status').value=item.status;window.L1nGRefreshSelect?.($('detail-status'));
+      syncDetailStatus(item);
     }catch(_){/* keep prior conversation and unsent reply */}
-    finally{detailBusy=false;}
+    finally{if(requestId===detailRequest)detailBusy=false;}
   }
   function addField(root, name, value) {
     if (value === null || value === undefined || value === '') return;
@@ -550,6 +551,66 @@
       el('span','detail-feedback-kind',kind)
     );
   }
+  // 狀態、回覆與刪除共用互斥操作；切換狀態不關閉抽屜也不清除草稿。
+  let detailMutation=null,detailMutationEpoch=0;
+  function canReplyTo(item){
+    return item?.followUp==='conversation'&&!['done','spam'].includes(item.status);
+  }
+  function syncDetailControls(){
+    const dock=$('detail-compose'),select=$('detail-status');
+    const locked=dock.inert||!current||!!detailMutation;
+    select.disabled=locked;
+    $('detail-delete').disabled=locked;
+    $('admin-send').disabled=locked||!canReplyTo(current);
+    window.L1nGRefreshSelect?.(select);
+  }
+  function syncDetailStatus(item){
+    $('detail-status').value=item.status;
+    const canReply=canReplyTo(item);
+    $('admin-reply-label').hidden=!canReply;
+    $('admin-reply-compose').hidden=!canReply;
+    syncDetailControls();
+  }
+  function beginDetailMutation(kind){
+    if(!current||detailMutation||$('detail-compose').inert)return null;
+    const operation={id:current.id,kind};
+    detailMutation=operation;detailMutationEpoch++;
+    syncDetailControls();
+    return operation;
+  }
+  function finishDetailMutation(operation){
+    if(detailMutation!==operation)return;
+    detailMutation=null;syncDetailControls();
+  }
+  async function saveDetailStatus(){
+    const select=$('detail-status'),status=select.value;
+    if(!current)return;
+    if(detailMutation||$('detail-compose').inert||!Object.hasOwn(statuses,status)||status===current.status){
+      syncDetailStatus(current);return;
+    }
+    const operation=beginDetailMutation('status');
+    if(!operation)return;
+    const id=operation.id;
+    try{
+      operation.promise=api('/feedback/'+encodeURIComponent(id),'PATCH',{status});
+      await operation.promise;
+      const entry=entries.find(e=>e.id===id);
+      if(entry)entry.status=status;
+      if(current?.id===id){
+        current.status=status;
+        updateDetailTags(current);
+        syncDetailStatus(current);
+      }
+      render();
+      await refresh({afterMutation:true});
+      notify('已更新處理狀態。');
+    }catch(error){
+      if(current?.id===id)syncDetailStatus(current);
+      notify(error.message);
+    }finally{
+      finishDetailMutation(operation);
+    }
+  }
   function populateDetail(item,requestId) {
     current = item;
     activeDetailId = item.id;
@@ -560,7 +621,7 @@
     if (!body) return;
     body.replaceChildren();
     $('detail-title').textContent = item.title || item.message.slice(0,32);
-    $('detail-status').value = item.status;window.L1nGRefreshSelect?.($('detail-status'));
+    syncDetailStatus(item);
     updateDetailTags(item);
 
     const stack = el('div','conversation-stack');
@@ -575,9 +636,6 @@
 
     renderDetailInfo(item);
 
-    const compose = document.querySelector('.admin-reply-compose');
-    const canReply = item.followUp === 'conversation' && !['done','spam'].includes(item.status);
-    if (compose) compose.hidden = !canReply;
     if ($('admin-reply')) $('admin-reply').value = '';
     if ($('admin-reply-error')) $('admin-reply-error').hidden = true;
   }
@@ -587,10 +645,11 @@
     const opening=!$('detail-layer').classList.contains('open');
     if(opening){
       const cached=entries.find(item=>item.id===id);
-      const compose=document.querySelector('.admin-reply-compose');
-      if(compose)compose.hidden=!(cached?.followUp==='conversation'&&!['done','spam'].includes(cached.status));
+      $('admin-reply-label').hidden=!canReplyTo(cached);
+      $('admin-reply-compose').hidden=!canReplyTo(cached);
     }
-    for(const selector of ['.detail-foot','.admin-reply-compose']){const control=document.querySelector(selector);if(control)control.inert=true;}
+    $('detail-compose').inert=true;syncDetailControls();
+    skeleton.detailControls(true);
     if(!$('detail-layer').classList.contains('open')){
       $('detail-title').textContent='回饋詳情';
       $('detail-head-tags').replaceChildren();
@@ -601,6 +660,8 @@
     skeleton.conversation();
     showDetailDrawer(id,opener);
     try {
+      if(detailMutation?.kind==='status'&&detailMutation.id===id){try{await detailMutation.promise;}catch(_){}}
+      if(requestId!==detailRequest)return;
       const info = await api('/feedback/' + encodeURIComponent(id));
       if (requestId !== detailRequest) return;
       populateDetail(info.feedback,requestId);
@@ -617,7 +678,7 @@
   }
   function finishDetailLoading(){
     skeleton.busy('detail-body',false);skeleton.busy('detail-head-tags',false);
-    for(const selector of ['.detail-foot','.admin-reply-compose']){const control=document.querySelector(selector);if(control)control.inert=false;}
+    skeleton.detailControls(false);$('detail-compose').inert=false;syncDetailControls();
   }
   function closeDetail() {
     setDetailInfoOpen(false);
@@ -626,6 +687,7 @@
     closeFullPreview(false);
     releasePreviews();
     current = null;
+    $('detail-compose').inert=true;syncDetailControls();
     activeDetailId = null;
     saveView();
     hideDetailDrawer();
@@ -800,18 +862,9 @@
   $('detail-layer')?.addEventListener('click',event => {
     if (event.target === $('detail-layer')) closeDetail();
   });
-  $('detail-update')?.addEventListener('click',async () => {
-    if (!current) return;const button=$('detail-update');if(button.disabled)return;button.disabled=true;button.classList.add('is-loading');
-    const id = current.id;
-    try {
-      await api('/feedback/' + encodeURIComponent(id),'PATCH',{status:$('detail-status').value});
-      closeDetail();
-      await refresh();
-      notify('已更新處理狀態。');
-    } catch (error) { notify(error.message); }
-    finally{button.disabled=false;button.classList.remove('is-loading');}
-  });
+  $('detail-status')?.addEventListener('change',saveDetailStatus);
   $('detail-delete')?.addEventListener('click',() => {
+    if(!current||detailMutation||$('detail-compose').inert)return;
     $('confirm-layer')?.classList.add('open');
     $('confirm-layer')?.setAttribute('aria-hidden','false');
     $('confirm-card')?.focus({preventScroll:true});
@@ -822,7 +875,7 @@
     if (!$('admin-send')?.disabled) $('admin-send')?.click();
   });
   $('admin-send')?.addEventListener('click',async () => {
-    if (!current) return;
+    if (!current||!canReplyTo(current)||detailMutation||$('detail-compose').inert) return;
     const id = current.id, message = $('admin-reply')?.value.trim();
     if (!message) {
       $('admin-reply-error').hidden = false;
@@ -830,14 +883,15 @@
     }
     const button = $('admin-send');
     if (button.disabled) return;
-    button.disabled = true;button.classList.add('is-loading');
+    const operation=beginDetailMutation('reply');if(!operation)return;
+    button.classList.add('is-loading');
     try {
       await api('/feedback/' + encodeURIComponent(id) + '/replies','POST',{message});
-      await refresh();
+      await refresh({afterMutation:true});
       if(current?.id===id && $('detail-layer')?.classList.contains('open'))await openDetail(id);
       notify('已送出回覆。');
     } catch (error) { notify(error.message); }
-    finally { button.disabled = false;button.classList.remove('is-loading'); }
+    finally {button.classList.remove('is-loading');finishDetailMutation(operation);}
   });
   $('cancel-delete')?.addEventListener('click',() => {
     $('detail-delete')?.focus({preventScroll:true});
@@ -845,13 +899,15 @@
     $('confirm-layer')?.setAttribute('aria-hidden','true');
   });
   $('confirm-delete')?.addEventListener('click',async () => {
-    if (!current) return;
+    const operation=beginDetailMutation('delete');if(!operation)return;
+    const button=$('confirm-delete');button.disabled=true;
     try {
-      await api('/feedback/' + encodeURIComponent(current.id),'DELETE');
-      closeDetail();
-      await refresh();
+      await api('/feedback/' + encodeURIComponent(operation.id),'DELETE');
+      if(current?.id===operation.id)closeDetail();
+      await refresh({afterMutation:true});
       notify('已刪除回饋。');
     } catch (error) { notify(error.message); }
+    finally{button.disabled=false;finishDetailMutation(operation);}
   });
   $('feedback-refresh')?.addEventListener('click',()=>void refresh({manual:true}));
   const poll=()=>{if(document.visibilityState==='visible'&&Date.now()-lastListCheck>15000)void refresh();};
