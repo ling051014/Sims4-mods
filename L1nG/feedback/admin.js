@@ -840,16 +840,22 @@
     button.addEventListener('click',() => showPage(button.dataset.adminpage)));
   document.querySelectorAll('[data-jump]').forEach(button =>
     button.addEventListener('click',() => showPage(button.dataset.jump)));
-  document.querySelectorAll('[data-status]').forEach(button =>
-    button.addEventListener('click',() => {
-      filterStatus = button.dataset.status || 'all';
+  // 只有問題反饋的統計卡片能切換列表分類；詳情選單不參與篩選。
+  const statusFilterCards=Array.from(document.querySelectorAll('#panel-feedback .stat-card[data-status]'));
+  function syncStatusFilterCards(){
+    for(const card of statusFilterCards)card.classList.toggle('chosen',card.dataset.status===filterStatus);
+  }
+  for(const card of statusFilterCards){
+    card.addEventListener('click',()=>{
+      const status=card.dataset.status;
+      if(!idList.includes(status))return;
+      filterStatus=status;
       saveView();
       showPage('feedback');
-      document.querySelectorAll('[data-status]').forEach(other =>
-        other.classList.toggle('chosen',
-          (other.dataset.status) === filterStatus));
+      syncStatusFilterCards();
       render();
-    }));
+    });
+  }
   for (const id of ['search-input','site-filter','category-filter','read-filter']) {
     $(id)?.addEventListener('input',render);
   }
@@ -929,8 +935,7 @@
     else if ($('detail-layer')?.classList.contains('open')) closeDetail();
   });
   if (idList.includes(initialView.filterStatus)) filterStatus = initialView.filterStatus;
-  document.querySelectorAll('[data-status]').forEach(button =>
-    button.classList.toggle('chosen',(button.dataset.status) === filterStatus));
+  syncStatusFilterCards();
   showPage(['overview','analytics','feedback','settings'].includes(initialView.page)
     ? initialView.page : 'overview');
   window.L1nGAdminTime.bindGreeting($('overview-greeting'));

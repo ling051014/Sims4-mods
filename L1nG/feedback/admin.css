@@ -174,10 +174,10 @@ body.admin-only{width:100%;min-height:100dvh}
 .admin-only .l1ng-select-item:has(>.select-label){display:flex;align-items:center;gap:6px}
 .admin-only .l1ng-select-item>.select-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-only .select-status-icon{width:13px;height:13px;flex:none}
-.admin-only [data-status="pending"]>.select-status-icon{color:var(--amber)}
-.admin-only [data-status="progress"]>.select-status-icon{color:var(--blue)}
-.admin-only [data-status="done"]>.select-status-icon{color:var(--green)}
-.admin-only [data-status="spam"]>.select-status-icon{color:var(--red)}
+.admin-only [data-feedback-status="pending"]>.select-status-icon{color:var(--amber)}
+.admin-only [data-feedback-status="progress"]>.select-status-icon{color:var(--blue)}
+.admin-only [data-feedback-status="done"]>.select-status-icon{color:var(--green)}
+.admin-only [data-feedback-status="spam"]>.select-status-icon{color:var(--red)}
 @media(prefers-reduced-motion:reduce){.admin-only .l1ng-select-trigger>.select-chevron{transition:none}}
 
 .admin-only .detail-compose-controls,.admin-only .detail-compose-placeholder{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}

@@ -11,9 +11,9 @@ function adminIcon(name,cls){
 function adminOption(target,option,text){
  const label=document.createElement('span');label.className='select-label';label.textContent=text;
  if(option?.dataset.icon){
-  target.dataset.status=option.value;
+  target.dataset.feedbackStatus=option.value;
   target.appendChild(adminIcon(option.dataset.icon,'select-status-icon'));
- }else delete target.dataset.status;
+ }else delete target.dataset.feedbackStatus;
  target.appendChild(label);
 }
 function position(entry){
@@ -42,6 +42,7 @@ function refresh(entry){
   button.appendChild(adminIcon('chevron-down','select-chevron'));
  }else button.textContent=text;
  button.disabled=select.disabled;
+ if(admin&&button.disabled&&opened===entry)close();
  button.setAttribute('aria-label',(select.getAttribute('aria-label')||select.id||'選擇')+'：'+text);
  panel.replaceChildren();
  for(const option of select.options){
@@ -49,7 +50,13 @@ function refresh(entry){
   const item=document.createElement('button');item.type='button';item.className='l1ng-select-item';item.role='option';if(admin)adminOption(item,option,option.textContent.trim());else item.textContent=option.textContent.trim();item.setAttribute('aria-selected',String(option.selected));
   if(option.selected)item.classList.add('selected');
   item.addEventListener('click',event=>{
-   select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));refresh(entry);close();if(!document.documentElement.classList.contains('admin-document')||event.detail===0)button.focus({preventScroll:true});
+   if(select.disabled)return;
+   // 先收合管理中心選單，再觸發自動儲存，避免重建仍開啟的選項。
+   if(admin)close();
+   select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));
+   refresh(entry);if(!admin)close();
+   // 指標操作不強制還原焦點；鍵盤操作僅還原自己的觸發器。
+   if((!admin||event.detail===0)&&!button.disabled)button.focus({preventScroll:true});
   });panel.appendChild(item);
  }
  position(entry);
@@ -61,6 +68,7 @@ function enhance(select){
  const panel=document.createElement('div');panel.className='l1ng-select-panel';panel.role='listbox';panel.hidden=true;
  wrapper.appendChild(button);select.insertAdjacentElement('afterend',wrapper);document.body.appendChild(panel);
  select.classList.add('l1ng-select-native');
+ if(document.documentElement.classList.contains('admin-document'))select.tabIndex=-1;
  const entry={select,button,panel};registry.set(select,entry);
  window.L1nGRefreshSelect=window.L1nGRefreshSelect||((node)=>{const e=registry.get(node);if(e)refresh(e);});
  button.addEventListener('click',()=>{if(opened===entry){close();return;}close();refresh(entry);panel.hidden=false;opened=entry;button.setAttribute('aria-expanded','true');position(entry)});
