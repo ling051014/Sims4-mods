@@ -20,7 +20,7 @@ test("正式頁面皆使用對應骨架及最新版資源",()=>{
   for (const [path,layout] of layouts) {
     const html=readFileSync(join(root,path),"utf8");
     assert.ok(html.includes('data-skeleton-layout="'+layout+'"'), path+" layout");
-    const expectedJsVersion = "20261116-full-page-skeleton-r1";
+    const expectedJsVersion = layout === "realdate-compatibility" ? "20261119-compat-cleanup-r1" : layout === "realdate-faq" ? "20261214-faq-skeleton-r1" : "20261116-full-page-skeleton-r1";
     assert.ok(html.includes("site-skeleton.js?v="+expectedJsVersion),path+" JS cache");
     assert.ok(html.includes("site-skeleton.css?v=20261116-full-page-skeleton-r1"),path+" CSS cache");
     assert.ok(script.includes('"'+layout+'": () =>'),layout+" template");
@@ -149,10 +149,10 @@ test("骨架支援整頁捲動並維持固定工作區模式",()=>{
   assert.match(script,/content\.scrollTop = placeholder\.scrollTop/);
   assert.match(script,/setTimeout\(remove, 260\)/);
 });
-test("FAQ 骨架對應六題並保留展開答案，長頁面具有後續章節",()=>{
+test("FAQ 骨架對應八題並保留展開答案，長頁面具有後續章節",()=>{
   const faq=readFileSync(join(root,"L1nG/RealDate/faq.html"),"utf8");
-  assert.equal((faq.match(/<details class="faq-item reveal"/g)||[]).length,6);
-  assert.match(script,/repeat\(5, \(\) => '<div class="sk-faq-row">/);
+  assert.equal((faq.match(/<details class="faq-item reveal"/g)||[]).length,8);
+  assert.match(script,/repeat\(7, \(\) => '<div class="sk-faq-row">/);
   assert.match(script,/class="sk-faq-answer"/);
   assert.doesNotMatch(script,/repeat\(9, \(\) => '<div class="sk-faq-row">/);
   assert.match(script,/repeat\(8, releaseRow\)/);
