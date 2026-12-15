@@ -1772,8 +1772,386 @@
       "layout": {}
     },
     {
-      "id": "social-mods-013",
+      "id": "social-mods-058",
       "order": 13,
+      "title": [
+        "SimSoul",
+        {
+          "tag": "br"
+        },
+        "AI 模組"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://xhslink.com/m/4OXyUJdK4bU",
+            "target": "_blank"
+          },
+          "children": [
+            "威廉Merkel"
+          ]
+        },
+        " ×\n                        ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.sglynp.com/suid-711161",
+            "target": "_blank"
+          },
+          "children": [
+            "日不落汉化组"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/ling051014",
+            "target": "_blank"
+          },
+          "children": [
+            "L1nG"
+          ]
+        },
+        " (我)\n                    "
+      ],
+      "authors": [
+        {
+          "name": "威廉Merkel",
+          "url": "https://xhslink.com/m/4OXyUJdK4bU"
+        },
+        {
+          "name": "日不落汉化组",
+          "url": "https://www.sglynp.com/suid-711161"
+        },
+        {
+          "name": "L1nG",
+          "url": "https://www.patreon.com/cw/ling051014"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/SimSoul.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.sglynp.com/forum.php?mod=viewthread&tid=181353",
+                "target": "_blank"
+              },
+              "children": [
+                "SimSoul正式版v8.9_Windows_繁體.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用載點 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://pan.quark.cn/s/a7d03800c273#/list/share/d498709c891b4c97a2a356eb5463577e",
+                "target": "_blank"
+              },
+              "children": [
+                "夸克網盤"
+              ]
+            },
+            " 提取碼 : zQZK"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v8.9"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.07.31"
+          ]
+        }
+      ],
+      "notes": [
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載XML注入器"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        使用期間需保持 SimSoul Desktop 開啟才會生效",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            "\n                            ",
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "SimSoul Desktop 的 AI配置 (以OpenAI為例 )"
+                  ]
+                }
+              ]
+            },
+            "\n                            ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                "\n                                1.前往 ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://platform.openai.com/?utm_source=chatgpt.com",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    "OpenAI Platform"
+                  ]
+                },
+                " 並登入帳號",
+                {
+                  "tag": "br"
+                },
+                "\n                                2.進入 ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://platform.openai.com/api-keys?utm_source=chatgpt.com",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    "API Keys"
+                  ]
+                },
+                " 點擊 Create new secret key",
+                {
+                  "tag": "br"
+                },
+                "\n                                3.建立後立即複製並保存 API Key",
+                {
+                  "tag": "br"
+                },
+                "\n                                OpenAI API Key 通常長得像：sk-xxxxxxxxxxxxxxx",
+                {
+                  "tag": "br"
+                },
+                "\n                                ⚠️",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "出於安全原因，API Key建立後通常無法再次完整查看，請務必保存好不亂傳"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                4.前往 ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://platform.openai.com/settings/organization/billing/overview?utm_source=chatgpt.com",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    "OpenAI Billing Overview"
+                  ]
+                },
+                " 進行儲值 (單次最低6美元)",
+                {
+                  "tag": "br"
+                },
+                "\n                                5.將 API Key 貼到 SimSoul Desktop 的 API Key 欄位",
+                {
+                  "tag": "br"
+                },
+                "\n                            "
+              ]
+            },
+            "\n                        "
+          ]
+        },
+        "\n                        ",
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            "\n                            ",
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "海外玩家語音玩法 (Fish Audio )"
+                  ]
+                }
+              ]
+            },
+            "\n                            ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                "\n                                1.前往 ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://fish.audio/zh-CN/",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    "Fish Audio"
+                  ]
+                },
+                " 並登入帳號",
+                {
+                  "tag": "br"
+                },
+                "\n                                2.進入 ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://fish.audio/zh-CN/app/api-keys/",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    "API Keys"
+                  ]
+                },
+                " 點擊 创建 API 密钥",
+                {
+                  "tag": "br"
+                },
+                "\n                                3.建立後立即複製並保存 API Key",
+                {
+                  "tag": "br"
+                },
+                "\n                                4.前往 ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://fish.audio/zh-CN/app/developers/billing/",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    "Fish Audio API Billing"
+                  ]
+                },
+                " 進行儲值 (單次最低1美元)",
+                {
+                  "tag": "br"
+                },
+                "\n                                5.將 API Key 貼到 SimSoul Desktop 的 語音 API Key 欄位",
+                {
+                  "tag": "br"
+                },
+                "\n                            "
+              ]
+            },
+            "\n                        "
+          ]
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ⚠️",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "需要有 API 額度才可以接入使用 AI 功能，",
+            {
+              "tag": "br"
+            },
+            "\n                            API 並非免費服務，使用量越多消耗越快"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ChatGPT Plus ≠ OpenAI API",
+        {
+          "tag": "br"
+        },
+        "\n                        Plus 會員不能直接拿來給 SimSoul 用",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        QQ二群：963187757 (SimSoul 專屬 )",
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ 群內可搶先體驗最新測試版\n                    "
+      ],
+      "layout": {}
+    },
+    {
+      "id": "social-mods-013",
+      "order": 14,
       "title": [
         "Slice of Life Mod",
         {
@@ -2123,7 +2501,7 @@
     },
     {
       "id": "social-mods-014",
-      "order": 14,
+      "order": 15,
       "title": [
         "RPO關係與懷孕大修"
       ],
@@ -2431,7 +2809,7 @@
     },
     {
       "id": "social-mods-015",
-      "order": 15,
+      "order": 16,
       "title": [
         "Responsible Pregnancy",
         {
@@ -2579,7 +2957,7 @@
     },
     {
       "id": "social-mods-016",
-      "order": 16,
+      "order": 17,
       "title": [
         "Gradual Pregnancy Bump Changes",
         {
@@ -2693,7 +3071,7 @@
     },
     {
       "id": "social-mods-017",
-      "order": 17,
+      "order": 18,
       "title": [
         "Pregnancy Belly Size Part",
         {
@@ -2783,7 +3161,7 @@
     },
     {
       "id": "social-mods-018",
-      "order": 18,
+      "order": 19,
       "title": [
         "Make Friends Smart Interaction",
         {
@@ -2898,7 +3276,7 @@
     },
     {
       "id": "social-mods-019",
-      "order": 19,
+      "order": 20,
       "title": [
         "Cuddle And Bath Together",
         {
@@ -3013,7 +3391,7 @@
     },
     {
       "id": "social-mods-020",
-      "order": 20,
+      "order": 21,
       "title": [
         "Carry and Kiss",
         {
@@ -3158,7 +3536,7 @@
     },
     {
       "id": "social-mods-021",
-      "order": 21,
+      "order": 22,
       "title": [
         "More Kisses",
         {
@@ -3289,7 +3667,7 @@
     },
     {
       "id": "social-mods-022",
-      "order": 22,
+      "order": 23,
       "title": [
         "Kiss-n-Grind",
         {
@@ -3434,7 +3812,7 @@
     },
     {
       "id": "social-mods-023",
-      "order": 23,
+      "order": 24,
       "title": [
         "Wave-n-Grind",
         {
@@ -3565,7 +3943,7 @@
     },
     {
       "id": "social-mods-024",
-      "order": 24,
+      "order": 25,
       "title": [
         "Display of Affection",
         {
@@ -3712,7 +4090,7 @@
     },
     {
       "id": "social-mods-025",
-      "order": 25,
+      "order": 26,
       "title": [
         "Romantic Interaction Addition",
         {
@@ -3876,7 +4254,7 @@
     },
     {
       "id": "social-mods-026",
-      "order": 26,
+      "order": 27,
       "title": [
         "Lie On Lap Interaction",
         {
@@ -4021,7 +4399,7 @@
     },
     {
       "id": "social-mods-027",
-      "order": 27,
+      "order": 28,
       "title": [
         "extended phone calls",
         {
@@ -4136,7 +4514,7 @@
     },
     {
       "id": "social-mods-028",
-      "order": 28,
+      "order": 29,
       "title": [
         "mirror selfie",
         {
@@ -4345,7 +4723,7 @@
     },
     {
       "id": "social-mods-029",
-      "order": 29,
+      "order": 30,
       "title": [
         "Motorbikes with refillable gas tank!",
         {
@@ -4476,7 +4854,7 @@
     },
     {
       "id": "social-mods-030",
-      "order": 30,
+      "order": 31,
       "title": [
         "Travel To Venue",
         {
@@ -4598,7 +4976,7 @@
     },
     {
       "id": "social-mods-031",
-      "order": 31,
+      "order": 32,
       "title": [
         "Recipe Notebook",
         {
@@ -4688,7 +5066,7 @@
     },
     {
       "id": "social-mods-032",
-      "order": 32,
+      "order": 33,
       "title": [
         "Turbo Careers Mod",
         {
@@ -4844,7 +5222,7 @@
     },
     {
       "id": "social-mods-033",
-      "order": 33,
+      "order": 34,
       "title": [
         "Connected Sims",
         {
@@ -4971,7 +5349,7 @@
     },
     {
       "id": "social-mods-034",
-      "order": 34,
+      "order": 35,
       "title": [
         "Dental Care",
         {
@@ -5161,7 +5539,7 @@
     },
     {
       "id": "social-mods-035",
-      "order": 35,
+      "order": 36,
       "title": [
         "Get to Work Health Overhaul",
         {
@@ -5342,7 +5720,7 @@
     },
     {
       "id": "social-mods-036",
-      "order": 36,
+      "order": 37,
       "title": [
         "Healthcare Redux",
         {
@@ -5748,7 +6126,7 @@
     },
     {
       "id": "social-mods-037",
-      "order": 37,
+      "order": 38,
       "title": [
         "Child Birth",
         {
@@ -5863,7 +6241,7 @@
     },
     {
       "id": "social-mods-038",
-      "order": 38,
+      "order": 39,
       "title": [
         "Sim Control Hub",
         {
@@ -5979,7 +6357,7 @@
     },
     {
       "id": "social-mods-039",
-      "order": 39,
+      "order": 40,
       "title": [
         "Front Desk Staff Mod",
         {
@@ -6102,7 +6480,7 @@
     },
     {
       "id": "social-mods-040",
-      "order": 40,
+      "order": 41,
       "title": [
         "patientssit",
         {
@@ -6189,7 +6567,7 @@
     },
     {
       "id": "social-mods-041",
-      "order": 41,
+      "order": 42,
       "title": [
         "Sit For Performances",
         {
@@ -6279,7 +6657,7 @@
     },
     {
       "id": "social-mods-042",
-      "order": 42,
+      "order": 43,
       "title": [
         "Remove Sims From Conversations",
         {
@@ -6356,7 +6734,7 @@
     },
     {
       "id": "social-mods-043",
-      "order": 43,
+      "order": 44,
       "title": [
         "Improved Visitor Notifications",
         {
@@ -6453,7 +6831,7 @@
     },
     {
       "id": "social-mods-044",
-      "order": 44,
+      "order": 45,
       "title": [
         "Come In & Stick Around",
         {
@@ -6578,7 +6956,7 @@
     },
     {
       "id": "social-mods-045",
-      "order": 45,
+      "order": 46,
       "title": [
         "Stay Asleep from Cuddle",
         {
@@ -6652,7 +7030,7 @@
     },
     {
       "id": "social-mods-046",
-      "order": 46,
+      "order": 47,
       "title": [
         "Weather Realism Overhaul",
         {
@@ -6784,7 +7162,7 @@
     },
     {
       "id": "social-mods-047",
-      "order": 47,
+      "order": 48,
       "title": [
         "simschangeoutfitwhenhotorcold",
         {
@@ -6864,7 +7242,7 @@
     },
     {
       "id": "social-mods-048",
-      "order": 48,
+      "order": 49,
       "title": [
         "No More Gender Neutral Relationships",
         {
@@ -6973,7 +7351,7 @@
     },
     {
       "id": "social-mods-049",
-      "order": 49,
+      "order": 50,
       "title": [
         "Auto Grab Drink when Eating",
         {
@@ -7071,7 +7449,7 @@
     },
     {
       "id": "social-mods-050",
-      "order": 50,
+      "order": 51,
       "title": [
         "Better Autonomous Homework",
         {
@@ -7161,7 +7539,7 @@
     },
     {
       "id": "social-mods-051",
-      "order": 51,
+      "order": 52,
       "title": [
         "Ring Up Customers at Register",
         {
@@ -7251,7 +7629,7 @@
     },
     {
       "id": "social-mods-052",
-      "order": 52,
+      "order": 53,
       "title": [
         "Higher Distance for Sim Call Over",
         {
@@ -7325,7 +7703,7 @@
     },
     {
       "id": "social-mods-053",
-      "order": 53,
+      "order": 54,
       "title": [
         "Turn On TV",
         {
@@ -7402,7 +7780,7 @@
     },
     {
       "id": "social-mods-054",
-      "order": 54,
+      "order": 55,
       "title": [
         "No Fade On Everything",
         {
@@ -7509,7 +7887,7 @@
     },
     {
       "id": "social-mods-055",
-      "order": 55,
+      "order": 56,
       "title": [
         "(No) Bicycle Helmet",
         {
@@ -7583,7 +7961,7 @@
     },
     {
       "id": "social-mods-056",
-      "order": 56,
+      "order": 57,
       "title": [
         "No Censor Blur Mosaic",
         {
@@ -7664,7 +8042,7 @@
     },
     {
       "id": "social-mods-057",
-      "order": 57,
+      "order": 58,
       "title": [
         "AIRLINE EMPLOYEE CAREER",
         {
