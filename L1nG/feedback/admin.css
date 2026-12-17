@@ -112,8 +112,8 @@ body.admin-only{width:100%;min-height:100dvh}
 /* 管理員靠右、匿名玩家靠左，僅修改管理後台。 */
 .admin-only .detail-body .conversation-message.by-player{align-self:flex-start;align-items:flex-start}
 .admin-only .detail-body .conversation-message.by-admin{align-self:flex-end;align-items:flex-end}
-.admin-only .detail-body .by-player .conversation-bubble{border-color:var(--stroke);background:var(--subtle);border-radius:14px 14px 14px 4px}
-.admin-only .detail-body .by-admin .conversation-bubble{border-color:var(--primary-line);background:var(--primary-pale);border-radius:14px 14px 4px 14px}
+.admin-only :is(.detail-body,.admin-msg-actions) .by-player .conversation-bubble{border-color:var(--stroke);background:var(--subtle);border-radius:14px 14px 14px 4px}
+.admin-only :is(.detail-body,.admin-msg-actions) .by-admin .conversation-bubble{border-color:var(--primary-line);background:var(--primary-pale);border-radius:14px 14px 4px 14px}
 @media(max-width:700px){
  .admin-only .admin-attachment-preview{inset:0;z-index:135;padding:12px}
  .admin-only .admin-preview-card{max-height:calc(100dvh - 24px)}
@@ -669,4 +669,48 @@ body.admin-only{width:100%;min-height:100dvh}
 @media(max-width:420px){
   .admin-only .recent-feedback-row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:2px}
   .admin-only .recent-feedback-row .row-text{grid-column:1;grid-row:2;text-align:left;padding-inline-start:17px}
+}
+
+
+/* Feedback message actions */
+.admin-only .conversation-bubble.has-message-actions{touch-action:pan-y pinch-zoom;transition:transform 115ms ease-out}
+.admin-only .conversation-bubble.has-message-actions.is-message-pressed{transform:scale(.987)}
+.admin-only:not(.admin-message-pointer-input) .conversation-bubble.has-message-actions:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.admin-only.admin-message-pointer-input .conversation-bubble.has-message-actions:focus{outline:none}
+@media (pointer:coarse){
+  .admin-only .conversation-bubble.has-message-actions{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+}
+.admin-only .admin-msg-actions{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden;
+}
+.admin-only .admin-msg-actions::backdrop{background:rgba(24,24,38,.26);animation:admin-msg-dim 140ms ease-out both}
+@keyframes admin-msg-dim{from{opacity:0}to{opacity:1}}
+.admin-only .admin-msg-actions-panel{
+  position:absolute;display:flex;flex-direction:column;gap:7px;min-width:0;outline:none
+}
+.admin-only .admin-msg-actions-panel.from-admin{align-items:flex-end}
+.admin-only .admin-msg-actions-panel.actions-above .admin-msg-actions-controls{order:-1;--admin-menu-enter:5px}
+.admin-only :is(.detail-body,.admin-msg-actions) .conversation-bubble{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.admin-only .admin-msg-actions-text{
+  box-sizing:border-box;min-width:0;overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:0 8px 26px #15162826;user-select:none;-webkit-user-select:none
+}
+.admin-only .admin-msg-actions-text.can-select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.admin-only .admin-msg-actions-controls{
+  --admin-menu-enter:-5px;width:min(174px,100%);display:grid;gap:0;padding:4px;
+  background:var(--surface);border:1px solid var(--stroke);border-radius:15px;box-shadow:0 9px 24px #15162821;
+  animation:admin-msg-menu-in 175ms 22ms cubic-bezier(.19,.74,.25,1) both
+}
+@keyframes admin-msg-menu-in{from{opacity:0;transform:translateY(var(--admin-menu-enter)) scale(.975)}to{opacity:1;transform:none}}
+.admin-only .admin-msg-actions-controls button{
+  min-height:40px;display:flex;align-items:center;gap:9px;text-align:start;padding:6px 10px;
+  border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer
+}
+.admin-only .admin-msg-actions-controls svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.78}
+.admin-only .admin-msg-actions-controls button:hover,.admin-only .admin-msg-actions-controls button:focus-visible{background:var(--subtle)}
+.admin-only .admin-msg-actions-hint{margin:0;padding:6px 10px;border-radius:8px;background:var(--surface);max-width:100%;font-size:12px}
+@media(prefers-reduced-motion:reduce){
+  .admin-only .conversation-bubble.has-message-actions{transition:none}
+  .admin-only .admin-msg-actions::backdrop,.admin-only .admin-msg-actions-controls{animation:none}
 }
