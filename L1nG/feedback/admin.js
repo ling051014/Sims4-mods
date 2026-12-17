@@ -576,15 +576,13 @@
     };
     const copy = makeButton(fromTouch ? '複製整則' : '複製','M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM17 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1');
     const select = fromTouch ? makeButton('選取文字','M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m4-7h8m-8 5h5') : null;
-    const hint = el('p','admin-msg-actions-hint');
-    hint.setAttribute('role','status');
-    hint.hidden = true;
     const field = el('textarea','admin-msg-selection');
     field.value = body;
     field.readOnly = true;
+    field.rows = 1;
     field.hidden = true;
     field.setAttribute('aria-label','可選取的訊息正文');
-    panel.append(lifted,field,controls,hint);
+    panel.append(lifted,controls);
     dialog.append(panel);
     const controller = new AbortController();
     const opts = {signal:controller.signal};
@@ -602,8 +600,7 @@
       panel.style.width = Math.min(w-2*gap, Math.max(original.width, Math.min(174,w-2*gap)))+'px';
       lifted.style.width = Math.min(original.width,w-2*gap)+'px';
       panel.classList.toggle('from-admin',author === 'admin');
-      lifted.style.maxHeight = Math.max(48,h-controls.offsetHeight-hint.offsetHeight-4*gap)+'px';
-      field.style.maxHeight = lifted.style.maxHeight;
+      lifted.style.maxHeight = Math.max(48,h-controls.offsetHeight-4*gap)+'px';
       const height = panel.offsetHeight;
       const below = original.top+height <= vy+h-gap || (vy+h-original.bottom >= original.top-vy && original.top-height+lifted.offsetHeight < vy+gap);
       panel.classList.toggle('actions-above',!below);
@@ -612,37 +609,32 @@
       const x = author === 'admin' ? original.right-panel.offsetWidth : original.left;
       panel.style.left = Math.max(vx+gap,Math.min(x,vx+w-panel.offsetWidth-gap))+'px';
     }
-    function enableSelection(prompt = '已選取整則文字，可以拖曳選取把手調整範圍。') {
-      lifted.hidden = true;
-      field.hidden = false;
-      copy.lastElementChild.textContent = '複製選取';
-      if (select) select.hidden = true;
-      hint.textContent = prompt;
-      hint.hidden = false;
-      position();
-      // Keep the focus/selection in the direct gesture call for iOS Safari.
+    function enableSelection() {
+      if (field.hidden) {
+        // Keep the original bubble and its shared font; only swap its text input surface.
+        const style = getComputedStyle(lifted);
+        const padding = (Number.parseFloat(style.paddingTop)||0) + (Number.parseFloat(style.paddingBottom)||0);
+        field.style.height = Math.max(1,lifted.clientHeight-padding)+'px';
+        field.hidden = false;
+        lifted.replaceChildren(field);
+        controls.hidden = true;
+        position();
+      }
       field.focus({preventScroll:true});
       field.select();
       field.setSelectionRange(0,field.value.length);
     }
-    select?.addEventListener('click',()=>enableSelection(),opts);
+    select?.addEventListener('click',enableSelection,opts);
     copy.addEventListener('click',async()=>{
-      const value = field.hidden ? copyText : field.value.slice(field.selectionStart,field.selectionEnd);
-      if(!value){
-        hint.textContent = '還沒選取文字，請先選取要複製的段落。';
-        hint.hidden = false;
-        return;
-      }
+      if (!field.hidden || !copyText) return;
       try {
-        await navigator.clipboard.writeText(value);
+        await navigator.clipboard.writeText(copyText);
         if (messageActions !== active) return;
-        const partial = selected || !field.hidden;
         closeMessageActions();
-        notify(partial ? '已複製選取文字。' : '已複製訊息正文。');
+        notify(selected ? '已複製選取文字。' : '已複製訊息正文。');
       } catch (_error) {
         if (messageActions !== active) return;
-        if (field.hidden) enableSelection('瀏覽器未允許直接複製，可以用系統選單複製。');
-        else {hint.textContent='瀏覽器未允許直接複製，可以用系統選單複製。';hint.hidden=false;}
+        if (field.hidden) enableSelection();
       }
     },opts);
     let backdropPressed = false;

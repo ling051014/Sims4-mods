@@ -697,14 +697,13 @@ body.admin-only{width:100%;min-height:100dvh}
   box-shadow:0 8px 26px #15162826;user-select:none;-webkit-user-select:none
 }
 .admin-only .admin-msg-actions-panel [hidden]{display:none}
-.admin-only .admin-msg-selection{
-  display:block;box-sizing:border-box;width:100%;min-width:0;height:min(42dvh,320px);resize:none;
-  margin:0;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:var(--surface);
-  color:var(--ink);font:inherit;font-size:16px;line-height:1.55;
-  white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;touch-action:auto;
+.admin-only .admin-msg-actions-text > .admin-msg-selection{
+  display:block;box-sizing:border-box;width:100%;min-width:0;resize:none;appearance:none;
+  margin:0;padding:0;border:0;outline:0;background:transparent;color:inherit;
+  font:inherit;letter-spacing:inherit;text-align:inherit;white-space:pre-wrap;overflow-wrap:anywhere;
+  overscroll-behavior:contain;touch-action:auto;
   -webkit-user-select:text;user-select:text;-webkit-touch-callout:default
 }
-.admin-only .admin-msg-selection:focus{outline:0}
 .admin-only .admin-msg-actions-controls{
   --admin-menu-enter:-5px;width:min(174px,100%);display:grid;gap:0;padding:4px;
   background:var(--surface);border:1px solid var(--stroke);border-radius:15px;box-shadow:0 9px 24px #15162821;
@@ -717,7 +716,6 @@ body.admin-only{width:100%;min-height:100dvh}
 }
 .admin-only .admin-msg-actions-controls svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.78}
 .admin-only .admin-msg-actions-controls button:hover,.admin-only .admin-msg-actions-controls button:focus-visible{background:var(--subtle)}
-.admin-only .admin-msg-actions-hint{margin:0;padding:6px 10px;border-radius:8px;background:var(--surface);max-width:100%;font-size:12px}
 @media(prefers-reduced-motion:reduce){
   .admin-only .conversation-bubble.has-message-actions{transition:none}
   .admin-only .admin-msg-actions::backdrop,.admin-only .admin-msg-actions-controls{animation:none}
