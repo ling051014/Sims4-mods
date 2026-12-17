@@ -675,7 +675,8 @@ body.admin-only{width:100%;min-height:100dvh}
 /* Feedback message actions */
 .admin-only .conversation-bubble.has-message-actions{touch-action:pan-y pinch-zoom;transition:transform 115ms ease-out}
 .admin-only .conversation-bubble.has-message-actions.is-message-pressed{transform:scale(.987)}
-.admin-only .conversation-bubble.has-message-actions:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.admin-only:not(.admin-message-pointer-input) .conversation-bubble.has-message-actions:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.admin-only.admin-message-pointer-input .conversation-bubble.has-message-actions:focus{outline:none}
 @media (pointer:coarse){
   .admin-only .conversation-bubble.has-message-actions{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 }

@@ -629,6 +629,11 @@
     }
   }
 
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Tab' || event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) {
+      document.body.classList.remove('admin-message-pointer-input');
+    }
+  }, true);
   function bindMessageActions(bubble,body,author) {
     bubble.tabIndex = 0;
     bubble.setAttribute('aria-haspopup','dialog');
@@ -641,6 +646,7 @@
       bubble.classList.remove('is-message-pressed');
     };
     bubble.addEventListener('pointerdown',e=>{
+      document.body.classList.add('admin-message-pointer-input');
       stop();
       if (!e.isPrimary || e.pointerType !== 'touch') return;
       touchUntil = Date.now()+950;
