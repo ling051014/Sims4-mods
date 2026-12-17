@@ -524,12 +524,134 @@
       loadThumbnail(image,url,requestId);
     }
   }
+
+  // Message actions are local to the admin drawer. Never put record metadata on the clipboard.
+  let messageActions = null;
+  function closeMessageActions(restoreFocus = true) {
+    const active = messageActions;
+    if (!active) return;
+    messageActions = null;
+    active.controller.abort();
+    active.dialog.close();
+    active.dialog.remove();
+    if (restoreFocus && active.trigger.isConnected) active.trigger.focus({preventScroll:true});
+  }
+  function openMessageActions(bubble, trigger, body, author) {
+    if (!bubble.isConnected || !$('detail-layer')?.classList.contains('open')) return;
+    closeMessageActions(false);
+    const original = bubble.getBoundingClientRect();
+    const dialog = el('dialog','admin-msg-actions');
+    dialog.setAttribute('aria-label','訊息操作');
+    const panel = el('div','admin-msg-actions-panel');
+    const lifted = el('div','admin-msg-actions-text ' + (author === 'admin'?'by-admin':'by-player'),body);
+    const controls = el('div','admin-msg-actions-controls');
+    const makeButton = (title) => {
+      const btn = el('button','',title);
+      btn.type = 'button';
+      controls.append(btn);
+      return btn;
+    };
+    const copy = makeButton('複製整則');
+    const select = makeButton('選取文字');
+    const cancel = makeButton('關閉');
+    const hint = el('p','admin-msg-actions-hint');
+    hint.setAttribute('role','status');
+    hint.hidden = true;
+    panel.append(lifted,controls,hint);
+    dialog.append(panel);
+    const controller = new AbortController();
+    const opts = {signal:controller.signal};
+    document.body.append(dialog);
+    try { dialog.showModal(); }
+    catch (_error) { dialog.remove(); return; }
+    const active = {dialog,trigger,controller};
+    messageActions = active;
+    function position() {
+      const vv = window.visualViewport;
+      const w = vv?.width ?? document.documentElement.clientWidth;
+      const h = vv?.height ?? window.innerHeight;
+      const vx = vv?.offsetLeft ?? 0, vy = vv?.offsetTop ?? 0;
+      const gap = 12;
+      panel.style.width = Math.min(w-2*gap, Math.max(original.width, Math.min(208,w-2*gap)))+'px';
+      lifted.style.width = Math.min(original.width,w-2*gap)+'px';
+      panel.classList.toggle('from-admin',author === 'admin');
+      lifted.style.maxHeight = Math.max(48,h-controls.offsetHeight-hint.offsetHeight-4*gap)+'px';
+      const height = panel.offsetHeight;
+      const below = original.top+height <= vy+h-gap;
+      panel.classList.toggle('actions-above',!below);
+      const top = below ? original.top : original.bottom-height;
+      panel.style.top = Math.max(vy+gap,Math.min(top,vy+h-height-gap))+'px';
+      const x = author === 'admin' ? original.right-panel.offsetWidth : original.left;
+      panel.style.left = Math.max(vx+gap,Math.min(x,vx+w-panel.offsetWidth-gap))+'px';
+    }
+    function enableSelection(prompt = '長按文字，拖曳把手選出要複製的段落。') {
+      lifted.classList.add('can-select');
+      lifted.tabIndex = 0;
+      lifted.focus({preventScroll:true});
+      hint.textContent = prompt;
+      hint.hidden = false;
+      position();
+    }
+    select.addEventListener('click',()=>enableSelection(),opts);
+    cancel.addEventListener('click',()=>closeMessageActions(),opts);
+    copy.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(body);
+        if (messageActions !== active) return;
+        closeMessageActions();
+        notify('已複製訊息正文。');
+      } catch (_error) {
+        if (messageActions === active) enableSelection('無法直接複製。請長按文字，再用系統選單複製。');
+      }
+    },opts);
+    let backdropPressed = false;
+    dialog.addEventListener('pointerdown',e=>{backdropPressed = e.target === dialog;},opts);
+    dialog.addEventListener('click',e=>{if(backdropPressed && e.target === dialog)closeMessageActions();backdropPressed = false;},opts);
+    dialog.addEventListener('cancel',e=>{e.preventDefault();closeMessageActions();},opts);
+    window.addEventListener('resize',position,opts);
+    window.visualViewport?.addEventListener('resize',position,opts);
+    window.visualViewport?.addEventListener('scroll',position,opts);
+    position();
+    copy.focus({preventScroll:true});
+  }
+  function bindMessageActions(message,bubble,body,author) {
+    const trigger = el('button','admin-msg-actions-trigger','⋯');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-label','開啟訊息操作');
+    trigger.addEventListener('click',()=>openMessageActions(bubble,trigger,body,author));
+    const activate = () => openMessageActions(bubble,trigger,body,author);
+    let timer = null, origin = null;
+    const stop = () => {clearTimeout(timer); timer = null; origin = null;};
+    bubble.addEventListener('pointerdown',e=>{
+      stop();
+      if (!e.isPrimary || e.pointerType !== 'touch') return;
+      origin = {id:e.pointerId,x:e.clientX,y:e.clientY};
+      bubble.setPointerCapture?.(e.pointerId);
+      timer = setTimeout(()=>{stop();activate();},500);
+    });
+    bubble.addEventListener('pointermove',e=>{
+      if (origin?.id === e.pointerId && Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>10) stop();
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) bubble.addEventListener(event,stop);
+    bubble.addEventListener('contextmenu',e=>{
+      e.preventDefault();
+      if (e.pointerType === 'touch' || origin || messageActions) return;
+      activate();
+    });
+    bubble.classList.add('has-message-actions');
+    message.append(trigger);
+  }
+
   function renderMessage(root, author, body, date, files=[], requestId=0) {
     const message = el('div','conversation-message ' + (author === 'admin' ? 'by-admin' : 'by-player'));
     message.append(el('span','conversation-label',author === 'admin' ? 'L1nG · 管理員' : '匿名玩家'));
-    message.append(el('div','conversation-bubble',body));
+    const text = String(body ?? '');
+    const bubble = el('div','conversation-bubble',text);
+    message.append(bubble);
     for (const file of files) renderFile(message,file,requestId);
     message.append(el('span','conversation-time',dateText(date)));
+    if (text.trim()) bindMessageActions(message,bubble,text,author);
     root.appendChild(message);
   }
   function setDetailInfoOpen(open, restoreFocus=false){
@@ -694,6 +816,7 @@
     skeleton.detailControls(false);$('detail-compose').inert=false;syncDetailControls();
   }
   function closeDetail() {
+    closeMessageActions(false);
     setDetailInfoOpen(false);
     detailRequest++;
     detailBusy=false;finishDetailLoading();
@@ -935,6 +1058,7 @@
   // GA4 statistics, charts and loading/error states are rendered by ga4-dashboard.js.
   document.addEventListener('keydown',event => {
     if (event.key !== 'Escape') return;
+    if (messageActions) {event.preventDefault();closeMessageActions();return;}
     if ($('confirm-layer')?.classList.contains('open')) $('cancel-delete')?.click();
     else if (!$('admin-attachment-preview')?.hidden) closeFullPreview();
     else if (!$('detail-info').hidden) setDetailInfoOpen(false,true);
