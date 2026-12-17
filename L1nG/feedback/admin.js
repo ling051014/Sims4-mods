@@ -536,9 +536,12 @@
     active.dialog.remove();
     if (restoreFocus && active.trigger.isConnected) active.trigger.focus({preventScroll:true});
   }
-  function openMessageActions(bubble, trigger, body, author) {
+  function openMessageActions(bubble, trigger, body, author, fromTouch = false) {
     if (!bubble.isConnected || !$('detail-layer')?.classList.contains('open')) return;
     closeMessageActions(false);
+    const selection = fromTouch ? null : window.getSelection();
+    const selected = selection && !selection.isCollapsed && bubble.contains(selection.anchorNode) && bubble.contains(selection.focusNode) ? selection.toString() : '';
+    const copyText = selected || body;
     const visible = bubble.getBoundingClientRect();
     const style = getComputedStyle(bubble);
     // Read the layout box, not the temporary scale from press feedback.
@@ -571,8 +574,8 @@
       controls.append(btn);
       return btn;
     };
-    const copy = makeButton('複製整則','M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM17 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1');
-    const select = makeButton('選取文字','M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m4-7h8m-8 5h5');
+    const copy = makeButton(fromTouch ? '複製整則' : '複製','M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM17 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1');
+    const select = fromTouch ? makeButton('選取文字','M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m4-7h8m-8 5h5') : null;
     const hint = el('p','admin-msg-actions-hint');
     hint.setAttribute('role','status');
     hint.hidden = true;
@@ -611,13 +614,13 @@
       hint.hidden = false;
       position();
     }
-    select.addEventListener('click',()=>enableSelection(),opts);
+    select?.addEventListener('click',()=>enableSelection(),opts);
     copy.addEventListener('click',async()=>{
       try {
-        await navigator.clipboard.writeText(body);
+        await navigator.clipboard.writeText(copyText);
         if (messageActions !== active) return;
         closeMessageActions();
-        notify('已複製訊息正文。');
+        notify(selected ? '已複製選取文字。' : '已複製訊息正文。');
       } catch (_error) {
         if (messageActions === active) enableSelection('無法直接複製。請長按文字，再用系統選單複製。');
       }
@@ -647,7 +650,7 @@
   function bindMessageActions(bubble,body,author) {
     bubble.tabIndex = 0;
     bubble.setAttribute('aria-haspopup','dialog');
-    const activate = () => openMessageActions(bubble,bubble,body,author);
+    const activate = (fromTouch = false) => openMessageActions(bubble,bubble,body,author,fromTouch);
     let timer = null, press = null, origin = null, touchUntil = 0;
     const stop = () => {
       clearTimeout(timer);
@@ -662,7 +665,7 @@
       touchUntil = Date.now()+950;
       origin = {id:e.pointerId,x:e.clientX,y:e.clientY};
       press = setTimeout(()=>bubble.classList.add('is-message-pressed'),70);
-      timer = setTimeout(()=>{stop();activate();},425);
+      timer = setTimeout(()=>{stop();activate(true);},425);
     });
     bubble.addEventListener('pointermove',e=>{
       if (origin?.id === e.pointerId && Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>10) stop();
