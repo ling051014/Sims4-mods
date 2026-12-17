@@ -14,8 +14,12 @@ test('Admin detail stays right-aligned and slides in both directions',()=>{
   assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\s*\.admin-only \.detail-layer,\.admin-only \.detail-panel\{transition:none\}/);
   assert.match(css,/\.admin-only \.detail-panel\{width:100%;max-width:100vw\}/);
   assert.match(html,/id="detail-layer" inert/);
-  assert.match(html,/admin\.css\?v=20261214-admin-refresh-motion-r1/);
-  assert.match(html,/admin\.js\?v=20261214-admin-refresh-motion-r1/);
+});
+
+test('Admin script and stylesheet use explicit cache-busting versions',()=>{
+  const html=read('admin.html');
+  assert.match(html,/<link\b[^>]*\bhref=["']admin\.css\?v=[A-Za-z0-9._-]+["'][^>]*>/);
+  assert.match(html,/<script\b[^>]*\bsrc=["']admin\.js\?v=[A-Za-z0-9._-]+["'][^>]*>/);
 });
 
 test('Drawer open, refresh without replay, and close restore list focus and scroll lock',()=>{
