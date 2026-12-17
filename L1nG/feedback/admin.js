@@ -539,13 +539,23 @@
   function openMessageActions(bubble, trigger, body, author) {
     if (!bubble.isConnected || !$('detail-layer')?.classList.contains('open')) return;
     closeMessageActions(false);
-    const original = bubble.getBoundingClientRect();
+    const visible = bubble.getBoundingClientRect();
+    const style = getComputedStyle(bubble);
+    // Read the layout box, not the temporary scale from press feedback.
+    const side = (value) => Number.parseFloat(value) || 0;
+    const width = style.boxSizing === 'border-box' ? side(style.width) : side(style.width)
+      + side(style.paddingLeft) + side(style.paddingRight) + side(style.borderLeftWidth) + side(style.borderRightWidth);
+    const height = bubble.offsetHeight;
+    const boxWidth = width || bubble.offsetWidth || visible.width;
+    const left = visible.left + (visible.width-boxWidth)/2;
+    const top = visible.top + (visible.height-height)/2;
+    const original = {left,top,right:left+boxWidth,bottom:top+height,width:boxWidth};
     const dialog = el('dialog','admin-msg-actions');
     dialog.setAttribute('aria-label','訊息操作');
-    const panel = el('div','admin-msg-actions-panel');
+    const panel = el('div','admin-msg-actions-panel '+(author === 'admin' ? 'by-admin' : 'by-player'));
     panel.tabIndex = -1;
     panel.setAttribute('autofocus','');
-    const lifted = el('div','admin-msg-actions-text ' + (author === 'admin'?'by-admin':'by-player'),body);
+    const lifted = el('div','conversation-bubble admin-msg-actions-text',body);
     const controls = el('div','admin-msg-actions-controls');
     const makeButton = (title, path) => {
       const btn = el('button','');
