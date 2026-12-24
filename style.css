@@ -512,16 +512,6 @@ body.mod-list-page {
     }
 }
 
-/* ========【卡片附加檔案】 設定 - 沿用共用摺疊面板的動畫 ======== */
-.tips .mod-note-detail summary {
-    /* 沿用卡片文字 */ font-size: inherit;
-    /* 文字間距 */ letter-spacing: inherit;
-    /* 內縮空間 */ padding: 5px 10px;
-}
-.tips .mod-note-detail .resource-detail-content {
-    /* 長檔名換行 */ overflow-wrap: anywhere;
-}
-
 /* ========【摺疊面板】 設定 - 篩選按鈕 ======== */
 .filter-panel {
     /* 寬度自適 */ width: 100%;

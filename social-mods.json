@@ -5578,7 +5578,7 @@
         {
           "tag": "details",
           "attrs": {
-            "class": "resource-detail mod-note-detail"
+            "class": "warning-accordion"
           },
           "children": [
             {
@@ -5593,12 +5593,15 @@
                     "其他附加檔案"
                   ]
                 }
-              ]
+              ],
+              "attrs": {
+                "class": "warning-toggle-btn"
+              }
             },
             {
               "tag": "div",
               "attrs": {
-                "class": "resource-detail-content"
+                "class": "warning-content"
               },
               "children": [
                 {
