@@ -844,7 +844,7 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://github.com/ChanIok/SpinningMomo/releases",
+                "href": "https://spin.infinitymomo.com/",
                 "target": "_blank"
               },
               "children": [
@@ -873,22 +873,7 @@
         }
       ],
       "notes": [
-        "遊戲攝影、錄製與圖庫工具，原為《無限暖暖》設計；其他遊戲的使用效果依擷取相容性而異。",
-        {
-          "close": "br"
-        },
-        "詳細功能與最新版本：",
-        {
-          "tag": "a",
-          "attrs": {
-            "href": "https://spin.infinitymomo.com/",
-            "target": "_blank"
-          },
-          "children": [
-            "官方網站"
-          ]
-        },
-        "。"
+        "遊戲攝影、錄製與圖庫工具，原為《無限暖暖》設計；其他遊戲的使用效果依擷取相容性而異。"
       ],
       "layout": {}
     },
