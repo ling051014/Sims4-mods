@@ -21,32 +21,6 @@ function ctrlCol(index) {
 }
 
 // ===================================================
-// ========【橫排控制】 下拉選單篩選 ========
-// ===================================================
-function ctrlRow() {
-    // 取得下拉選單元素
-    const select = document.getElementById('map-select');
-    if (!select) return;
-
-    // 取得選單當前的值
-    const filter = select.value;
-    // 取得所有標記為 .map-row 的行
-    const rows = document.querySelectorAll('.map-row');
-
-    rows.forEach(row => {
-        // 判定：若值為 all 或 符合該行 data-map 屬性
-        if (filter === 'all' || row.getAttribute('data-map') === filter) {
-            // 符合則顯示 (移除隱藏類別)
-            row.classList.remove('hide-item');
-        }
-        else {
-            // 不符則隱藏 (加入隱藏類別)
-            row.classList.add('hide-item');
-        }
-    });
-}
-
-// ===================================================
 // ========【分類控制】 切換顯示狀態 ========
 // ===================================================
 function ctrlType(typeName) {
