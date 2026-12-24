@@ -5522,15 +5522,6 @@
         {
           "tag": "br"
         },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-yellow"
-          },
-          "children": [
-            "★ "
-          ]
-        },
         "A_Core.package、A_Core.ts4script",
         {
           "tag": "br"
@@ -5547,15 +5538,6 @@
         {
           "tag": "br"
         },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-yellow"
-          },
-          "children": [
-            "★ "
-          ]
-        },
         "SchoolMods_SharedTuning_BG_NEEDED",
         {
           "tag": "br"
@@ -5563,15 +5545,6 @@
         "⤷ 基礎遊戲必要檔案",
         {
           "tag": "br"
-        },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-yellow"
-          },
-          "children": [
-            "★ "
-          ]
         },
         "SchoolMods_SharedTuning_GTW_NEEDED",
         {
@@ -5581,15 +5554,6 @@
         {
           "tag": "br"
         },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-yellow"
-          },
-          "children": [
-            "★ "
-          ]
-        },
         "SchoolMods_SharedTuning_HSY_NEEDED",
         {
           "tag": "br"
@@ -5597,15 +5561,6 @@
         "⤷ 需高中歲月",
         {
           "tag": "br"
-        },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-yellow"
-          },
-          "children": [
-            "★ "
-          ]
         },
         "SchoolMods_SharedTuning_HSY_NEEDED_AfterSchoolActivities",
         {
