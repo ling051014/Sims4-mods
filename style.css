@@ -959,10 +959,6 @@ body.mod-list-page {
     /* 內縮空間 */ padding: 0 12px 10px;
     /* 文字置中 */ text-align: center;
 }
-.home-resource-note a {
-    /* 連結顏色 */ color: #55acee;
-    /* 底線裝飾 */ text-decoration: underline;
-}
 
 /* ========【網站頁腳】 設定 - 整體容器 ======== */
 .site-footer {
@@ -1065,12 +1061,14 @@ body.mod-list-page {
     font-size:12px;
     line-height:1.7;
 }
-.footer-terms-note a {
+.footer-terms-note a,
+.home-resource-note a {
     color:inherit;
     text-decoration:underline;
     text-underline-offset:3px;
 }
-.footer-terms-note a:hover { color:#55acee; }
+.footer-terms-note a:hover,
+.home-resource-note a:hover { color:#55acee; }
 
 /* ========【網站頁腳】 設定 - 最底部資訊列 ======== */
 .footer-bottom {
