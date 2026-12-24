@@ -1,18 +1,10 @@
-// ========【年齡確認】 設定 - 同一次瀏覽共用確認狀態 ========
+// ========【年齡確認】 設定 - 僅保留本頁確認狀態 ========
 (() => {
-    const storageKey = 'l1ng-mod-age';
     let ageState = 'undecided';
     let pending = null;
 
-    try {
-        const saved = sessionStorage.getItem(storageKey);
-        if (saved === 'adult' || saved === 'minor') ageState = saved;
-    } catch (error) { /* 無法使用瀏覽器儲存時，仍保留本頁狀態。 */ }
-
     function setAge(state) {
         ageState = state;
-        try { sessionStorage.setItem(storageKey, state); }
-        catch (error) { /* 不影響本頁確認。 */ }
     }
 
     // ========【年齡確認】 設定 - 僅點擊鎖定卡片時顯示 ========
