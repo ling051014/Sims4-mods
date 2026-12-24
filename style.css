@@ -1310,8 +1310,6 @@ th.desc .sort-arrows::after {
     }
     
     .footer-bottom {
-        /* 手機改為上下排列 */ flex-direction: column;
-        /* 靠左排列 */ align-items: flex-start;
         /* 縮小項目間距 */ gap: 10px;
     }
 }
