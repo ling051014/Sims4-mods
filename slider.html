@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LING'S SIMS 4 MODS - 拉桿</title>
-    <link rel="stylesheet" href="style.css?v=20261020-svg-assets-r1">
-    <link rel="stylesheet" href="site-skeleton.css?v=20261116-full-page-skeleton-r1">
+    <link rel="stylesheet" href="style.css?v=20261225-catalog-r1">
+    <link rel="stylesheet" href="site-skeleton.css?v=20261225-catalog-r1">
 <link rel="stylesheet" href="site-user-select.css?v=20261102-user-select-r1">
 </head>
 <body class="mod-list-page">
-    <script src="site-skeleton.js?v=20261116-full-page-skeleton-r1" data-skeleton-layout="mods-list"></script>
+    <script src="site-skeleton.js?v=20261225-catalog-r1" data-skeleton-layout="mods-list" data-skeleton-auto="manual"></script>
 
     <nav class="nav-menu">
         <div class="nav-links">
@@ -25,61 +25,26 @@
 
     <main class="page-scroll">
     
-        <div class="mod-container">
+        <div class="mod-sort-bar">
+  <label for="mod-sort">排序</label>
+  <select id="mod-sort" aria-label="模組排序">
+    <option value="original">原本順序</option>
+    <option value="author-asc">作者 A–Z</option>
+    <option value="author-desc">作者 Z–A</option>
+  </select>
+</div>
+        <div class="mod-container" data-catalog-category="slider">
           
-            <div class="mod-card">
-                <div class="preview-img"><img src="preview/build/.jpg"></div>
-                <div class="content">
-                    <h2 class="mod-header">Functional garage doors<br>【功能性】車庫門</h2>
-                    <div class="author">by <a href="https://www.patreon.com/NecrodogMTSandS4S" target="_blank">NecrodogMTSandS4S</a></div>
-                    <div class="details">
-                        <div class="info-row"><strong>模組主體 ｜</strong><a href="https://www.patreon.com/posts/functional-doors-52688841" target="_blank">necrodog-garages-doors.7z</a></div>
-                        <div class="info-row"><strong>家具分類 ｜</strong>門</div>
-                        <div class="info-row"><strong>備用載點 ｜</strong>無</div>
-                        <div class="info-row"><strong>下載日期 ｜</strong>2026.05.23</div>
-                    </div>
-                    <div class="tips">
-                        進出門會開啟 (有動畫）
-                    </div>
-                </div>
-            </div>
-    
-            <div class="mod-card">
-                <div class="preview-img"><img src="preview/build/atv-scooter-segway-wheel-chair-prox-x-hover.jpg"></div>
-                <div class="content">
-                    <h2 class="mod-header">【功能性】各種交通工具</h2>
-                    <div class="author">by <a href="https://www.patreon.com/NecrodogMTSandS4S" target="_blank">NecrodogMTSandS4S</a></div>
-                    <div class="details">
-                        <div class="info-row"><strong>模組主體 ｜</strong><a href="https://www.patreon.com/posts/atv-scooter-prof-88728509" target="_blank">necrodog-BG-animated-atv-scooter-segway-wheel-chair-prox-x-hover.7z</a></div>
-                        <div class="info-row"><strong>家具分類 ｜</strong>室外</div>
-                        <div class="info-row"><strong>備用載點 ｜</strong>無</div>
-                        <div class="info-row"><strong>下載日期 ｜</strong>2026.05.23</div>
-                    </div>
-                    <div class="tips">
-                        壓縮檔中包含摩托車、輪椅、平衡車、越野車
-                    </div>
-                </div>
-            </div>
-    
-            <div class="mod-card">
-                <div class="preview-img"><img src="preview/build/MMmaleUrinal.jpg"></div>
-                <div class="content">
-                    <h2 class="mod-header">【功能性】男性立式馬桶</h2>
-                    <div class="author">by <a href="https://www.patreon.com/c/menaceman44/home" target="_blank">Menaceman44</a></div>
-                    <div class="details">
-                        <div class="info-row"><strong>模組主體 ｜</strong><a href="https://modthesims.info/d/581702/male-urinal.html" target="_blank">MMmaleUrinal.zip</a></div>
-                        <div class="info-row"><strong>家具分類 ｜</strong>馬桶</div>
-                        <div class="info-row"><strong>備用載點 ｜</strong>無</div>
-                        <div class="info-row"><strong>下載日期 ｜</strong>2025.11.13</div>
-                    </div>
-                </div>
-            </div>
+            
     
         </div>
 
     </main>
     
-    <script src="script.js?v=20261011-unified-controls-r1"></script>
+    <script src="script.js?v=20261225-catalog-r1"></script>
             
+    <script src="mod-sort.js?v=20261225-catalog-r1"></script>
+    <script src="L1nG/feedback/select-ui.js?v=20261225-catalog-r1"></script>
+    <script src="mod-catalog.js?v=20261225-catalog-r1"></script>
 </body>
 </html>

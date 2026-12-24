@@ -155,6 +155,9 @@
     const templates = {
         "mods-home": () =>
             '<div class="mods-home-head">' + block("title") + block("l1ng-sk-line meta") + '</div>' +
+            '<div class="mods-home-switch"><div class="mods-home-switch-track">' +
+                block("mods-home-switch-selection") + block("mods-home-switch-label") +
+                block("mods-home-switch-label") + '</div></div>' +
             '<div class="mods-category-grid">' + repeat(12, () =>
                 '<div class="mods-category-tile">' + block("l1ng-sk-line") + block("l1ng-sk-line sm") + '</div>'
             ) + '</div><div class="mods-home-panels">' +
@@ -162,7 +165,7 @@
 
         "mods-list": () =>
             '<div class="mods-list-toolbar">' + block("l1ng-sk-line crumb") + block("l1ng-sk-pill search") + '</div>' +
-            '<div class="sk-mods-scroll"><div class="mods-card-grid">' + repeat(12, card) + '</div></div>',
+            '<div class="sk-mods-scroll"><div class="mods-sort-placeholder">' + block("mods-sort-label") + block("mods-sort-select") + '</div><div class="mods-card-grid">' + repeat(12, card) + '</div></div>',
 
         "mods-table": () =>
             '<div class="mods-list-toolbar">' + block("l1ng-sk-line crumb") + block("l1ng-sk-pill search") + '</div>' +
@@ -348,7 +351,83 @@
         else setTimeout(remove, 260); // 被取消的轉場也必須完成退場
     }
 
-    window.L1nGSkeleton = Object.assign(window.L1nGSkeleton || {}, { ready, homeUpdates });
+    function dlcTableSkeleton(count) {
+        const option = () => '<span class="l1ng-dlc-sk-option"><span class="l1ng-dlc-sk-check"></span>' +
+            '<span class="l1ng-sk-block l1ng-dlc-sk-option-label"></span></span>';
+        const filter = length => '<div class="l1ng-dlc-sk-filter">' +
+            '<span class="l1ng-sk-block l1ng-dlc-sk-filter-name"></span>' +
+            repeat(length, option) + '</div>';
+        const row = header => '<div class="l1ng-dlc-sk-row' + (header ? ' is-header' : '') + '">' +
+            repeat(8, column => '<span class="l1ng-dlc-sk-cell"><span class="l1ng-sk-block ' +
+                (column === 2 ? 'l1ng-dlc-sk-icon' : 'l1ng-dlc-sk-cell-line') + '"></span></span>') +
+            '</div>';
+        return '<div class="l1ng-dlc-sk-filters">' + filter(5) + filter(8) + '</div>' +
+            '<div class="l1ng-dlc-sk-viewport"><div class="l1ng-dlc-sk-table">' +
+            row(true) + repeat(Math.min(8, Math.max(4, count)), () => row(false)) +
+            '</div></div>';
+    }
+
+    // 全站內容區的共用載入狀態，延用頁面骨架動畫。
+    function startLoading(target, variant = "table", count = 4) {
+        if (!target) return null;
+        const loading = document.createElement("div");
+        loading.className = "l1ng-content-skeleton l1ng-content-skeleton-" + variant;
+        loading.setAttribute("role", "status");
+        loading.setAttribute("aria-label", "內容載入中");
+        const block = (type = "line") => '<span class="l1ng-sk-block l1ng-content-' + type + '"></span>';
+        loading.innerHTML = variant === "dlc-table" ? dlcTableSkeleton(count) : Array.from({ length: Math.min(8, Math.max(1, count)) }, () =>
+            variant === "cards"
+                ? '<div class="l1ng-content-card">' + block("media") +
+                    '<div class="l1ng-content-card-body">' +
+                    block("badge") + block() + block("line short") + block() +
+                    block("line short") + block("action") + '</div></div>'
+                : variant === "keywords"
+                    ? '<div class="l1ng-content-keyword">' + block("pill") + block() + block() + '</div>'
+                    : '<div class="l1ng-content-row">' + block("line short") + block() + block() + '</div>'
+        ).join("");
+        target.replaceChildren(loading);
+        target.setAttribute("aria-busy", "true");
+        target.dataset.loadState = "loading";
+        const finish = (state, content) => {
+            if (target.firstChild !== loading) return;
+            target.removeAttribute("aria-busy");
+            target.dataset.loadState = state;
+            if (state === "ready") {
+                if (typeof content === "string") target.innerHTML = content;
+                else if (content instanceof Node) target.replaceChildren(content);
+                else target.replaceChildren();
+            } else {
+                const p = document.createElement("p");
+                p.className = "l1ng-content-state-message";
+                p.setAttribute("role", state === "error" ? "alert" : "status");
+                p.textContent = content;
+                target.replaceChildren(p);
+            }
+        };
+        return {
+            ready: content => finish("ready", content),
+            empty: text => finish("empty", text || "目前沒有資料"),
+            fail: text => finish("error", text || "目前無法載入資料，請稍後再試")
+        };
+    }
+    async function loadHtml(target, url, options = {}) {
+        const state = startLoading(target, options.variant || "table", options.count || 4);
+        if (!state) return false;
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const html = await response.text();
+            if (!html.trim()) { state.empty(options.emptyMessage); return false; }
+            state.ready(html);
+            if (options.onReady) options.onReady(target);
+            return true;
+        } catch (error) {
+            console.error("內容載入失敗", url, error);
+            state.fail(options.errorMessage);
+            return false;
+        }
+    }
+    window.L1nGSkeleton = Object.assign(window.L1nGSkeleton || {}, { ready, homeUpdates, start: startLoading, loadHtml });
 
     if (autoReady) {
         const scheduleReady = () =>

@@ -267,7 +267,7 @@
     width:min(1200px,calc(100% - 40px));
     margin:50px auto;
     display:grid;
-    grid-template-columns:repeat(3,360px);
+    grid-template-columns:repeat(3,minmax(0,360px));
     justify-content:center;
     gap:30px;
 }
@@ -551,3 +551,86 @@
     .l1ng-site-skeleton { transition:none; }
     .l1ng-sk-block { animation:none; background:var(--sk-block); }
 }
+
+
+/* 模組整理共用卡片骨架與檢視切換 */
+.layout-mods-home .mods-home-switch {
+    display:flex; justify-content:center; align-items:center; width:100%;
+    margin:20px auto 2px;
+}
+.layout-mods-home .mods-home-switch-track {
+    width:228px; height:42px; padding:4px; box-sizing:border-box; border:1px solid var(--sk-line);
+    border-radius:24px; background:var(--sk-surface); display:grid; grid-template-columns:1fr 1fr;
+    align-items:center; gap:4px; position:relative;
+}
+.layout-mods-home .mods-home-switch-selection {
+    position:absolute; top:4px; bottom:4px; left:4px; width:calc((100% - 12px) / 2);
+    border-radius:20px; border:1px solid var(--sk-line); background:var(--sk-bg);
+}
+.layout-mods-home .mods-home-switch-label {
+    position:relative; z-index:1; height:11px; width:64px; margin:auto; border-radius:4px;
+}
+.layout-mods-list .mods-sort-placeholder {
+    width:min(1200px,100%);
+    height:34px;
+    margin:18px auto -30px;
+    padding:0 20px;
+    box-sizing:border-box;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:10px;
+}
+.layout-mods-list .mods-sort-label { width:27px; height:11px; border-radius:3px; }
+.layout-mods-list .mods-sort-select { width:180px; height:33px; border-radius:7px; }
+@media (max-width:630px) {
+    .layout-mods-list .mods-sort-placeholder { margin:10px auto -22px; padding:0 12px; }
+    .layout-mods-list .mods-card-grid .l1ng-sk-card-media { height:140px; }
+}
+
+/* DLC 專用骨架：結構與實際的篩選區、八欄表格一致。 */
+.l1ng-content-skeleton-dlc-table { display:block; padding:0; }
+.l1ng-dlc-sk-filters { display:grid; gap:13px; padding:0 0 4px; }
+.l1ng-dlc-sk-filter { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px 15px; min-height:24px; }
+.l1ng-dlc-sk-filter-name { width:38px; height:12px; flex:none; }
+.l1ng-dlc-sk-option { display:inline-flex; align-items:center; gap:6px; min-height:23px; }
+.l1ng-dlc-sk-check { width:15px; height:15px; flex:none; border:1px solid #e0e5ea; border-radius:3px; background:#edf0f3; }
+.l1ng-dlc-sk-option-label { width:65px; height:11px; }
+.l1ng-dlc-sk-option:nth-child(2n) .l1ng-dlc-sk-option-label { width:52px; }
+.l1ng-dlc-sk-viewport { width:100%; overflow-x:auto; margin-top:15px; }
+.l1ng-dlc-sk-table { min-width:900px; width:100%; }
+.l1ng-dlc-sk-row { display:grid; grid-template-columns:103px 67px 65px 132px 125px 156px 120px minmax(132px,1fr); min-height:45px; border-bottom:1px solid #f0f0f0; align-items:center; }
+.l1ng-dlc-sk-row.is-header { min-height:39px; }
+.l1ng-dlc-sk-cell { display:flex; align-items:center; justify-content:center; min-width:0; padding:0 12px; }
+.l1ng-dlc-sk-cell-line { height:12px; width:100%; max-width:90px; }
+.l1ng-dlc-sk-row.is-header .l1ng-dlc-sk-cell-line { height:10px; }
+.l1ng-dlc-sk-icon { height:24px; width:24px; border-radius:50%; flex:none; }
+@media(max-width:600px) and (orientation:portrait), (max-width:900px) and (orientation:landscape) {
+  .l1ng-dlc-sk-row { min-height:41px; }
+  .l1ng-dlc-sk-icon { width:20px; height:20px; }
+  .l1ng-dlc-sk-cell { padding:0 10px; }
+}
+
+/* ========【內容載入骨架】與初始頁面骨架共用動畫 ======== */
+.l1ng-content-skeleton { display:grid; width:100%; box-sizing:border-box; gap:10px; padding:12px 0; --sk-block:#ececec; --sk-shine:#f8f8f8; }
+.l1ng-content-skeleton .l1ng-sk-block { border-radius:4px; }
+.l1ng-content-row { display:grid; grid-template-columns:22% 1fr 1fr; gap:10px; min-height:35px; align-items:center; }
+.l1ng-content-line { height:13px; }
+.l1ng-content-line.short { width:72%; }
+.l1ng-content-skeleton-cards { max-width:1200px; margin:0 auto; grid-template-columns:repeat(3,minmax(0,360px)); justify-content:center; gap:30px; }
+.l1ng-content-card { min-width:0; overflow:hidden; background:#fff; border:1px solid #f0f0f0; border-radius:12px; }
+.l1ng-content-media { display:block; height:210px; border-radius:0; }
+.l1ng-content-card-body { display:grid; gap:12px; padding:20px; align-content:start; }
+.l1ng-content-badge { height:14px; width:32%; border-radius:10px; }
+.l1ng-content-action { height:32px; width:40%; border-radius:7px; }
+.l1ng-content-keyword { display:grid; grid-template-columns:100px 1fr 1fr; gap:15px; padding:10px; min-height:36px; align-items:center; }
+.l1ng-content-pill { height:28px; border-radius:18px; }
+.l1ng-content-state-message { padding:12px 20px; margin:16px auto; text-align:center; color:#777; font-size:13px; }
+@media (max-width:960px) { .l1ng-content-skeleton-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:630px) {
+  .l1ng-content-skeleton-cards { grid-template-columns:minmax(0,360px); justify-content:center; gap:20px; }
+  .l1ng-content-skeleton-cards .l1ng-content-media { height:140px; }
+  .l1ng-content-row { gap:6px; }
+  .l1ng-content-keyword { grid-template-columns:70px 1fr; }
+}
+

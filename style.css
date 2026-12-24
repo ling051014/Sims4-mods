@@ -1550,3 +1550,223 @@ html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scro
     background:#edf7ff;
     color:#438dc2;
 }
+
+/* ========【模組排序】 既有分類頁上的原生排序選單 ======== */
+.mod-sort-bar {
+    max-width: 1200px;
+    margin: 18px auto -30px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #888;
+    box-sizing: border-box;
+}
+/* 模組排序共用既有 select-ui 下拉互動，沿用本站顏色和尺寸 */
+.mod-sort-bar select:not(.l1ng-select-native) {
+    font:inherit;
+    color:#555;
+    background:#fff;
+    border:1px solid #e8e8e8;
+    border-radius:8px;
+    padding:8px 28px 8px 12px;
+    max-width:100%;
+    cursor:pointer;
+}
+.mod-sort-bar select:focus-visible {
+    outline:2px solid #55acee;
+    outline-offset:2px;
+}
+.l1ng-select-native {
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    overflow:hidden;
+    padding:0;
+    clip-path:inset(50%);
+    pointer-events:none;
+}
+.mod-sort-bar .l1ng-select { display:inline-block; position:relative; min-width:180px; width:auto; }
+.mod-sort-bar .l1ng-select-trigger {
+    appearance:none;
+    -webkit-appearance:none;
+    box-sizing:border-box;
+    width:100%;
+    min-height:34px;
+    position:relative;
+    padding:8px 31px 8px 12px;
+    border:1px solid #e8e8e8;
+    border-radius:8px;
+    background:#fff;
+    color:#555;
+    font:inherit;
+    font-size:12px;
+    text-align:left;
+    white-space:nowrap;
+    cursor:pointer;
+}
+.mod-sort-bar .l1ng-select-trigger::after {
+    content:"";
+    position:absolute;
+    right:13px;
+    top:calc(50% - 5px);
+    width:7px;
+    height:7px;
+    border-right:1.7px solid #888;
+    border-bottom:1.7px solid #888;
+    transform:rotate(45deg);
+    transition:transform .2s ease;
+}
+.mod-sort-bar .l1ng-select-trigger[aria-expanded="true"]::after { transform:rotate(225deg); }
+.mod-sort-bar .l1ng-select-trigger:hover { border-color:#b9d8ec; }
+.mod-sort-bar .l1ng-select-trigger:focus-visible,
+.mod-sort-bar .l1ng-select-trigger[aria-expanded="true"] {
+    outline:2px solid #d8ebf8;
+    outline-offset:1px;
+    border-color:#55acee;
+}
+.l1ng-select-panel {
+    position:fixed;
+    z-index:20000;
+    box-sizing:border-box;
+    padding:5px;
+    border:1px solid #e8e8e8;
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 12px 32px rgba(0,0,0,.1);
+    overflow:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+}
+.l1ng-select-panel[hidden] { display:none; }
+.l1ng-select-item {
+    appearance:none;
+    -webkit-appearance:none;
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    min-height:36px;
+    padding:8px 10px;
+    border:0;
+    border-radius:6px;
+    background:transparent;
+    color:#555;
+    font:inherit;
+    font-size:12px;
+    text-align:left;
+    cursor:pointer;
+}
+.l1ng-select-item:hover,
+.l1ng-select-item:focus-visible { background:#f3f8fc; outline:none; }
+.l1ng-select-item.selected { color:#328cc4; background:#eaf5fc; font-weight:650; }
+@media (max-width: 600px) {
+    .mod-sort-bar { margin: 10px auto -22px; padding: 0 12px; }
+}
+
+/* ========【首頁模組檢視】分類及全模組切換 ======== */
+.home-mod-view-switch { position:relative; display:flex; justify-content:center; gap:4px; width:fit-content; margin:20px auto 2px; padding:4px; border:1px solid #e7e7e7; border-radius:24px; background:#f2f2f2; }
+.home-mod-view-switch::before { content:""; position:absolute; top:4px; bottom:4px; left:0; width:var(--view-slider-width,0px); transform:translateX(var(--view-slider-x,4px)); border-radius:20px; background:#fff; box-shadow:0 1px 5px rgba(0,0,0,.08); pointer-events:none; transition:transform .32s cubic-bezier(.22,.76,.25,1),width .32s cubic-bezier(.22,.76,.25,1); }
+.home-mod-view-button { position:relative; z-index:1; padding:9px 20px; border:0; border-radius:20px; color:#777; background:transparent; font-size:12px; letter-spacing:1px; cursor:pointer; transition:color .18s ease; }
+.home-mod-view-button[aria-pressed="true"] { color:#383838; }
+.home-mod-view-button:focus-visible,
+.home-mod-catalog button:focus-visible {
+    outline: 2px solid #557f9a;
+    outline-offset: 2px;
+}
+.category-grid[hidden], .home-mod-catalog[hidden] { display: none; }
+.home-mod-catalog { width: 100%; }
+.home-mod-catalog-tools {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.home-mod-catalog-tools .search-box { width: min(320px,100%); }
+.home-mod-catalog-tools .mod-sort-bar {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+}
+.home-mod-catalog-meta {
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 10px auto -28px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    font-size: 12px;
+}
+.home-mod-catalog-meta p { margin: 0; }
+.home-mod-catalog-meta button {
+    border: 0;
+    background: none;
+    padding: 6px 0;
+    font-size: 12px;
+    color: #597b90;
+    cursor: pointer;
+}
+.home-mod-catalog-meta button[hidden] { display: none; }
+.home-mod-catalog .mod-card[hidden] { display: none; }
+.home-mod-catalog .mod-category-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: auto;
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 20px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 1px;
+    color: #fff;
+    background: var(--mod-category-color);
+    cursor: pointer;
+}
+.home-mod-catalog .mod-category-label[aria-pressed="true"] {
+    outline: 2px solid var(--mod-category-color);
+    outline-offset: 2px;
+}
+.home-mod-catalog .mod-card[data-category="PREP"] { --mod-category-color: #426f74; }
+.home-mod-catalog .mod-card[data-category="CHEAT"] { --mod-category-color: #716c87; }
+.home-mod-catalog .mod-card[data-category="UI"] { --mod-category-color: #4f7592; }
+.home-mod-catalog .mod-card[data-category="WORLD"] { --mod-category-color: #59775d; }
+.home-mod-catalog .mod-card[data-category="DEFAULT"] { --mod-category-color: #86667e; }
+.home-mod-catalog .mod-card[data-category="NSFW"] { --mod-category-color: #925b67; }
+.home-mod-catalog .mod-card[data-category="SOCIAL"] { --mod-category-color: #685c91; }
+.home-mod-catalog .mod-card[data-category="BUILDBUY"] { --mod-category-color: #907443; }
+.home-mod-catalog .mod-card[data-category="CAS"] { --mod-category-color: #527f8a; }
+.home-mod-catalog .mod-card[data-category="SLIDER"] { --mod-category-color: #4d8178; }
+.home-mod-catalog .mod-card[data-category="POSE"] { --mod-category-color: #8a665b; }
+.home-mod-catalog .mod-card[data-category="OTHER"] { --mod-category-color: #647077; }
+.home-mod-age-dialog { box-sizing:border-box; width:min(540px,calc(100vw - 32px)); max-width:min(540px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:0; border:0; border-radius:15px; background:#fff; box-shadow:0 16px 44px rgba(0,0,0,.18); overflow-y:auto; }
+.home-mod-age-dialog::backdrop { background:rgba(0,0,0,.25); backdrop-filter:blur(4px); }
+.home-mod-age-dialog .age-modal { box-sizing:border-box; width:100%; max-width:none; height:auto; padding:38px 42px; box-shadow:none; }
+.home-mod-age-dialog .age-modal h2 { font-size:20px; margin-bottom:16px; }
+.home-mod-age-dialog .age-modal p { font-size:13px; line-height:1.75; margin-bottom:24px; }
+.home-mod-age-dialog .age-btns { gap:12px; }
+.home-mod-age-dialog .age-btns button { padding:12px; font-size:13px; }
+@media (max-width:600px) { .home-mod-age-dialog .age-modal { padding:28px 22px; } .home-mod-age-dialog .age-btns { flex-direction:column; } }
+@media (prefers-reduced-motion:reduce) { .home-mod-view-switch::before,.home-mod-view-button { transition:none; } }
+@media (max-width: 600px) {
+    .home-mod-view-switch { margin-top: 16px; }
+    .home-mod-view-button { padding: 9px 15px; letter-spacing: .5px; }
+    .home-mod-catalog-tools { padding: 0 12px; gap: 10px; }
+    .home-mod-catalog-tools .search-box { flex: 1 1 100%; }
+    .home-mod-catalog-tools .mod-sort-bar { margin-left: auto; }
+    .home-mod-catalog-meta { padding: 0 12px; margin-bottom: -26px; }
+}
