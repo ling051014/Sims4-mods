@@ -5469,18 +5469,58 @@
         }
       ],
       "notes": [
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載ADI 共享實用程式、通用選單"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        模組主體壓縮檔已包含通用選單及共用調整檔案在內",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
         {
           "tag": "span",
           "attrs": {
             "class": "text-orange"
           },
           "children": [
-            "擇一版本下載"
+            "A_Core.package 和 .ts4script ➜ 必裝核心檔案"
           ]
         },
         {
           "tag": "br"
         },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "2 種版本請擇一下載"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
         {
           "tag": "span",
           "attrs": {
@@ -5494,87 +5534,23 @@
         {
           "tag": "br"
         },
-        "⤷ EA 原版（無指定制服）",
+        "\n                        ⤷ EA 原版（無指定制服）",
         {
           "tag": "br"
         },
-        "SE_ChooseSnowyEscapeUniforms",
+        "\n                        SE_ChooseSnowyEscapeUniforms",
         {
           "tag": "br"
         },
-        "⤷ 雪國勝地制服版",
+        "\n                        ⤷ 雪國勝地制服版",
         {
           "tag": "br"
         },
-        "",
+        "\n                        ",
         {
           "tag": "br"
         },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-red"
-          },
-          "children": [
-            "必要檔案"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "A_Core.package、A_Core.ts4script",
-        {
-          "tag": "br"
-        },
-        "⤷ 模組核心",
-        {
-          "tag": "br"
-        },
-        "共用調整檔案及通用選單",
-        {
-          "tag": "br"
-        },
-        "⤷ 如其他 adeepindigo 模組已包含相同檔案，只需保留一份",
-        {
-          "tag": "br"
-        },
-        "SchoolMods_SharedTuning_BG_NEEDED",
-        {
-          "tag": "br"
-        },
-        "⤷ 基礎遊戲必要檔案",
-        {
-          "tag": "br"
-        },
-        "SchoolMods_SharedTuning_GTW_NEEDED",
-        {
-          "tag": "br"
-        },
-        "⤷ 需來去上班（已使用私人診所時不重複安裝）",
-        {
-          "tag": "br"
-        },
-        "SchoolMods_SharedTuning_HSY_NEEDED",
-        {
-          "tag": "br"
-        },
-        "⤷ 需高中歲月",
-        {
-          "tag": "br"
-        },
-        "SchoolMods_SharedTuning_HSY_NEEDED_AfterSchoolActivities",
-        {
-          "tag": "br"
-        },
-        "⤷ 需高中歲月（已使用 Dynamic Teen Life 對應活動檔時不重複安裝）",
-        {
-          "tag": "br"
-        },
-        "ADI 共享實用程式",
-        {
-          "tag": "br"
-        },
-        "",
+        "\n                        ",
         {
           "tag": "details",
           "attrs": {
@@ -5858,7 +5834,21 @@
               ]
             }
           ]
-        }
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "★ "
+          ]
+        },
+        "為目前已下載檔案\n                    "
       ],
       "layout": {}
     },
