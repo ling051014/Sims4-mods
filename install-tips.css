@@ -1,0 +1,225 @@
+/* ========【首頁安裝便利貼】 固定在右側，滑出時不影響網頁排版 ======== */
+.install-note {
+    /* 收合後的入口寬度 */ --note-tab-width: 42px;
+    /* 定位方式 */ position: fixed;
+    /* 固定於畫面右側 */ inset: auto 0 50% auto;
+    /* 排列方式 */ display: flex;
+    /* 項目對齊 */ align-items: center;
+    /* 寬度 */ width: min(410px, calc(100vw - 12px));
+    /* 滑出位移 */ transform: translate(calc(100% - var(--note-tab-width)), 50%);
+    /* 滑動動畫 */ transition: transform 320ms cubic-bezier(.22,.75,.25,1);
+    /* 顯示層級 */ z-index: 100;
+    /* 獨立堆疊 */ isolation: isolate;
+}
+.install-note[data-open="true"] {
+    /* 滑出位移 */ transform: translate(0, 50%);
+}
+.install-note-tab {
+    /* 彈性空間 */ flex: 0 0 var(--note-tab-width);
+    /* 寬度 */ width: var(--note-tab-width);
+    /* 排列方式 */ display: flex;
+    /* 排列方向 */ flex-direction: column;
+    /* 項目對齊 */ align-items: center;
+    /* 內容置中 */ justify-content: center;
+    /* 項目間距 */ gap: 10px;
+    /* 最小高度 */ min-height: 134px;
+    /* 內縮空間 */ padding: 12px 5px;
+    /* 包含邊框計算 */ box-sizing: border-box;
+    /* 文字顏色 */ color: #775d36;
+    /* 便條紙背景 */ background: #f7eab8;
+    /* 邊框 */ border: 1px solid #ddcd9b;
+    /* 移除右邊框 */ border-right: 0;
+    /* 圓角弧度 */ border-radius: 7px 0 0 7px;
+    /* 沿用全站字體 */ font: inherit;
+    /* 文字大小 */ font-size: 12px;
+    /* 字距 */ letter-spacing: 2px;
+    /* 紙張陰影 */ box-shadow: -3px 3px 9px #5a482114;
+}
+.install-note-tab svg {
+    /* 寬度 */ width: 19px;
+    /* 高度 */ height: 19px;
+}
+.install-note-tab span {
+    /* 直式文字 */ writing-mode: vertical-rl;
+}
+.install-note-tab:focus-visible,
+.install-note-close:focus-visible {
+    /* 鍵盤焦點框 */ outline: 2px solid #94723d;
+    /* 焦點框內縮 */ outline-offset: -3px;
+}
+.install-note-paper {
+    /* 定位方式 */ position: relative;
+    /* 彈性空間 */ flex: 1;
+    /* 最小寬度 */ min-width: 0;
+    /* 紙張陰影 */ filter: drop-shadow(-5px 8px 10px #55451b1c);
+    /* 顯示狀態 */ visibility: hidden;
+    /* 滑動動畫 */ transition: visibility 0s 320ms;
+}
+.install-note[data-open="true"] .install-note-paper {
+    /* 顯示狀態 */ visibility: visible;
+    /* 顯示延遲 */ transition-delay: 0s;
+}
+
+/* ========【首頁安裝便利貼】 設定 - 紙張實際輪廓與摺角 ======== */
+.install-note-sheet {
+    /* 定位方式 */ position: relative;
+    /* 便條紙背景 */ background: linear-gradient(150deg, #fff7d7 0%, #fff1be 100%);
+    /* 文字顏色 */ color: #5e5038;
+    /* 紙張描邊 */ box-shadow: inset 0 0 0 1px #e6d7a6;
+    /* 圓角弧度 */ border-radius: 10px;
+    /* 移除摺角外側的紙張與邊框 */ clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%);
+    /* 圓弧相接的折角輪廓 */ clip-path: shape(from 0 0, line to 100% 0, line to 100% calc(100% - 34px),
+        curve to calc(100% - 3px) calc(100% - 27px) with 100% calc(100% - 30px),
+        line to calc(100% - 27px) calc(100% - 3px),
+        curve to calc(100% - 34px) 100% with calc(100% - 30px) 100%, line to 0 100%, close);
+}
+
+/* ========【首頁安裝便利貼】 設定 - 內容自然高度，僅空間不足時捲動 ======== */
+.install-note-body {
+    /* 包含邊框計算 */ box-sizing: border-box;
+    /* 保留上下安全距離 */ max-height: calc(100dvh - 48px);
+    /* 內縮空間 */ padding: 25px 25px 34px;
+    /* 水平不捲動 */ overflow-x: hidden;
+    /* 僅實際溢出時捲動 */ overflow-y: auto;
+    /* 限制捲動範圍 */ overscroll-behavior: contain;
+    /* 捲軸寬度 */ scrollbar-width: thin;
+    /* 捲軸顏色 */ scrollbar-color: #d4bd7d transparent;
+}
+
+.install-note-heading {
+    /* 排列方式 */ display: flex;
+    /* 項目對齊 */ align-items: flex-start;
+    /* 內容置中 */ justify-content: space-between;
+    /* 項目間距 */ gap: 12px;
+    /* 底部分隔線 */ border-bottom: 1px solid #e4d39e;
+    /* 下方內縮 */ padding-bottom: 13px;
+}
+.install-note-kicker {
+    /* 文字大小 */ font-size: 10px;
+    /* 字距 */ letter-spacing: 2px;
+    /* 文字顏色 */ color: #947746;
+}
+.install-note-heading h2 {
+    /* 外距 */ margin: 5px 0 0;
+    /* 文字大小 */ font-size: 19px;
+    /* 字體粗細 */ font-weight: 600;
+    /* 字距 */ letter-spacing: 1px;
+}
+.install-note-close {
+    /* 寬度 */ width: 32px;
+    /* 高度 */ height: 32px;
+    /* 彈性空間 */ flex: 0 0 32px;
+    /* 排列方式 */ display: grid;
+    /* 水平垂直置中 */ place-items: center;
+    /* 便條紙背景 */ background: transparent;
+    /* 文字顏色 */ color: #80663e;
+    /* 邊框 */ border: 0;
+    /* 圓角弧度 */ border-radius: 5px;
+}
+.install-note-close:hover {
+    /* 便條紙背景 */ background: #e8d69b;
+}
+.install-note-close svg {
+    /* 寬度 */ width: 18px;
+    /* 高度 */ height: 18px;
+}
+
+/* ========【安裝便利貼】 設定 - 桌面釘選、觸控收合 ======== */
+.install-note-pin {
+    /* 手機不顯示圖釘 */ display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .install-note-close {
+        /* 滑鼠模式移除叉叉 */ display: none;
+    }
+    .install-note-pin {
+        /* 圖釘空間 */ display: grid;
+        /* 寬度 */ width: 32px;
+        /* 高度 */ height: 32px;
+        /* 彈性空間 */ flex: 0 0 32px;
+        /* 內容置中 */ place-items: center;
+        /* 圖釘顏色 */ color: #b86b62;
+        /* 未釘選位置 */ transform: translate(5px, -14px) rotate(-12deg) scale(1.15);
+        /* 未釘選透明度 */ opacity: 0;
+        /* 釘尖為動畫中心 */ transform-origin: 50% 85%;
+        /* 釘上及拔掉的連續動畫 */ transition: transform 320ms cubic-bezier(.25,.8,.25,1), opacity 320ms ease;
+        /* 只供狀態顯示 */ pointer-events: none;
+    }
+    .install-note-pin svg {
+        /* 寬度 */ width: 24px;
+        /* 高度 */ height: 24px;
+        /* 釘子陰影 */ filter: drop-shadow(1px 2px 2px #72583b33);
+    }
+    .install-note[data-pinned="true"] .install-note-pin {
+        /* 圖釘釘入位置 */ transform: translate(0, 0) rotate(0) scale(1);
+        /* 顯示釘選狀態 */ opacity: 1;
+    }
+    .install-note[data-pinned="true"] .install-note-tab {
+        /* 選定底色 */ background: #f1dfa1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .install-note-pin {
+        /* 尊重減少動畫設定 */ transition: none;
+    }
+}
+.install-note-paper ol {
+    /* 隱藏列表符號 */ list-style: none;
+    /* 初始化計數 */ counter-reset: note-step;
+    /* 外距 */ margin: 4px 0 0;
+    /* 內縮空間 */ padding: 0;
+}
+.install-note-paper li {
+    /* 定位方式 */ position: relative;
+    /* 計數遞增 */ counter-increment: note-step;
+    /* 內縮空間 */ padding: 12px 0 12px 31px;
+    /* 底部分隔線 */ border-bottom: 1px solid #e6d7a6;
+    /* 文字行高 */ line-height: 1.65;
+    /* 文字大小 */ font-size: 12px;
+}
+.install-note-paper li:last-child {
+    /* 底部分隔線 */ border-bottom: 0;
+}
+.install-note-paper li::before {
+    /* 偽元素內容 */ content: counter(note-step, decimal-leading-zero);
+    /* 定位方式 */ position: absolute;
+    /* 靠左距離 */ left: 0;
+    /* 上方距離 */ top: 12px;
+    /* 文字大小 */ font-size: 12px;
+    /* 文字顏色 */ color: #9b7d44;
+    /* 字距 */ letter-spacing: 1px;
+}
+.install-note-paper li strong {
+    /* 排列方式 */ display: block;
+    /* 文字大小 */ font-size: 13px;
+    /* 下方留白 */ margin-bottom: 3px;
+}
+.install-note-paper code {
+    /* 文字大小 */ font-size: 11px;
+    /* 長指令自動換行 */ overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+    .install-note {
+        /* 收合後的入口寬度 */ --note-tab-width: 38px;
+        /* 寬度 */ width: min(390px, calc(100vw - 8px));
+    }
+    .install-note-body {
+        /* 內縮空間 */ padding: 20px 18px 33px;
+        /* 保留上下安全距離 */ max-height: calc(100dvh - 48px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .install-note, .install-note-paper {
+        /* 滑動動畫 */ transition: none;
+    }
+}
+
+/* ========【首頁安裝便利貼】 設定 - 圓滑紙張折角 ======== */
+.install-note-fold {
+    /* 定位方式 */ position: absolute;
+    /* 右側距離 */ right: 0;
+    /* 底側距離 */ bottom: 0;
+    /* 折角寬度 */ width: 34px;
+    /* 折角高度 */ height: 34px;
+    /* 不接收滑鼠事件 */ pointer-events: none;
+}

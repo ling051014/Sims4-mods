@@ -17,8 +17,13 @@ function initInstallTips() {
         paper.setAttribute('aria-hidden', String(!state));
         paper.inert = !state;
     };
+    const setPinned = (state) => {
+        pinned = state;
+        note.dataset.pinned = String(state);
+        tab.setAttribute('aria-pressed', String(state));
+    };
     const dismiss = (restoreFocus = false) => {
-        pinned = false;
+        setPinned(false);
         if (restoreFocus) tab.focus();
         setOpen(false);
     };
@@ -33,7 +38,7 @@ function initInstallTips() {
     // ========【便利貼】 設定 - 點擊固定與收合 ========
     tab.addEventListener('click', () => {
         if (pinned) dismiss();
-        else { pinned = true; setOpen(true); }
+        else { setOpen(true); setPinned(true); }
     });
     close.addEventListener('click', () => dismiss(true));
     note.addEventListener('focusout', event => {
@@ -46,8 +51,10 @@ function initInstallTips() {
         }
     });
     document.addEventListener('pointerdown', event => {
-        if (opened && !note.contains(event.target)) dismiss();
+        // 桌面釘選後不因點擊其他區域而收合，觸控操作維持原本方式。
+        if (opened && !note.contains(event.target) && (!pinned || !canHover.matches)) dismiss();
     });
+    setPinned(false);
     setOpen(false);
 }
 
@@ -56,7 +63,7 @@ function loadInstallTips() {
     const container = document.getElementById('install-tips-placeholder');
     if (!container || container.dataset.loaded === 'true') return;
 
-    fetch('install-tips.html?v=20261225-catalog-r2', { cache: 'no-cache' })
+    fetch('install-tips.html?v=20261225-catalog-r5', { cache: 'no-cache' })
         .then(response => {
             if (!response.ok) throw new Error('安裝小貼士載入失敗');
             return response.text();

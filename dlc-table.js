@@ -141,6 +141,7 @@ function initTable() {
     });
 
     initDLCDateMenu();
+    initializeTableCopy(table);
     console.log("✔ DLC對照表初始化完成");
 }
 
@@ -451,3 +452,138 @@ window.addEventListener('DOMContentLoaded', () => {
     // 呼叫載入 DLC 表格函式
     loadDLCTable('home-table-placeholder');
 });
+
+// ===================================================
+// ========【表格右鍵複製】 DLC 與密技的共用選單 ========
+// ===================================================
+(() => {
+    const tableSelector = '#map-master-table, .hotkey-table[data-copy-table="cheat"]';
+    let menu = null;
+    let activeCell = null;
+    let closeTimer = null;
+
+    // 地圖欄位的星號與括號只供表格顯示，複製時移除。
+    function getOptions(cell) {
+        if (!cell || cell.tagName !== 'TD') return [];
+        const table = cell.closest(tableSelector);
+        if (!table) return [];
+        const text = cell.textContent.trim().replace(/\s+/g, ' ');
+        if (!text || text === '-') return [];
+
+        if (table.id === 'map-master-table') {
+            if (cell.cellIndex === 3) return [['複製DLC英文名字', text]];
+            if (cell.cellIndex === 5) {
+                const name = text.match(/^\s*★?\s*(.*?)\s*\(([^()]+)\)\s*$/);
+                if (name) return [['複製地圖英文', name[2].trim()], ['複製地圖中文', name[1].trim()]];
+            }
+        } else if (cell.cellIndex === 1) {
+            return [['複製密技', text]];
+        }
+        return [];
+    }
+
+    // 初始化可複製欄位的懸停提示，排序及篩選不改變欄位索引。
+    window.initializeTableCopy = function (table) {
+        for (const cell of table.querySelectorAll('tbody td')) {
+            if (getOptions(cell).length) cell.dataset.tableCopy = 'true';
+        }
+    };
+
+    function closeMenu() {
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = null;
+        menu?.remove();
+        menu = null;
+        activeCell?.classList.remove('table-copy-active');
+        activeCell = null;
+    }
+
+    // 使用瀏覽器剪貼簿，權限不足時沿用既有的相容複製方式。
+    async function copyValue(value) {
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(value);
+                return true;
+            }
+        } catch (_) {}
+
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        textarea.setAttribute('readonly', '');
+        textarea.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        (menu?.closest('dialog[open]') || document.body).appendChild(textarea);
+        textarea.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        textarea.remove();
+        return copied;
+    }
+
+    document.addEventListener('contextmenu', event => {
+        const table = event.target.closest(tableSelector);
+        if (!table) {
+            closeMenu();
+            return;
+        }
+        // 表格內禁止瀏覽器原生右鍵選單，只有指定文字欄位提供複製功能。
+        event.preventDefault();
+        closeMenu();
+        const cell = event.target.closest('td');
+        const options = getOptions(cell);
+        if (!options.length) return;
+
+        closeDLCDateMenu();
+        activeCell = cell;
+        cell.classList.add('table-copy-active');
+        const panel = document.createElement('div');
+        panel.className = 'table-copy-menu';
+        panel.setAttribute('role', 'menu');
+        panel.setAttribute('aria-label', '複製選單');
+
+        for (const [label, value] of options) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'table-copy-option';
+            button.setAttribute('role', 'menuitem');
+            button.textContent = label;
+            button.addEventListener('click', async () => {
+                for (const option of panel.querySelectorAll('button')) option.disabled = true;
+                const copied = await copyValue(value);
+                if (menu !== panel) return;
+                button.textContent = copied ? '已複製！' : '複製失敗';
+                closeTimer = setTimeout(closeMenu, 650);
+            });
+            panel.appendChild(button);
+        }
+
+        // 放在目前的對話框內或頁面頂層，避免表格及捲軸裁切。
+        (table.closest('dialog[open]') || document.body).appendChild(panel);
+        menu = panel;
+        const rect = cell.getBoundingClientRect();
+        const x = event.clientX || rect.left;
+        const y = event.clientY || rect.bottom;
+        panel.style.left = Math.max(8, Math.min(x, innerWidth - panel.offsetWidth - 8)) + 'px';
+        panel.style.top = Math.max(8, Math.min(y, innerHeight - panel.offsetHeight - 8)) + 'px';
+        panel.querySelector('button')?.focus({preventScroll: true});
+    });
+    document.addEventListener('pointerdown', event => {
+        if (menu && !menu.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+        if (!menu) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closeMenu();
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+            event.preventDefault();
+            const items = [...menu.querySelectorAll('button:not([disabled])')];
+            const index = items.indexOf(document.activeElement);
+            if (items.length) items[(index + (event.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+        }
+    });
+    document.addEventListener('scroll', closeMenu, {capture: true, passive: true});
+    window.addEventListener('resize', closeMenu);
+    for (const table of document.querySelectorAll('.hotkey-table[data-copy-table="cheat"]')) {
+        window.initializeTableCopy(table);
+    }
+})();

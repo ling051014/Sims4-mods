@@ -62,7 +62,7 @@
             throw new Error('請先確認年齡');
         if (!slugs.includes(slug)) throw new Error('無效的模組分類：' + slug);
         if (!catalog.has(slug)) {
-            const task = fetch(slug + '.json?v=20261225-catalog-r4').then(response => {
+            const task = fetch(slug + '.json?v=20261225-catalog-r5').then(response => {
                 if (!response.ok) throw new Error(slug + '.json HTTP ' + response.status);
                 return response.json();
             }).then(data => checkData(data, slug)).catch(error => {

@@ -21,11 +21,11 @@ test('12 category HTML pages contain only the frame and dynamic JSON mount', asy
         assert.equal(json.sourceFile, slug + '.html');
         assert(html.includes('class="mod-container" data-catalog-category="' + slug + '"'), slug);
         assert(!html.includes('mod-card-region'), slug);
-        assert(html.includes('mod-catalog.js?v=20261225-catalog-r4'), slug);
+        assert(html.includes('mod-catalog.js?v=20261225-catalog-r5'), slug);
         assert(html.includes('id="mod-sort"') && html.includes('mod-sort.js'), slug);
         assert(html.includes('site-skeleton.js'), slug);
         assert(html.includes('data-skeleton-auto="manual"'), slug);
-        assert(html.includes('id="install-tips-placeholder"') && html.includes('install-tips.js?v=20261225-catalog-r2'), slug);
+        assert(html.includes('install-tips.css?v=20261225-catalog-r5') && html.includes('id="install-tips-placeholder"') && html.includes('install-tips.js?v=20261225-catalog-r5'), slug);
         assert(html.includes('>預設排序<'), slug);
         assert(!html.includes('class="mod-card"'), slug + ' must not duplicate JSON cards');
         assert(!html.includes('L1NG_MODS_START') && !html.includes('L1NG_MODS_END'));
@@ -53,9 +53,9 @@ test('home, categories and 18+ confirmation use the same browser-side renderer',
     const nsfw = await readFile(resolve(root, 'nsfw.js'), 'utf8');
     assert(home.includes('id="home-category-grid"') && home.includes('id="home-mod-catalog"'));
     assert(home.includes('data-view="category"') && home.includes('data-view="all"'));
-    assert(home.includes('mod-catalog.js?v=20261225-catalog-r4'));
+    assert(home.includes('mod-catalog.js?v=20261225-catalog-r5'));
     assert(home.includes('home-mod-catalog.js?v=20261225-catalog-r3'));
-    assert(home.includes('id="install-tips-placeholder"') && home.includes('install-tips.js?v=20261225-catalog-r2'));
+    assert(home.includes('install-tips.css?v=20261225-catalog-r5') && home.includes('id="install-tips-placeholder"') && home.includes('install-tips.js?v=20261225-catalog-r5'));
     assert(home.includes('>預設排序<') && !home.includes('home-mod-age-dialog'));
     assert(client.includes('catalog.loadMany(selected') && client.includes('catalog.renderCategory(category, slug, true)'));
     assert(client.includes("slug !== 'nsfw-mods'") && client.includes("window.L1nGModAge.isAdult()"));
@@ -64,7 +64,7 @@ test('home, categories and 18+ confirmation use the same browser-side renderer',
     assert(client.includes('data.length !== selected.length') && client.includes('ids.has(mod.id)'));
     assert(!/const expected = ageState/.test(client));
     assert(client.includes('L1nGSkeleton.start') && client.includes('positionSlider()'));
-    assert(renderer.includes("fetch(slug + '.json?v=20261225-catalog-r4')"));
+    assert(renderer.includes("fetch(slug + '.json?v=20261225-catalog-r5')"));
     assert(renderer.includes('L1nGModSort?.bind'));
     assert(renderer.includes('L1nGModCardUI?.initialize'));
     assert(renderer.includes("container.dataset.catalogCategory !== 'nsfw-mods'"));
@@ -96,7 +96,7 @@ test('installation tips and restricted metadata share only safe public structure
     assert.equal((home.match(/class="resource-detail-content"/g) || []).length, 3);
     assert(tip.includes('id="install-note"') && tip.includes('install-note-sheet'));
     assert(!home.includes('id="install-note"') && home.includes('id="install-tips-placeholder"'));
-    assert(tipLoader.includes("fetch('install-tips.html?v=20261225-catalog-r2'") && !age.includes('sessionStorage') && age.includes("let ageState = 'undecided'"));
-    assert(home.includes('resource-details.js?v=20261225-catalog-r3'));
+    assert(tipLoader.includes("fetch('install-tips.html?v=20261225-catalog-r5'") && !age.includes('sessionStorage') && age.includes("let ageState = 'undecided'"));
+    assert(home.includes('resource-details.js?v=20261225-catalog-r5'));
     await assert.rejects(access(resolve(root, 'home-install-note.js')));
 });

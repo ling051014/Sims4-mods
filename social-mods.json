@@ -5469,143 +5469,258 @@
         }
       ],
       "notes": [
-        "\n                        📁自定義模組 : adeepindigo的自訂共享調整（教育大修模組壓縮檔裡已包含，無須再另外下載）",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "擇一版本下載"
+          ]
+        },
         {
           "tag": "br"
         },
-        "\n                        📁自定義模組 : ADI 共享實用程式",
+        "BG_EANoSetUniforms",
         {
           "tag": "br"
         },
-        "\n                        🔖【模組下載安裝須知】↴",
+        "⤷ EA 原版（無指定制服）",
         {
           "tag": "br"
         },
-        "\n                        1)、EA版本和雪國勝地校服版本擇一安裝。解壓縮檔案之後除了A_CORE 文件(package)和腳本(ts4script)不可刪除，其他檔案不需要的可以刪除。",
+        "SE_ChooseSnowyEscapeUniforms",
         {
           "tag": "br"
         },
-        "\n                        B檔案-課後活動和課外活動模塊。",
+        "⤷ 雪國勝地制服版",
         {
           "tag": "br"
         },
-        "\n                        C檔案 -替代學校 EA 無套裝製服。",
+        "",
         {
           "tag": "br"
         },
-        "\n                        D檔案 - 寄宿學校模塊。",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "必要檔案"
+          ]
+        },
         {
           "tag": "br"
         },
-        "\n                        E檔案 - 實地考察模塊。",
+        "A_Core.package、A_Core.ts4script",
         {
           "tag": "br"
         },
-        "\n                        F_HSY_PH檔案 - 高中資料片兼容模塊，更多作業和家庭作業選項。如果沒有高中歲月資料片請刪除。",
+        "⤷ 模組核心",
         {
           "tag": "br"
         },
-        "\n                        F_PH檔案 - 更多作業和家庭作業選項模塊。",
+        "共用調整檔案及通用選單",
         {
           "tag": "br"
         },
-        "\n                        G檔案 - 幼兒學前班模塊。",
+        "⤷ 如其他 adeepindigo 模組已包含相同檔案，只需保留一份",
         {
           "tag": "br"
         },
-        "\n                        H檔案 - 四季資料片兼容模塊，學校假期和雪天。如果沒有春夏秋冬資料片請刪除。",
+        "SchoolMods_SharedTuning_BG_NEEDED",
         {
           "tag": "br"
         },
-        "\n                        I檔案 - 學校日的變化和可能性模塊。",
+        "⤷ 基礎遊戲必要檔案",
         {
           "tag": "br"
         },
-        "\n                        J檔案 - 學校里程碑事件模塊。",
+        "SchoolMods_SharedTuning_GTW_NEEDED",
         {
           "tag": "br"
         },
-        "\n                        K檔案 - 虛擬學校模塊。",
+        "⤷ 需來去上班（已使用私人診所時不重複安裝）",
         {
           "tag": "br"
         },
-        "\n                        L檔案 - 教育職業，如果您沒有玩轉大學DLC，請不要安裝。",
+        "SchoolMods_SharedTuning_HSY_NEEDED",
         {
           "tag": "br"
         },
-        "\n                        M檔案 - 高中時期活躍的學校調整。如果沒有高中歲月資料片請刪除。如果你有安裝活躍的青少年生活請勿安裝此模塊。",
+        "⤷ 需高中歲月",
         {
           "tag": "br"
         },
-        "\n                        O檔案 - 神祕學學校。",
+        "SchoolMods_SharedTuning_HSY_NEEDED_AfterSchoolActivities",
         {
           "tag": "br"
         },
-        "\n                        P檔案 - 在學校獲得的技能與品格值增益。",
+        "⤷ 需高中歲月（已使用 Dynamic Teen Life 對應活動檔時不重複安裝）",
         {
           "tag": "br"
         },
-        "\n                        ",
+        "ADI 共享實用程式",
         {
           "tag": "br"
         },
-        "\n                        2)、下載檔案後解壓縮，裡面會包含作者的通用選單腳本和自訂共享調整檔案。如果你原本已經有安裝這些檔案，請將壓縮檔裡的刪除。檔案名稱如下；",
+        "",
         {
-          "tag": "br"
-        },
-        "\n                        !adeepindigo_SchoolMods_SharedTuning_BG_NEEDED (FILE ALWAYS REQUIRED)",
-        {
-          "tag": "br"
-        },
-        "\n                        !adeepindigo_SchoolMods_SharedTuning_GTW_NEEDED (REQUIRED IF PACK OWNED & Private Practice NOT USED)",
-        {
-          "tag": "br"
-        },
-        "\n                        !adeepindigo_SchoolMods_SharedTuning_HSY_NEEDED (REQUIRED IF PACK OWNED)",
-        {
-          "tag": "br"
-        },
-        "\n                        !adeepindigo_SchoolMods_SharedTuning_HSY_NEEDED_AfterSchoolActivities (REQUIRED IF PACK OWNED)",
-        {
-          "tag": "br"
-        },
-        "\n                        adeepindigo_base_generalpiemenus_v3",
-        {
-          "tag": "br"
-        },
-        "\n                        ",
-        {
-          "tag": "br"
-        },
-        "\n                        3)、備份網址裡的檔案內容如下；",
-        {
-          "tag": "br"
-        },
-        "\n                        BG_EANoSetUniforms壓縮檔是沒有校服的EA版本。此版本沒有自定義制服，包括私立學校在內的所有學校都有預設的製服設置（每天）。這將允許你計劃用於你的模擬市民的日常服裝，但你需要像往常一樣在上學前換上它。",
-        {
-          "tag": "br"
-        },
-        "\n                        SE_ChooseSnowyEscapeUniforms壓縮檔 - 雪國勝地校服版本。",
-        {
-          "tag": "br"
-        },
-        "\n                        SE_SnowyEscapeAlternateUniformChoices壓縮檔是作者為每個年齡和性別預先選擇的一套制服。用來替換雪國勝地校服版本裡的PreAssigned_SnowyEscapeUniforms資料夾裡面的雪國勝地制服。",
-        {
-          "tag": "br"
-        },
-        "\n                        Education Overhaul - EA Default/ No Uniform Version",
-        {
-          "tag": "br"
-        },
-        "\n                        Education Overhaul - Snowy Escape Uniform Version",
-        {
-          "tag": "br"
-        },
-        "\n                        Addon: Snowy Escape Uniform Alternate Options",
-        {
-          "tag": "br"
-        },
-        "\n                    "
+          "tag": "details",
+          "attrs": {
+            "class": "resource-detail mod-note-detail"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "其他附加檔案"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "resource-detail-content"
+              },
+              "children": [
+                "B",
+                {
+                  "tag": "br"
+                },
+                "⤷ 課後及課外活動",
+                {
+                  "tag": "br"
+                },
+                "C",
+                {
+                  "tag": "br"
+                },
+                "⤷ 替代學校",
+                {
+                  "tag": "br"
+                },
+                "D",
+                {
+                  "tag": "br"
+                },
+                "⤷ 寄宿學校",
+                {
+                  "tag": "br"
+                },
+                "E",
+                {
+                  "tag": "br"
+                },
+                "⤷ 校外教學",
+                {
+                  "tag": "br"
+                },
+                "F_PH",
+                {
+                  "tag": "br"
+                },
+                "⤷ 額外作業選項（需生兒育女）",
+                {
+                  "tag": "br"
+                },
+                "F_HSY_PH",
+                {
+                  "tag": "br"
+                },
+                "⤷ 額外作業與高中歲月相容檔（需高中歲月及生兒育女，搭配 F_PH）",
+                {
+                  "tag": "br"
+                },
+                "G",
+                {
+                  "tag": "br"
+                },
+                "⤷ 幼兒學前班",
+                {
+                  "tag": "br"
+                },
+                "H",
+                {
+                  "tag": "br"
+                },
+                "⤷ 寒暑假及下雪停課（需春夏秋冬）",
+                {
+                  "tag": "br"
+                },
+                "I",
+                {
+                  "tag": "br"
+                },
+                "⤷ 校園日常及隨機事件",
+                {
+                  "tag": "br"
+                },
+                "J",
+                {
+                  "tag": "br"
+                },
+                "⤷ 學校里程碑事件",
+                {
+                  "tag": "br"
+                },
+                "K",
+                {
+                  "tag": "br"
+                },
+                "⤷ 虛擬學校",
+                {
+                  "tag": "br"
+                },
+                "L",
+                {
+                  "tag": "br"
+                },
+                "⤷ 教育職涯（需玩轉大學）",
+                {
+                  "tag": "br"
+                },
+                "M",
+                {
+                  "tag": "br"
+                },
+                "⤷ 高中玩法相容（需高中歲月；與活躍的青少年生活指定檔案擇一）",
+                {
+                  "tag": "br"
+                },
+                "O",
+                {
+                  "tag": "br"
+                },
+                "⤷ 神祕學學校",
+                {
+                  "tag": "br"
+                },
+                "P",
+                {
+                  "tag": "br"
+                },
+                "⤷ 在校技能及品格值增益",
+                {
+                  "tag": "br"
+                },
+                "SE_SnowyEscapeAlternateUniformChoices",
+                {
+                  "tag": "br"
+                },
+                "⤷ 雪國勝地額外制服選項，可替換預設制服"
+              ]
+            }
+          ]
+        }
       ],
       "layout": {}
     },
