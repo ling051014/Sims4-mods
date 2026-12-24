@@ -1,0 +1,37 @@
+    <aside class="install-note" id="install-note" aria-label="模組安裝小貼士">
+        <button type="button" class="install-note-tab" id="install-note-tab" aria-expanded="false" aria-controls="install-note-paper" aria-label="展開模組安裝小貼士">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg>
+            <span>安裝小貼士</span>
+        </button>
+        <section class="install-note-paper" id="install-note-paper" aria-labelledby="install-note-title" aria-hidden="true" inert>
+            <div class="install-note-sheet">
+                <div class="install-note-body">
+                    <div class="install-note-heading">
+                        <div>
+                            <span class="install-note-kicker">A LITTLE REMINDER</span>
+                            <h2 id="install-note-title">模組安裝小貼士</h2>
+                        </div>
+                        <button type="button" class="install-note-close" aria-label="收起安裝小貼士">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                        </button>
+                    </div>
+                    <ol>
+                        <li><strong>確認遊戲版本</strong><span>先核對相容版本與必要前置，避免存檔損壞。</span></li>
+                        <li><strong>模組主體與翻譯</strong><span>建議放在同一個資料夾，更新時也要確認翻譯相容。</span></li>
+                        <li><strong>留意腳本層級</strong><span><code>Mods / 自訂資料夾 / .ts4script</code><br>腳本檔案最多放在 Mods 下一層資料夾。</span></li>
+                        <li><strong>清除快取</strong><span>關閉遊戲後，可刪除 <code>localthumbcache.package</code> 與 <code>avatarcache.package</code>，讓遊戲重新產生快取。</span></li>
+                        <li><strong>更新後重新啟用</strong><span>遊戲選項 → 其他 → 啟用自訂內容與模組、允許指令碼模組，儲存後重新啟動遊戲。</span></li>
+                    </ol>
+                </div>
+                <svg class="install-note-fold" viewBox="0 0 34 34" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="install-note-fold-gradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#fff1c2"/>
+                            <stop offset="1" stop-color="#dec68a"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 0 34 V 10 Q 0 0 10 0 H 34 Q 34 4 31 7 L 7 31 Q 4 34 0 34 Z" fill="url(#install-note-fold-gradient)" stroke="#e1ce99" stroke-width=".65"/>
+                </svg>
+            </div>
+        </section>
+    </aside>

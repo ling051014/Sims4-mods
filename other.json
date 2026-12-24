@@ -801,8 +801,100 @@
       "layout": {}
     },
     {
-      "id": "other-006",
+      "id": "other-011",
       "order": 6,
+      "title": [
+        "SpinningMomo",
+        {
+          "close": "br"
+        },
+        "旋轉吧大喵"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://github.com/ChanIok",
+            "target": "_blank"
+          },
+          "children": [
+            "ChanIok"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "ChanIok",
+          "url": "https://github.com/ChanIok"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/other/SpinningMomo.svg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "程式主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/ChanIok/SpinningMomo/releases/tag/v2.3.0",
+                "target": "_blank"
+              },
+              "children": [
+                "SpinningMomo-2.3.0-x64-Setup.exe"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            "內建簡中、英文"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v2.3.0"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.11.17"
+          ]
+        }
+      ],
+      "notes": [
+        "遊戲攝影、錄製與圖庫工具，原為《無限暖暖》設計；其他遊戲的使用效果依擷取相容性而異。",
+        {
+          "close": "br"
+        },
+        "詳細功能與最新版本：",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://spin.infinitymomo.com/",
+            "target": "_blank"
+          },
+          "children": [
+            "官方網站"
+          ]
+        },
+        "。"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "other-006",
+      "order": 7,
       "title": [
         "Sims 4 Mod Manager",
         {
@@ -869,7 +961,7 @@
     },
     {
       "id": "other-007",
-      "order": 7,
+      "order": 8,
       "title": [
         "Sims 4 Studio"
       ],
@@ -941,8 +1033,100 @@
       "layout": {}
     },
     {
+      "id": "other-012",
+      "order": 9,
+      "title": [
+        "TS4 MorphMaker",
+        {
+          "close": "br"
+        },
+        "預設與拉桿製作工具"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://modthesims.info/m/3216596",
+            "target": "_blank"
+          },
+          "children": [
+            "CmarNYC"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "CmarNYC",
+          "url": "https://modthesims.info/m/3216596"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/other/MorphMaker.svg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "程式主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/CmarNYC-Tools/TS4MorphMaker/releases/tag/4.5.2.2_Beta",
+                "target": "_blank"
+              },
+              "children": [
+                "TS4MorphMaker_4.5.2.2_Beta.7z"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            "無（英文介面）"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v4.5.2.2 Beta"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.12.23"
+          ]
+        }
+      ],
+      "notes": [
+        "用於製作 CAS 體型、五官預設及拉桿。下載後解壓縮，執行 TS4MorphMaker.exe，無需放入 Mods。",
+        {
+          "close": "br"
+        },
+        "原作者說明與教學：",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://modthesims.info/d/613061",
+            "target": "_blank"
+          },
+          "children": [
+            "Mod The Sims"
+          ]
+        },
+        "。本機使用 GitHub 後續維護的 Beta 版本。"
+      ],
+      "layout": {}
+    },
+    {
       "id": "other-008",
-      "order": 8,
+      "order": 10,
       "title": [
         "S4TI Tray導入器"
       ],
@@ -1031,7 +1215,7 @@
     },
     {
       "id": "other-009",
-      "order": 9,
+      "order": 11,
       "title": [
         "The Sims 4 Translator",
         {
@@ -1175,6 +1359,98 @@
           "close": "br"
         },
         "\n                    "
+      ],
+      "layout": {}
+    },
+    {
+      "id": "other-010",
+      "order": 12,
+      "title": [
+        "OBS Studio",
+        {
+          "close": "br"
+        },
+        "遊戲錄製與直播"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://obsproject.com/",
+            "target": "_blank"
+          },
+          "children": [
+            "OBS Project"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "OBS Project",
+          "url": "https://obsproject.com/"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/other/OBS.svg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "程式主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/obsproject/obs-studio/releases/tag/33.0.1",
+                "target": "_blank"
+              },
+              "children": [
+                "OBS-Studio-33.0.1-Windows-x64-Installer.exe"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            "內建繁中"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v33.0.1"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.11.17"
+          ]
+        }
+      ],
+      "notes": [
+        "免費開源的錄製與直播工具；可使用遊戲擷取或視窗擷取。",
+        {
+          "close": "br"
+        },
+        "最新版本可至 ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://obsproject.com/download",
+            "target": "_blank"
+          },
+          "children": [
+            "OBS 官方下載頁"
+          ]
+        },
+        " 取得。"
       ],
       "layout": {}
     }

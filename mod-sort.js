@@ -3,12 +3,15 @@
     const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
     const unknown = name => !name || name === '作者未標示';
 
+    const bindings = new WeakMap();
+
     function bind(select, container) {
         if (!select || !container) return null;
+        bindings.get(container)?.destroy();
         const cards = [...container.children].filter(card => card.classList.contains('mod-card'));
         if (!cards.length) return null;
         const records = cards.map((card, index) => ({
-            card, index,
+            card, index: Number(card.dataset.sortIndex ?? index),
             author: (card.dataset.sortAuthor
                 || card.querySelector('.author a')?.textContent
                 || card.querySelector('.author')?.textContent.replace(/^\s*by\s*/i, '')
@@ -29,7 +32,9 @@
             container.insertBefore(fragment, boundary);
         }
         select.addEventListener('change', sort);
-        return { sort, cards };
+        const binding = { sort, cards, destroy: () => select.removeEventListener('change', sort) };
+        bindings.set(container, binding);
+        return binding;
     }
     window.L1nGModSort = { bind };
     bind(document.getElementById('mod-sort'), document.querySelector('.mod-container'));

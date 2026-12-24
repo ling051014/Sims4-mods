@@ -1,4 +1,4 @@
-// 首頁雙檢視：分類入口保持原樣，全模組首次展開才讀取 12 個分類 JSON。
+// ========【首頁模組收藏】 設定 - 全部模組、分類篩選與成人卡片 ========
 (() => {
     const switcher = document.querySelector('.home-mod-view-switch');
     const categoryGrid = document.getElementById('home-category-grid');
@@ -9,9 +9,6 @@
     const sort = document.getElementById('home-mod-sort');
     const reset = document.getElementById('home-category-reset');
     const status = document.getElementById('home-mod-status');
-    const ageDialog = document.getElementById('home-mod-age-dialog');
-    const adultButton = document.getElementById('home-mod-adult');
-    const underageButton = document.getElementById('home-mod-underage');
     if (!switcher || !categoryGrid || !allSection || !container) return;
 
     let loaded = false;
@@ -19,7 +16,7 @@
     let contentLoading = null;
     let cards = [];
     let activeCategory = '';
-    let ageState = 'undecided';
+    let unlocking = null;
     const lazyObserver = 'IntersectionObserver' in window
         ? new IntersectionObserver(entries => {
             for (const entry of entries) if (entry.isIntersecting) {
@@ -34,8 +31,7 @@
         const query = search.value.trim().toLocaleLowerCase();
         let visible = 0;
         for (const card of cards) {
-            const allowed = ageState === 'adult' || card.dataset.category !== 'NSFW';
-            const matches = allowed && (!activeCategory || card.dataset.category === activeCategory)
+            const matches = (!activeCategory || card.dataset.category === activeCategory)
                 && (!query || card.dataset.searchText.includes(query));
             card.hidden = !matches;
             if (matches) visible++;
@@ -46,14 +42,15 @@
         reset.hidden = !activeCategory;
         status.textContent = '顯示 ' + visible + ' / ' + cards.length + ' 款模組' +
             (activeCategory ? ' · ' + activeCategory : '') +
-            (ageState === 'minor' ? ' · 已隱藏 18+ 模組' : '');
+            (cards.some(card => !card.hidden && card.dataset.locked === 'true') ? ' · 18+ 模組尚未解鎖' : '');
     }
     function bindCards() {
         cards = [...container.querySelectorAll(':scope > .mod-card')];
         if (!cards.length) throw new Error('缺少模組卡片');
         for (const card of cards) {
-            card.dataset.searchText = card.textContent.toLocaleLowerCase();
-            if (lazyObserver) lazyObserver.observe(card);
+            card.dataset.searchText = card.dataset.locked === 'true'
+                ? '18+ 成人模組 nsfw' : card.textContent.toLocaleLowerCase();
+            if (lazyObserver && !card.classList.contains('is-visible')) lazyObserver.observe(card);
             else card.classList.add('is-visible');
         }
         const sorting = window.L1nGModSort?.bind(sort, container);
@@ -69,22 +66,39 @@
         loading = (async () => {
             const catalog = window.L1nGModCatalog;
             if (!catalog) throw new Error('共用模組資料載入器不存在');
-            const selected = ageState === 'adult'
-                ? [...catalog.slugs]
-                : catalog.slugs.filter(slug => slug !== 'nsfw-mods');
+            const adult = window.L1nGModAge.isAdult();
+            const selected = adult ? [...catalog.slugs] : catalog.slugs.filter(slug => slug !== 'nsfw-mods');
+            const lockedCount = adult ? Promise.resolve(0) : catalog.loadLockedCount().catch(error => {
+                console.error('成人模組索引載入失敗', error);
+                return 1; // 索引暫時失效時仍保留一張安全的解鎖入口。
+            });
             const data = await catalog.loadMany(selected, (done, total) => {
                 status.textContent = '正在讀取模組分類 ' + done + ' / ' + total;
             });
+            const count = await lockedCount;
             const fragment = document.createDocumentFragment();
             const ids = new Set();
             if (data.length !== selected.length || data.some(({ slug }, index) => slug !== selected[index]))
                 throw new Error('模組分類載入不完整');
-            for (const { slug, data: category } of data) {
+            const bySlug = new Map(data.map(entry => [entry.slug, entry.data]));
+            for (const slug of catalog.slugs) {
+                const category = bySlug.get(slug);
+                if (!category) {
+                    if (slug === 'nsfw-mods' && !adult) {
+                        const locked = catalog.renderLockedCards(count, true);
+                        [...locked.children].forEach((card, index) => card.dataset.sortIndex = catalog.slugs.indexOf(slug) * 100000 + index);
+                        fragment.appendChild(locked);
+                        continue;
+                    }
+                    throw new Error('模組分類載入不完整：' + slug);
+                }
                 for (const mod of category.mods) {
                     if (ids.has(mod.id)) throw new Error('模組 ID 重複：' + mod.id);
                     ids.add(mod.id);
                 }
-                fragment.appendChild(catalog.renderCategory(category, slug, true));
+                const batch = catalog.renderCategory(category, slug, true);
+                [...batch.children].forEach((card, index) => card.dataset.sortIndex = catalog.slugs.indexOf(slug) * 100000 + index);
+                fragment.appendChild(batch);
             }
             if (!ids.size) throw new Error('模組資料為空');
             contentLoading.ready(fragment);
@@ -104,26 +118,37 @@
         for (const button of switcher.querySelectorAll('[data-view]'))
             button.setAttribute('aria-pressed', String(button.dataset.view === mode));
         positionSlider();
-        if (all) {
-            if (ageState === 'undecided') {
-                status.textContent = '請確認年齡後顯示全部模組';
-                ageDialog.showModal();
-            } else void loadAll();
-        }
+        if (all) void loadAll();
     }
-    adultButton.addEventListener('click', () => {
-        ageState = 'adult';
-        ageDialog.close();
-        void loadAll();
-    });
-    underageButton.addEventListener('click', () => {
-        ageState = 'minor';
-        ageDialog.close();
-        void loadAll();
-    });
-    ageDialog.addEventListener('close', () => {
-        if (ageState === 'undecided') setView('category');
-    });
+
+    // ========【成人模組】 設定 - 確認後只替換原本鎖定的卡片 ========
+    async function unlockRestricted() {
+        if (unlocking) return unlocking;
+        unlocking = (async () => {
+            const allowed = await window.L1nGModAge.request();
+            if (!allowed) return;
+            const locked = [...container.querySelectorAll('.mod-card[data-locked="true"]')];
+            if (!locked.length) return;
+            status.textContent = '正在解鎖 18+ 模組…';
+            const catalog = window.L1nGModCatalog;
+            const data = await catalog.loadCategory('nsfw-mods');
+            const batch = catalog.renderCategory(data, 'nsfw-mods', true);
+            [...batch.children].forEach((card, index) => {
+                card.dataset.sortIndex = catalog.slugs.indexOf('nsfw-mods') * 100000 + index;
+                card.classList.add('is-visible');
+            });
+            for (const card of locked) lazyObserver?.unobserve(card);
+            locked[0].replaceWith(batch);
+            for (const card of locked.slice(1)) card.remove();
+            bindCards();
+        })();
+        try { await unlocking; }
+        catch (error) {
+            status.textContent = '目前無法解鎖 18+ 模組，請稍後再試。';
+            console.error('成人模組解鎖失敗', error);
+        } finally { unlocking = null; }
+    }
+
     function positionSlider() {
         const active = switcher.querySelector('.home-mod-view-button[aria-pressed="true"]');
         if (!active) return;
@@ -142,6 +167,10 @@
         setView(button.dataset.view);
     });
     container.addEventListener('click', event => {
+        if (event.target.closest('[data-unlock-age]')) {
+            void unlockRestricted();
+            return;
+        }
         const badge = event.target.closest('.mod-category-label');
         if (!badge) return;
         const category = badge.closest('.mod-card')?.dataset.category || '';

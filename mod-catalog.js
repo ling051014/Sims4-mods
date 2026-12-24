@@ -57,6 +57,9 @@
     }
 
     async function loadCategory(slug) {
+        // 未確認年齡前，不請求成人分類的原始 JSON。
+        if (slug === 'nsfw-mods' && !window.L1nGModAge?.isAdult())
+            throw new Error('請先確認年齡');
         if (!slugs.includes(slug)) throw new Error('無效的模組分類：' + slug);
         if (!catalog.has(slug)) {
             const task = fetch(slug + '.json').then(response => {
@@ -69,6 +72,50 @@
             catalog.set(slug, task);
         }
         return catalog.get(slug);
+    }
+
+    // ========【成人模組】 設定 - 鎖定數量及不含原始資料的卡片 ========
+    let lockedCountTask = null;
+    async function loadLockedCount() {
+        if (!lockedCountTask) {
+            lockedCountTask = fetch('mod-catalog-index.json?v=20261225-catalog-r2')
+                .then(response => {
+                    if (!response.ok) throw new Error('模組索引載入失敗');
+                    return response.json();
+                })
+                .then(data => {
+                    const count = data.restricted?.['nsfw-mods']?.count;
+                    if (data.schemaVersion !== 1 || !Number.isInteger(count) || count < 0)
+                        throw new Error('成人模組索引資料不正確');
+                    return count;
+                })
+                .catch(error => {
+                    lockedCountTask = null;
+                    throw error;
+                });
+        }
+        return lockedCountTask;
+    }
+
+    function renderLockedCards(count, showCategory = false) {
+        const fragment = document.createDocumentFragment();
+        for (let index = 0; index < count; index++) {
+            const template = document.createElement('template');
+            template.innerHTML = `
+                <div class="mod-card mod-card--locked" data-category="NSFW" data-locked="true">
+                    ${showCategory ? '<button type="button" class="mod-category-label" aria-pressed="false" aria-label="篩選 NSFW 分類">NSFW</button>' : ''}
+                    <button type="button" class="preview-img mod-lock-preview" data-unlock-age aria-label="確認年齡並解鎖 18+ 模組">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                        <span>點擊確認年齡</span>
+                    </button>
+                    <div class="content">
+                        <h2 class="mod-header">18+ 模組</h2>
+                        <div class="author">內容已鎖定</div>
+                    </div>
+                </div>`;
+            fragment.appendChild(template.content.firstElementChild);
+        }
+        return fragment;
     }
 
     function createCard(mod, slug, showCategory = false) {
@@ -208,7 +255,8 @@
     }
 
     window.L1nGModCatalog = Object.freeze({
-        slugs, keyOf, loadCategory, loadMany, createCard, renderCategory, mountCategory
+        slugs, keyOf, loadCategory, loadMany, createCard, renderCategory, mountCategory,
+        loadLockedCount, renderLockedCards
     });
     function initializePage() {
         const container = document.querySelector('.mod-list-page .mod-container[data-catalog-category]');

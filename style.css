@@ -445,6 +445,8 @@ body.mod-list-page {
 
 /* ========【摺疊面板】 設定 - 高級質感 ======== */
 .resource-detail {
+    /* 共用動畫時間 */ --resource-motion-duration: 320ms;
+    /* 共用緩動曲線 */ --resource-motion-easing: cubic-bezier(.22,.75,.25,1);
     /* 移除陰影 */ box-shadow: none;
     /* 背景透明 */ background: transparent;
     /* 最大寬度 */ max-width: 900px;
@@ -481,13 +483,23 @@ body.mod-list-page {
     border-bottom: 4px solid transparent;
     border-left: 6px solid #333;
     /* 右側間距 */ margin-right: 12px;
-    /* 動態過渡 */ transition: transform 0.2s ease;
+    /* 動態過渡 */ transition: transform var(--resource-motion-duration) var(--resource-motion-easing);
     /* 垂直對齊 */ vertical-align: middle;
 }
 
 /* ========【摺疊面板】 設定 - 展開時三角形旋轉 ======== */
-.resource-detail[open] summary::before {
+.resource-detail[open]:not(.is-closing) summary::before {
     /* 旋轉 90 度指向下方 */ transform: rotate(90deg);
+}
+
+/* ========【摺疊面板】 設定 - 內容動畫與箭頭共用時間 ======== */
+.resource-detail.is-animating {
+    /* 動畫期間避免內容溢出 */ overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+    .resource-detail summary::before {
+        /* 尊重系統減少動畫設定 */ transition: none;
+    }
 }
 
 /* ========【摺疊面板】 設定 - 篩選按鈕 ======== */
@@ -1887,14 +1899,46 @@ html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scro
 .home-mod-catalog .mod-card[data-category="SLIDER"] { --mod-category-color: #4d8178; }
 .home-mod-catalog .mod-card[data-category="POSE"] { --mod-category-color: #8a665b; }
 .home-mod-catalog .mod-card[data-category="OTHER"] { --mod-category-color: #647077; }
-.home-mod-age-dialog { box-sizing:border-box; width:min(540px,calc(100vw - 32px)); max-width:min(540px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:0; border:0; border-radius:15px; background:#fff; box-shadow:0 16px 44px rgba(0,0,0,.18); overflow-y:auto; }
-.home-mod-age-dialog::backdrop { background:rgba(0,0,0,.25); backdrop-filter:blur(4px); }
-.home-mod-age-dialog .age-modal { box-sizing:border-box; width:100%; max-width:none; height:auto; padding:38px 42px; box-shadow:none; }
-.home-mod-age-dialog .age-modal h2 { font-size:20px; margin-bottom:16px; }
-.home-mod-age-dialog .age-modal p { font-size:13px; line-height:1.75; margin-bottom:24px; }
-.home-mod-age-dialog .age-btns { gap:12px; }
-.home-mod-age-dialog .age-btns button { padding:12px; font-size:13px; }
-@media (max-width:600px) { .home-mod-age-dialog .age-modal { padding:28px 22px; } .home-mod-age-dialog .age-btns { flex-direction:column; } }
+/* ========【成人模組】 設定 - 不載入原始圖片的鎖定卡片 ======== */
+.mod-lock-preview {
+    /* 移除按鈕邊框 */ border: 0;
+    /* 排列方式 */ display: flex;
+    /* 垂直排列 */ flex-direction: column;
+    /* 水平置中 */ align-items: center;
+    /* 垂直置中 */ justify-content: center;
+    /* 圖示與文字間距 */ gap: 12px;
+    /* 沿用全站字體 */ font: inherit;
+    /* 文字大小 */ font-size: 12px;
+    /* 文字顏色 */ color: #888;
+    /* 背景過渡 */ transition: background-color .2s ease, color .2s ease;
+}
+.mod-lock-preview svg {
+    /* 圖示寬度 */ width: 36px;
+    /* 圖示高度 */ height: 36px;
+}
+.mod-lock-preview:hover {
+    /* 懸停底色 */ background-color: #e5e5e5;
+    /* 懸停顏色 */ color: #555;
+}
+.mod-lock-preview:focus-visible {
+    /* 鍵盤焦點 */ outline: 2px solid #55acee;
+    /* 焦點框內縮 */ outline-offset: -3px;
+}
+.mod-card--locked .content {
+    /* 文字置中 */ text-align: center;
+}
+.mod-card--locked .author {
+    /* 文字置中 */ text-align: center;
+}
+
+.mod-age-dialog { box-sizing:border-box; width:min(540px,calc(100vw - 32px)); max-width:min(540px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:0; border:0; border-radius:15px; background:#fff; box-shadow:0 16px 44px rgba(0,0,0,.18); overflow-y:auto; }
+.mod-age-dialog::backdrop { background:rgba(0,0,0,.25); backdrop-filter:blur(4px); }
+.mod-age-dialog .age-modal { box-sizing:border-box; width:100%; max-width:none; height:auto; padding:38px 42px; box-shadow:none; }
+.mod-age-dialog .age-modal h2 { font-size:20px; margin-bottom:16px; }
+.mod-age-dialog .age-modal p { font-size:13px; line-height:1.75; margin-bottom:24px; }
+.mod-age-dialog .age-btns { gap:12px; }
+.mod-age-dialog .age-btns button { padding:12px; font-size:13px; }
+@media (max-width:600px) { .mod-age-dialog .age-modal { padding:28px 22px; } .mod-age-dialog .age-btns { flex-direction:column; } }
 @media (prefers-reduced-motion:reduce) { .home-mod-view-switch::before,.home-mod-view-button { transition:none; } }
 @media (max-width: 600px) {
     .home-mod-view-switch { margin-top: 16px; }

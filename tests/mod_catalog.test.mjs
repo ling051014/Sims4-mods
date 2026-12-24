@@ -21,10 +21,12 @@ test('12 category HTML pages contain only the frame and dynamic JSON mount', asy
         assert.equal(json.sourceFile, slug + '.html');
         assert(html.includes('class="mod-container" data-catalog-category="' + slug + '"'), slug);
         assert(!html.includes('mod-card-region'), slug);
-        assert(html.includes('mod-catalog.js?v=20261225-catalog-r1'), slug);
+        assert(html.includes('mod-catalog.js?v=20261225-catalog-r2'), slug);
         assert(html.includes('id="mod-sort"') && html.includes('mod-sort.js'), slug);
         assert(html.includes('site-skeleton.js'), slug);
-        if (slug !== 'nsfw-mods') assert(html.includes('data-skeleton-auto="manual"'), slug);
+        assert(html.includes('data-skeleton-auto="manual"'), slug);
+        assert(html.includes('id="install-tips-placeholder"') && html.includes('install-tips.js?v=20261225-catalog-r2'), slug);
+        assert(html.includes('>預設排序<'), slug);
         assert(!html.includes('class="mod-card"'), slug + ' must not duplicate JSON cards');
         assert(!html.includes('L1NG_MODS_START') && !html.includes('L1NG_MODS_END'));
         for (const mod of json.mods) {
@@ -51,10 +53,14 @@ test('home, categories and 18+ confirmation use the same browser-side renderer',
     const nsfw = await readFile(resolve(root, 'nsfw.js'), 'utf8');
     assert(home.includes('id="home-category-grid"') && home.includes('id="home-mod-catalog"'));
     assert(home.includes('data-view="category"') && home.includes('data-view="all"'));
-    assert(home.includes('mod-catalog.js?v=20261225-catalog-r1'));
-    assert(home.includes('home-mod-catalog.js?v=20261225-catalog-r1'));
+    assert(home.includes('mod-catalog.js?v=20261225-catalog-r2'));
+    assert(home.includes('home-mod-catalog.js?v=20261225-catalog-r2'));
+    assert(home.includes('id="install-tips-placeholder"') && home.includes('install-tips.js?v=20261225-catalog-r2'));
+    assert(home.includes('>預設排序<') && !home.includes('home-mod-age-dialog'));
     assert(client.includes('catalog.loadMany(selected') && client.includes('catalog.renderCategory(category, slug, true)'));
-    assert(client.includes("slug !== 'nsfw-mods'") && client.includes("ageState === 'adult'"));
+    assert(client.includes("slug !== 'nsfw-mods'") && client.includes("window.L1nGModAge.isAdult()"));
+    assert(client.includes("renderLockedCards(count, true)") && client.includes("unlockRestricted()"));
+    assert(!client.includes("showModal()"));
     assert(client.includes('data.length !== selected.length') && client.includes('ids.has(mod.id)'));
     assert(!/const expected = ageState/.test(client));
     assert(client.includes('L1nGSkeleton.start') && client.includes('positionSlider()'));
@@ -62,9 +68,27 @@ test('home, categories and 18+ confirmation use the same browser-side renderer',
     assert(renderer.includes('L1nGModSort?.bind'));
     assert(renderer.includes('L1nGModCardUI?.initialize'));
     assert(renderer.includes("container.dataset.catalogCategory !== 'nsfw-mods'"));
+    assert(renderer.includes("slug === 'nsfw-mods' && !window.L1nGModAge?.isAdult()"));
     assert(nsfw.includes("mountCategory(container, 'nsfw-mods')"));
+    assert(nsfw.includes("renderLockedCards(count)") && nsfw.includes("age.request()"));
     assert(nsfw.includes('.mod-container[data-catalog-category="nsfw-mods"]'));
     assert(sort.includes('card.dataset.sortAuthor'));
     await assert.rejects(access(resolve(root, 'build-mod-catalog.mjs')));
     await assert.rejects(access(resolve(root, 'all-mods.fragment.html')));
+});
+
+// ========【共用安裝便利貼】 確認單一 HTML 來源及全站引用 ========
+test('installation tips and restricted metadata share only safe public structure', async () => {
+    const home = await readFile(resolve(root, 'index.html'), 'utf8');
+    const tip = await readFile(resolve(root, 'install-tips.html'), 'utf8');
+    const tipLoader = await readFile(resolve(root, 'install-tips.js'), 'utf8');
+    const age = await readFile(resolve(root, 'mod-age.js'), 'utf8');
+    const index = JSON.parse(await readFile(resolve(root, 'mod-catalog-index.json'), 'utf8'));
+    const restricted = JSON.parse(await readFile(resolve(root, 'nsfw-mods.json'), 'utf8'));
+    assert.deepEqual(index, {schemaVersion: 1, restricted: {'nsfw-mods': {count: restricted.mods.length}}});
+    assert(tip.includes('id="install-note"') && tip.includes('install-note-sheet'));
+    assert(!home.includes('id="install-note"') && home.includes('id="install-tips-placeholder"'));
+    assert(tipLoader.includes("fetch('install-tips.html?v=20261225-catalog-r2'") && age.includes('sessionStorage'));
+    assert(home.includes('resource-details.js?v=20261225-catalog-r2'));
+    await assert.rejects(access(resolve(root, 'home-install-note.js')));
 });

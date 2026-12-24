@@ -1,5 +1,5 @@
-// ========【首頁安裝便利貼】 設定 - 滑鼠預覽、點擊固定與觸控操作 ========
-(() => {
+// ========【共用安裝便利貼】 設定 - 滑鼠預覽、點擊固定與觸控操作 ========
+function initInstallTips() {
     const note = document.getElementById('install-note');
     if (!note) return;
     const tab = document.getElementById('install-note-tab');
@@ -49,4 +49,23 @@
         if (opened && !note.contains(event.target)) dismiss();
     });
     setOpen(false);
-})();
+}
+
+// ========【便利貼】 設定 - 載入共用 HTML ========
+function loadInstallTips() {
+    const container = document.getElementById('install-tips-placeholder');
+    if (!container || container.dataset.loaded === 'true') return;
+
+    fetch('install-tips.html?v=20261225-catalog-r2', { cache: 'no-cache' })
+        .then(response => {
+            if (!response.ok) throw new Error('安裝小貼士載入失敗');
+            return response.text();
+        })
+        .then(html => {
+            container.innerHTML = html;
+            container.dataset.loaded = 'true';
+            initInstallTips();
+        })
+        .catch(error => console.error('安裝小貼士載入失敗:', error));
+}
+loadInstallTips();
