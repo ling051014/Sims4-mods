@@ -1,8 +1,257 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "restricted": {
     "nsfw-mods": {
-      "count": 6
+      "cards": [
+        {
+          "id": "nsfw-mods-001",
+          "order": 1,
+          "title": "WickedWhims\n邪惡紳士",
+          "byline": "by TURBODRIVER\n南子",
+          "sortAuthor": "TURBODRIVER",
+          "fields": [
+            {
+              "label": "模組主體 ｜",
+              "mask": [
+                17
+              ]
+            },
+            {
+              "label": "漢化版本 ｜",
+              "mask": [
+                20
+              ]
+            },
+            {
+              "label": "備用載點 ｜",
+              "mask": [
+                7
+              ]
+            },
+            {
+              "label": "下載版本 ｜",
+              "mask": [
+                5
+              ]
+            },
+            {
+              "label": "下載日期 ｜",
+              "mask": [
+                10
+              ]
+            }
+          ],
+          "notes": [
+            68
+          ]
+        },
+        {
+          "id": "nsfw-mods-002",
+          "order": 2,
+          "title": "Wicked Memories Enhanced\n嘿嘿記憶增強版",
+          "byline": "by XtremSyn\nL1nG (我)",
+          "sortAuthor": "XtremSyn",
+          "fields": [
+            {
+              "label": "模組主體 ｜",
+              "mask": [
+                27
+              ]
+            },
+            {
+              "label": "漢化版本 ｜",
+              "mask": [
+                53
+              ]
+            },
+            {
+              "label": "備用載點 ｜",
+              "mask": [
+                9
+              ]
+            },
+            {
+              "label": "下載版本 ｜",
+              "mask": [
+                5
+              ]
+            },
+            {
+              "label": "下載日期 ｜",
+              "mask": [
+                10
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "nsfw-mods-003",
+          "order": 3,
+          "title": "BDSM 物品合集",
+          "byline": "by Kritical\n喵嗚 (MeowCats)",
+          "sortAuthor": "Kritical",
+          "fields": [
+            {
+              "label": "模組主體 ｜",
+              "mask": [
+                38
+              ]
+            },
+            {
+              "label": "漢化版本 ｜",
+              "mask": [
+                33
+              ]
+            },
+            {
+              "label": "備用載點 ｜",
+              "mask": [
+                3
+              ]
+            },
+            {
+              "label": "下載版本 ｜",
+              "mask": [
+                3
+              ]
+            },
+            {
+              "label": "下載日期 ｜",
+              "mask": [
+                3
+              ]
+            }
+          ],
+          "notes": [
+            60
+          ]
+        },
+        {
+          "id": "nsfw-mods-004",
+          "order": 4,
+          "title": "Extreme Violence\n極端暴力",
+          "byline": "by SACRIFICIAL\n邦妮分站 - 花花宇宙",
+          "sortAuthor": "SACRIFICIAL",
+          "fields": [
+            {
+              "label": "模組主體 ｜",
+              "mask": [
+                38
+              ]
+            },
+            {
+              "label": "漢化版本 ｜",
+              "mask": [
+                44
+              ]
+            },
+            {
+              "label": "備用載點 ｜",
+              "mask": [
+                3
+              ]
+            },
+            {
+              "label": "下載版本 ｜",
+              "mask": [
+                8
+              ]
+            },
+            {
+              "label": "下載日期 ｜",
+              "mask": [
+                10
+              ]
+            }
+          ],
+          "notes": []
+        },
+        {
+          "id": "nsfw-mods-005",
+          "order": 5,
+          "title": "Basemental Drugs\n絕命毒師",
+          "byline": "by Basemental\n邦妮分站 - 花花宇宙",
+          "sortAuthor": "Basemental",
+          "fields": [
+            {
+              "label": "模組主體 ｜",
+              "mask": [
+                36
+              ]
+            },
+            {
+              "label": "漢化版本 ｜",
+              "mask": [
+                41
+              ]
+            },
+            {
+              "label": "備用載點 ｜",
+              "mask": [
+                3
+              ]
+            },
+            {
+              "label": "下載版本 ｜",
+              "mask": [
+                25
+              ]
+            },
+            {
+              "label": "下載日期 ｜",
+              "mask": [
+                10
+              ]
+            }
+          ],
+          "notes": [
+            18,
+            70,
+            36
+          ]
+        },
+        {
+          "id": "nsfw-mods-006",
+          "order": 6,
+          "title": "Smoking MOD\n抽菸模組",
+          "byline": "by NecrodogMTSandS4S\n邦妮分站 - 花花宇宙",
+          "sortAuthor": "NecrodogMTSandS4S",
+          "fields": [
+            {
+              "label": "模組主體 ｜",
+              "mask": [
+                75
+              ]
+            },
+            {
+              "label": "漢化版本 ｜",
+              "mask": [
+                49
+              ]
+            },
+            {
+              "label": "備用載點 ｜",
+              "mask": [
+                9
+              ]
+            },
+            {
+              "label": "下載版本 ｜",
+              "mask": [
+                3
+              ]
+            },
+            {
+              "label": "下載日期 ｜",
+              "mask": [
+                10
+              ]
+            }
+          ],
+          "notes": []
+        }
+      ]
     }
   }
 }

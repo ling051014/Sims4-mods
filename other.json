@@ -739,7 +739,7 @@
         {
           "label": "漢化版本 ｜",
           "value": [
-            "無吳"
+            "無"
           ]
         },
         {
@@ -833,7 +833,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/other/SpinningMomo.svg"
+            "src": "preview/other/SpinningMomo.webp"
           }
         }
       ],
@@ -844,7 +844,7 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://github.com/ChanIok/SpinningMomo/releases/tag/v2.3.0",
+                "href": "https://github.com/ChanIok/SpinningMomo/releases",
                 "target": "_blank"
               },
               "children": [
@@ -1065,7 +1065,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/other/MorphMaker.svg"
+            "src": "preview/other/MorphMaker.jpg"
           }
         }
       ],
@@ -1076,7 +1076,7 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://github.com/CmarNYC-Tools/TS4MorphMaker/releases/tag/4.5.2.2_Beta",
+                "href": "https://github.com/CmarNYC-Tools/TS4MorphMaker/releases",
                 "target": "_blank"
               },
               "children": [
@@ -1088,7 +1088,7 @@
         {
           "label": "漢化版本 ｜",
           "value": [
-            "無（英文介面）"
+            "無"
           ]
         },
         {
@@ -1395,7 +1395,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/other/OBS.svg"
+            "src": "preview/other/OBS.png"
           }
         }
       ],
@@ -1406,7 +1406,7 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://github.com/obsproject/obs-studio/releases/tag/33.0.1",
+                "href": "https://obsproject.com/download",
                 "target": "_blank"
               },
               "children": [
@@ -1435,22 +1435,7 @@
         }
       ],
       "notes": [
-        "免費開源的錄製與直播工具；可使用遊戲擷取或視窗擷取。",
-        {
-          "close": "br"
-        },
-        "最新版本可至 ",
-        {
-          "tag": "a",
-          "attrs": {
-            "href": "https://obsproject.com/download",
-            "target": "_blank"
-          },
-          "children": [
-            "OBS 官方下載頁"
-          ]
-        },
-        " 取得。"
+        "免費開源的錄製與直播工具；可使用遊戲擷取或視窗擷取。"
       ],
       "layout": {}
     }

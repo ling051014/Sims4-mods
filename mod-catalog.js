@@ -74,43 +74,66 @@
         return catalog.get(slug);
     }
 
-    // ========【成人模組】 設定 - 鎖定數量及不含原始資料的卡片 ========
-    let lockedCountTask = null;
-    async function loadLockedCount() {
-        if (!lockedCountTask) {
-            lockedCountTask = fetch('mod-catalog-index.json?v=20261225-catalog-r2')
+    // ========【成人模組】 設定 - 只載入公開標題、作者與欄位名稱 ========
+    let lockedMetadataTask = null;
+    const fallbackLockedMetadata = Object.freeze([{
+        id: 'restricted', order: 1, title: '18+ 模組', byline: '',
+        sortAuthor: '', fields: [], notes: []
+    }]);
+
+    async function loadLockedMetadata() {
+        if (!lockedMetadataTask) {
+            lockedMetadataTask = fetch('mod-catalog-index.json?v=20261225-catalog-r3')
                 .then(response => {
                     if (!response.ok) throw new Error('模組索引載入失敗');
                     return response.json();
                 })
                 .then(data => {
-                    const count = data.restricted?.['nsfw-mods']?.count;
-                    if (data.schemaVersion !== 1 || !Number.isInteger(count) || count < 0)
+                    const cards = data.restricted?.['nsfw-mods']?.cards;
+                    const validMask = list => Array.isArray(list) && list.every(n => Number.isInteger(n) && n >= 3 && n <= 80);
+                    if (data.schemaVersion !== 2 || !Array.isArray(cards) ||
+                        cards.some(card => !/^[a-z0-9-]+$/.test(card.id) ||
+                            !Number.isInteger(card.order) || typeof card.title !== 'string' ||
+                            typeof card.byline !== 'string' || typeof card.sortAuthor !== 'string' ||
+                            !Array.isArray(card.fields) || !validMask(card.notes) ||
+                            card.fields.some(field => typeof field.label !== 'string' || !validMask(field.mask))))
                         throw new Error('成人模組索引資料不正確');
-                    return count;
+                    return cards;
                 })
                 .catch(error => {
-                    lockedCountTask = null;
-                    throw error;
+                    console.error('成人模組索引載入失敗', error);
+                    lockedMetadataTask = null;
+                    return fallbackLockedMetadata;
                 });
         }
-        return lockedCountTask;
+        return lockedMetadataTask;
     }
 
-    function renderLockedCards(count, showCategory = false) {
+    // 只輸出安全文字與占位遮罩，不建立原始連結、圖片或模組內容。
+    function renderLockedCards(metadata, showCategory = false) {
         const fragment = document.createDocumentFragment();
-        for (let index = 0; index < count; index++) {
+        const textWithBreaks = value => escapeAttr(value).replace(/\n/g, '<br>');
+        const mask = lengths => (lengths.length ? lengths : [12]).map(length =>
+            '<span class="mod-lock-value" role="img" aria-label="資訊已鎖定">' +
+            '•'.repeat(Math.ceil(length * 0.65)) + '</span>').join('<br>');
+
+        for (const mod of [...metadata].sort((a, b) => a.order - b.order)) {
             const template = document.createElement('template');
             template.innerHTML = `
-                <div class="mod-card mod-card--locked" data-category="NSFW" data-locked="true">
+                <div class="mod-card mod-card--locked" id="mod-${escapeAttr(mod.id)}" data-category="NSFW" data-locked="true" data-sort-author="${escapeAttr(mod.sortAuthor)}">
                     ${showCategory ? '<button type="button" class="mod-category-label" aria-pressed="false" aria-label="篩選 NSFW 分類">NSFW</button>' : ''}
                     <button type="button" class="preview-img mod-lock-preview" data-unlock-age aria-label="確認年齡並解鎖 18+ 模組">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
                         <span>點擊確認年齡</span>
                     </button>
                     <div class="content">
-                        <h2 class="mod-header">18+ 模組</h2>
-                        <div class="author">內容已鎖定</div>
+                        <h2 class="mod-header">${textWithBreaks(mod.title)}</h2>
+                        <div class="author">${textWithBreaks(mod.byline)}</div>
+                        <div class="details">
+                            ${mod.fields.map(field => '<div class="info-row"><strong>' +
+                                escapeAttr(field.label) + '</strong>' + mask(field.mask) + '</div>').join('')}
+                        </div>
+                        ${mod.notes.length ? '<div class="tips">' + mask(mod.notes) + '</div>' : ''}
                     </div>
                 </div>`;
             fragment.appendChild(template.content.firstElementChild);
@@ -256,7 +279,7 @@
 
     window.L1nGModCatalog = Object.freeze({
         slugs, keyOf, loadCategory, loadMany, createCard, renderCategory, mountCategory,
-        loadLockedCount, renderLockedCards
+        loadLockedMetadata, renderLockedCards
     });
     function initializePage() {
         const container = document.querySelector('.mod-list-page .mod-container[data-catalog-category]');

@@ -445,8 +445,8 @@ body.mod-list-page {
 
 /* ========【摺疊面板】 設定 - 高級質感 ======== */
 .resource-detail {
-    /* 共用動畫時間 */ --resource-motion-duration: 320ms;
-    /* 共用緩動曲線 */ --resource-motion-easing: cubic-bezier(.22,.75,.25,1);
+    /* 共用動畫時間 */ --resource-motion-duration: 400ms;
+    /* 共用緩動曲線 */ --resource-motion-easing: cubic-bezier(.4,0,.6,1);
     /* 移除陰影 */ box-shadow: none;
     /* 背景透明 */ background: transparent;
     /* 最大寬度 */ max-width: 900px;
@@ -493,8 +493,14 @@ body.mod-list-page {
 }
 
 /* ========【摺疊面板】 設定 - 內容動畫與箭頭共用時間 ======== */
-.resource-detail.is-animating {
-    /* 動畫期間避免內容溢出 */ overflow: hidden;
+.resource-detail-content {
+    /* 寬度維持固定 */ width: 100%;
+    /* 容器最小寬度 */ min-width: 0;
+    /* 獨立內容排版 */ display: flow-root;
+}
+.resource-detail.is-animating > .resource-detail-content {
+    /* 保留表格橫向範圍 */ overflow-x: visible;
+    /* 動畫只裁切垂直內容 */ overflow-y: clip;
 }
 @media (prefers-reduced-motion: reduce) {
     .resource-detail summary::before {
@@ -593,7 +599,9 @@ body.mod-list-page {
     /* 過渡動畫 */ transition: 0.2s;
 }
 .dlc-icon {
+    /* 預留圖片寬度，載入前後一致 */ width: 24px;
     /* 圖片高度 */ height: 24px;
+    /* 保留原圖比例 */ object-fit: contain;
     /* 圓型圖標 */ border-radius: 50%;
     /* 垂直對齊 */ vertical-align: middle;
 }
@@ -1443,6 +1451,7 @@ th.desc .sort-arrows::after {
     }
     /* 圖標尺寸：手機微調 */
     .dlc-icon {
+        /* 圖片寬度 */ width: 20px;
         /* 圖片高度 */ height: 20px;
     }
     /* 提示字眼：提醒使用者可滑動 */
@@ -1592,6 +1601,7 @@ th.desc .sort-arrows::after {
 
     /* ========【摺疊面板】 設定 - 圖標尺寸微調 ======== */
     .dlc-icon {
+        /* 圖片寬度 */ width: 20px;
         /* 圖片高度 */ height: 20px;
     }
 
@@ -1924,11 +1934,12 @@ html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,body *::-webkit-scro
     /* 鍵盤焦點 */ outline: 2px solid #55acee;
     /* 焦點框內縮 */ outline-offset: -3px;
 }
-.mod-card--locked .content {
-    /* 文字置中 */ text-align: center;
-}
-.mod-card--locked .author {
-    /* 文字置中 */ text-align: center;
+.mod-lock-value {
+    /* 資料占位顏色 */ color: #aaa;
+    /* 模糊安全占位文字 */ filter: blur(3px);
+    /* 保留正常文字換行 */ overflow-wrap: anywhere;
+    /* 停用選取 */ user-select: none;
+    /* 不接收點擊事件 */ pointer-events: none;
 }
 
 .mod-age-dialog { box-sizing:border-box; width:min(540px,calc(100vw - 32px)); max-width:min(540px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:0; border:0; border-radius:15px; background:#fff; box-shadow:0 16px 44px rgba(0,0,0,.18); overflow-y:auto; }

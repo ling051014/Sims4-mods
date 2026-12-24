@@ -49,7 +49,8 @@
         if (!cards.length) throw new Error('缺少模組卡片');
         for (const card of cards) {
             card.dataset.searchText = card.dataset.locked === 'true'
-                ? '18+ 成人模組 nsfw' : card.textContent.toLocaleLowerCase();
+                ? (card.querySelector('.mod-header').textContent + ' ' + card.querySelector('.author').textContent + ' 18+ 成人模組 nsfw').toLocaleLowerCase()
+                : card.textContent.toLocaleLowerCase();
             if (lazyObserver && !card.classList.contains('is-visible')) lazyObserver.observe(card);
             else card.classList.add('is-visible');
         }
@@ -68,14 +69,11 @@
             if (!catalog) throw new Error('共用模組資料載入器不存在');
             const adult = window.L1nGModAge.isAdult();
             const selected = adult ? [...catalog.slugs] : catalog.slugs.filter(slug => slug !== 'nsfw-mods');
-            const lockedCount = adult ? Promise.resolve(0) : catalog.loadLockedCount().catch(error => {
-                console.error('成人模組索引載入失敗', error);
-                return 1; // 索引暫時失效時仍保留一張安全的解鎖入口。
-            });
+            const lockedMetadata = adult ? Promise.resolve([]) : catalog.loadLockedMetadata();
             const data = await catalog.loadMany(selected, (done, total) => {
                 status.textContent = '正在讀取模組分類 ' + done + ' / ' + total;
             });
-            const count = await lockedCount;
+            const metadata = await lockedMetadata;
             const fragment = document.createDocumentFragment();
             const ids = new Set();
             if (data.length !== selected.length || data.some(({ slug }, index) => slug !== selected[index]))
@@ -85,7 +83,7 @@
                 const category = bySlug.get(slug);
                 if (!category) {
                     if (slug === 'nsfw-mods' && !adult) {
-                        const locked = catalog.renderLockedCards(count, true);
+                        const locked = catalog.renderLockedCards(metadata, true);
                         [...locked.children].forEach((card, index) => card.dataset.sortIndex = catalog.slugs.indexOf(slug) * 100000 + index);
                         fragment.appendChild(locked);
                         continue;

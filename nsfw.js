@@ -13,11 +13,8 @@
         }
         const loading = window.L1nGSkeleton?.start(container, 'cards', 6);
         try {
-            const count = await catalog.loadLockedCount().catch(error => {
-                console.error('成人模組索引載入失敗', error);
-                return 1;
-            });
-            const fragment = catalog.renderLockedCards(count);
+            const metadata = await catalog.loadLockedMetadata();
+            const fragment = catalog.renderLockedCards(metadata);
             for (const card of fragment.children) card.classList.add('is-visible');
             if (loading) loading.ready(fragment);
             else container.replaceChildren(fragment);
