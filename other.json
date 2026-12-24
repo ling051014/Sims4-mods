@@ -55,7 +55,7 @@
           ]
         },
         {
-          "label": "備用載點 ｜",
+          "label": "備用下載 ｜",
           "value": [
             "無"
           ]
@@ -258,7 +258,7 @@
           ]
         },
         {
-          "label": "備用載點 ｜",
+          "label": "備用下載 ｜",
           "value": [
             "無"
           ]
@@ -416,6 +416,21 @@
           ]
         },
         {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://static.reshade.me/",
+                "target": "_blank"
+              },
+              "children": [
+                "官方備用站"
+              ]
+            }
+          ]
+        },
+        {
           "label": "下載版本 ｜",
           "value": [
             "6.7.3"
@@ -569,6 +584,12 @@
               ]
             },
             " (DX11)"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
           ]
         },
         {
@@ -743,6 +764,12 @@
           ]
         },
         {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
           "label": "下載版本 ｜",
           "value": [
             "v2.3.6"
@@ -860,6 +887,21 @@
           ]
         },
         {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/ChanIok/SpinningMomo/releases",
+                "target": "_blank"
+              },
+              "children": [
+                "GitHub"
+              ]
+            }
+          ]
+        },
+        {
           "label": "下載版本 ｜",
           "value": [
             "v2.3.0"
@@ -927,7 +969,7 @@
           ]
         },
         {
-          "label": "備用載點 ｜",
+          "label": "備用下載 ｜",
           "value": [
             "無"
           ]
@@ -997,6 +1039,12 @@
           "label": "漢化版本 ｜",
           "value": [
             "內建繁中"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
           ]
         },
         {
@@ -1074,6 +1122,21 @@
           "label": "漢化版本 ｜",
           "value": [
             "無"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://modthesims.info/d/613061",
+                "target": "_blank"
+              },
+              "children": [
+                "Mod The Sims（原版）"
+              ]
+            }
           ]
         },
         {
@@ -1162,6 +1225,12 @@
           "label": "漢化版本 ｜",
           "value": [
             "內建繁中"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
           ]
         },
         {
@@ -1255,6 +1324,12 @@
           "label": "漢化版本 ｜",
           "value": [
             "內建繁中"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
           ]
         },
         {
@@ -1404,6 +1479,21 @@
           "label": "漢化版本 ｜",
           "value": [
             "內建繁中"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/obsproject/obs-studio/releases",
+                "target": "_blank"
+              },
+              "children": [
+                "GitHub"
+              ]
+            }
           ]
         },
         {
