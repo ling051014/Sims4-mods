@@ -319,7 +319,7 @@ body.mod-list-page {
 .tips,
 .warning-content {
     /* 文字斜體 */ font-style: italic;
-    /* 文字置中 */ text-align: center;
+    /* 文字靠左 */ text-align: left;
     /* 字體大小 */ font-size: 12px;
     /* 文字顏色 */ color: #999;
     /* 上方內縮 */ padding-top: 20px;
@@ -350,17 +350,18 @@ body.mod-list-page {
 /* ========【模組卡片】 設定 - 備註區塊折疊面板容器 ======== */
 .warning-accordion {
     /* 上方外距 */ margin-top: 10px;
-    /* 水平置中 */ text-align: center;
+    /* 文字靠左 */ text-align: left;
 }
 
 /* ========【模組卡片】 設定 - 備註區塊折疊按鈕本體 ======== */
 .warning-toggle-btn {
-    /* 水平置中 */ display: flex;
+    /* 水平排列 */ display: flex;
     /* 垂直置中 */ align-items: center;
-    /* 文字水平置中 */ justify-content: center;
-    /* 寬度自適 */ width: fit-content;
-    /* 按鈕水平置中 */ margin: 0 auto;
-    /* 按鈕內縮 */ padding: 6px 12px;
+    /* 標題與箭頭分置左右 */ justify-content: space-between;
+    /* 寬度填滿 */ width: 100%;
+    /* 邊框盒計算 */ box-sizing: border-box;
+    /* 對齊說明內容 */ margin: 0;
+    /* 按鈕內縮 */ padding: 6px 0;
     /* 文字顏色 */ color: #37352f; 
     /* 字體大小 */ font-size: 12px; 
     /* 文字粗體 */ font-weight: 500;
@@ -376,19 +377,20 @@ body.mod-list-page {
 }
 
 /* ========【模組卡片】 設定 - 備註區塊折疊面板自定義三角形 ======== */
-.warning-toggle-btn::before {
+.warning-toggle-btn::after {
     /* 清空內容 */ content: "";
     /* 繪製向右三角形 */ width: 0; height: 0;
     border-top: 4px solid transparent;
     border-bottom: 4px solid transparent;
     border-left: 6px solid #37352f;
-    /* 右側間距 */ margin-right: 8px;
+    /* 左側間距 */ margin-left: 8px;
+    /* 箭頭不縮減 */ flex: 0 0 auto;
     /* 動態過渡 */ transition: transform 0.2s ease;
     /* 垂直對齊修正 */ vertical-align: middle;
 }
 
 /* ========【模組卡片】 設定 - 備註區塊折疊面板展開時三角形旋轉 ======== */
-.warning-accordion[open] .warning-toggle-btn::before {
+.warning-accordion[open] .warning-toggle-btn::after {
     /* 旋轉 90 度 */ transform: rotate(90deg);
 }
 
