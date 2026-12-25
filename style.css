@@ -362,8 +362,8 @@ body.mod-list-page {
     /* 垂直置中 */ align-items: center;
     /* 文字水平置中 */ justify-content: center;
     /* 寬度自適 */ width: fit-content;
-    /* 按鈕靠左 */ margin: 0;
-    /* 按鈕內縮 */ padding: 6px 8px 6px 0;
+    /* 保持箭頭與左側文字對齊 */ margin: 0 0 0 -8px;
+    /* 懸停底色左右保留相同內距 */ padding: 6px 8px;
     /* 文字顏色 */ color: #37352f; 
     /* 字體大小 */ font-size: 12px; 
     /* 文字粗體 */ font-weight: 500;
