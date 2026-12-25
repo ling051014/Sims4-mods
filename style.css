@@ -328,7 +328,7 @@ body.mod-list-page {
     /* 展開後的內容靠左 */ text-align: left;
 }
 .tips {
-    /* 文字置中 */ text-align: center;
+    /* 文字靠左 */ text-align: left;
     /* 拉開資訊距離 */ margin-top: 15px;
     /* 虛線分隔 */ border-top: 1px dashed #eee;
 }
@@ -353,7 +353,7 @@ body.mod-list-page {
 /* ========【模組卡片】 設定 - 備註區塊折疊面板容器 ======== */
 .warning-accordion {
     /* 上方外距 */ margin-top: 10px;
-    /* 水平置中 */ text-align: center;
+    /* 文字靠左 */ text-align: left;
 }
 
 /* ========【模組卡片】 設定 - 備註區塊折疊按鈕本體 ======== */
@@ -362,8 +362,8 @@ body.mod-list-page {
     /* 垂直置中 */ align-items: center;
     /* 文字水平置中 */ justify-content: center;
     /* 寬度自適 */ width: fit-content;
-    /* 按鈕水平置中 */ margin: 0 auto;
-    /* 按鈕內縮 */ padding: 6px 12px;
+    /* 按鈕靠左 */ margin: 0;
+    /* 按鈕內縮 */ padding: 6px 8px 6px 0;
     /* 文字顏色 */ color: #37352f; 
     /* 字體大小 */ font-size: 12px; 
     /* 文字粗體 */ font-weight: 500;
