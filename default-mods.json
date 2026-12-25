@@ -196,7 +196,13 @@
         {
           "tag": "br"
         },
-        "\n                        S3M x PBCC_ANIMATIONS.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "S3M x PBCC_ANIMATIONS.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -204,7 +210,13 @@
         {
           "tag": "br"
         },
-        "\n                        S3M x PBCC_BG_invisible_crib.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "S3M x PBCC_BG_invisible_crib.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -220,7 +232,12 @@
             "target": "_blank"
           },
           "children": [
-            "S3M x PBCC_BG(2)_crib.package"
+            {
+              "tag": "code",
+              "children": [
+                "S3M x PBCC_BG(2)_crib.package"
+              ]
+            }
           ]
         },
         {
@@ -238,7 +255,12 @@
             "target": "_blank"
           },
           "children": [
-            "S3M x PBCC_BABY_BOTTLE.package"
+            {
+              "tag": "code",
+              "children": [
+                "S3M x PBCC_BABY_BOTTLE.package"
+              ]
+            }
           ]
         },
         {
@@ -409,7 +431,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_functional_mini_easels.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_functional_mini_easels.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -417,7 +445,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_canvas_frame_override_v1.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_canvas_frame_override_v1.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -1022,7 +1056,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_reading_addon_fix_lifedeath.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_reading_addon_fix_lifedeath.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -1354,7 +1394,14 @@
         }
       ],
       "notes": [
-        "\n                        可同時下載 Male-FreshenUp.package (男性版本)",
+        "\n                        可同時下載 ",
+        {
+          "tag": "code",
+          "children": [
+            "Male-FreshenUp.package"
+          ]
+        },
+        " (男性版本)",
         {
           "tag": "br"
         },
@@ -1450,7 +1497,13 @@
         {
           "tag": "br"
         },
-        "\n                        NoRouteFailAnimation.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "NoRouteFailAnimation.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -1458,7 +1511,13 @@
         {
           "tag": "br"
         },
-        "\n                        lazarusinashes_NoRouteFailAnimation.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "lazarusinashes_NoRouteFailAnimation.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -2647,7 +2706,13 @@
         {
           "tag": "br"
         },
-        "\n                        channel4sims - food replacements - cutting board chef station.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "channel4sims - food replacements - cutting board chef station.package"
+          ]
+        },
         {
           "tag": "br"
         },

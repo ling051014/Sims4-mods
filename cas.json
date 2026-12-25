@@ -284,7 +284,13 @@
         {
           "tag": "br"
         },
-        "\n                        !!!!![NORTHERN SIBERIA WINDS][CAS TUNING BASE] CONTROLLED POSITION MOD V2.3.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "!!!!![NORTHERN SIBERIA WINDS][CAS TUNING BASE] CONTROLLED POSITION MOD V2.3.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -855,7 +861,12 @@
                 {
                   "tag": "wbr"
                 },
-                "BaseGame.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "BaseGame.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -892,7 +903,12 @@
                 {
                   "tag": "wbr"
                 },
-                "HighSchoolYears.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "HighSchoolYears.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -908,7 +924,12 @@
                 {
                   "tag": "wbr"
                 },
-                "BG.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "BG.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -928,7 +949,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CityLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CityLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -948,7 +974,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Cats&amp;Dogs.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Cats&amp;Dogs.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -968,7 +999,12 @@
                 {
                   "tag": "wbr"
                 },
-                "IslandLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "IslandLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -988,7 +1024,12 @@
                 {
                   "tag": "wbr"
                 },
-                "SnowyEscape.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "SnowyEscape.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1008,7 +1049,12 @@
                 {
                   "tag": "wbr"
                 },
-                "ForRent.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ForRent.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1028,7 +1074,12 @@
                 {
                   "tag": "wbr"
                 },
-                "B&amp;H.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "B&amp;H.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1048,7 +1099,12 @@
                 {
                   "tag": "wbr"
                 },
-                "RoyaltyLegacy.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "RoyaltyLegacy.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1068,7 +1124,12 @@
                 {
                   "tag": "wbr"
                 },
-                "SpaDay.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "SpaDay.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1088,7 +1149,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Vampires.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Vampires.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1108,7 +1174,12 @@
                 {
                   "tag": "wbr"
                 },
-                "HomeChefHustle.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "HomeChefHustle.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1128,7 +1199,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CrystalCreations.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CrystalCreations.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1182,7 +1258,12 @@
                 {
                   "tag": "wbr"
                 },
-                "BaseGame.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "BaseGame.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1206,7 +1287,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Seasons.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Seasons.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1226,7 +1312,12 @@
                 {
                   "tag": "wbr"
                 },
-                "BaseGame.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "BaseGame.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1246,7 +1337,12 @@
                 {
                   "tag": "wbr"
                 },
-                "GetToWork.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "GetToWork.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1266,7 +1362,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CityLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CityLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1286,7 +1387,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CatsAndDogs.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CatsAndDogs.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1306,7 +1412,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Seasons.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Seasons.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1326,7 +1437,12 @@
                 {
                   "tag": "wbr"
                 },
-                "IslandLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "IslandLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1346,7 +1462,12 @@
                 {
                   "tag": "wbr"
                 },
-                "SnowyEscape.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "SnowyEscape.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1366,7 +1487,12 @@
                 {
                   "tag": "wbr"
                 },
-                "ForRent.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ForRent.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1386,7 +1512,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Businesses&amp;Hobbies.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Businesses&amp;Hobbies.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1406,7 +1537,12 @@
                 {
                   "tag": "wbr"
                 },
-                "RoyaltyLegacy.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "RoyaltyLegacy.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1426,7 +1562,12 @@
                 {
                   "tag": "wbr"
                 },
-                "DineOut.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "DineOut.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1446,7 +1587,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Vampires.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Vampires.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1466,7 +1612,12 @@
                 {
                   "tag": "wbr"
                 },
-                "HomeChefHustle.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "HomeChefHustle.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1503,7 +1654,12 @@
                 {
                   "tag": "wbr"
                 },
-                "BaseGame.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "BaseGame.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1523,7 +1679,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Seasons.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Seasons.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1552,7 +1713,12 @@
                 {
                   "tag": "wbr"
                 },
-                "LifetimeAspirations.ts4script",
+                {
+                  "tag": "code",
+                  "children": [
+                    "LifetimeAspirations.ts4script"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1568,7 +1734,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Elder.ts4script",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Elder.ts4script"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1639,7 +1810,12 @@
                 {
                   "tag": "wbr"
                 },
-                "RewardStoreChanges.ts4script",
+                {
+                  "tag": "code",
+                  "children": [
+                    "RewardStoreChanges.ts4script"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1731,7 +1907,12 @@
                 {
                   "tag": "wbr"
                 },
-                "GrowingTogether.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "GrowingTogether.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1764,7 +1945,12 @@
                 {
                   "tag": "wbr"
                 },
-                "AdventureAwaits.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "AdventureAwaits.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1793,7 +1979,12 @@
                 {
                   "tag": "wbr"
                 },
-                "GetTogether.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "GetTogether.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1822,7 +2013,12 @@
                 {
                   "tag": "wbr"
                 },
-                "GetFamous.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "GetFamous.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1851,7 +2047,12 @@
                 {
                   "tag": "wbr"
                 },
-                "DiscoverUniversity.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "DiscoverUniversity.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1880,7 +2081,12 @@
                 {
                   "tag": "wbr"
                 },
-                "EcoLifestyle.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "EcoLifestyle.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1909,7 +2115,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CottageLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CottageLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1938,7 +2149,12 @@
                 {
                   "tag": "wbr"
                 },
-                "HorseRanch.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "HorseRanch.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1967,7 +2183,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Lovestruck.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Lovestruck.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1996,7 +2217,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Life&amp;Death.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Life&amp;Death.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2025,7 +2251,12 @@
                 {
                   "tag": "wbr"
                 },
-                "EnchantedByNature.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "EnchantedByNature.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2054,7 +2285,12 @@
                 {
                   "tag": "wbr"
                 },
-                "AdventureAwaits.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "AdventureAwaits.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2083,7 +2319,12 @@
                 {
                   "tag": "wbr"
                 },
-                "OutdoorRetreat.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "OutdoorRetreat.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2112,7 +2353,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Parenthood.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Parenthood.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2141,7 +2387,12 @@
                 {
                   "tag": "wbr"
                 },
-                "JungleAdventure.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "JungleAdventure.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2170,7 +2421,12 @@
                 {
                   "tag": "wbr"
                 },
-                "StrangerVille.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "StrangerVille.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2199,7 +2455,12 @@
                 {
                   "tag": "wbr"
                 },
-                "RealmofMagic.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "RealmofMagic.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2228,7 +2489,12 @@
                 {
                   "tag": "wbr"
                 },
-                "JourneytoBatuu.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "JourneytoBatuu.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2257,7 +2523,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Werewolves.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Werewolves.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2286,7 +2557,12 @@
                 {
                   "tag": "wbr"
                 },
-                "NiftyKnitting.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "NiftyKnitting.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2315,7 +2591,12 @@
                 {
                   "tag": "wbr"
                 },
-                "BusttheDust.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "BusttheDust.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2378,7 +2659,12 @@
                 {
                   "tag": "wbr"
                 },
-                "GetFamous.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "GetFamous.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2411,7 +2697,12 @@
                 {
                   "tag": "wbr"
                 },
-                "AdventureAwaits.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "AdventureAwaits.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2444,7 +2735,12 @@
                 {
                   "tag": "wbr"
                 },
-                "KidsRoomStuff.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "KidsRoomStuff.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2473,7 +2769,12 @@
                 {
                   "tag": "wbr"
                 },
-                "GetTogether.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "GetTogether.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2502,7 +2803,12 @@
                 {
                   "tag": "wbr"
                 },
-                "DiscoverUniversity.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "DiscoverUniversity.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2531,7 +2837,12 @@
                 {
                   "tag": "wbr"
                 },
-                "EcoLifestyle.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "EcoLifestyle.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2560,7 +2871,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CottageLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CottageLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2589,7 +2905,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Lovestruck.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Lovestruck.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2618,7 +2939,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Life&amp;Death.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Life&amp;Death.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2647,7 +2973,12 @@
                 {
                   "tag": "wbr"
                 },
-                "EnchantedByNature.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "EnchantedByNature.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2676,7 +3007,12 @@
                 {
                   "tag": "wbr"
                 },
-                "AdventureAwaits.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "AdventureAwaits.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2705,7 +3041,12 @@
                 {
                   "tag": "wbr"
                 },
-                "OutdoorRetreat.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "OutdoorRetreat.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2734,7 +3075,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Strangerville.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Strangerville.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2763,7 +3109,12 @@
                 {
                   "tag": "wbr"
                 },
-                "DreamHomeDecorator.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "DreamHomeDecorator.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2792,7 +3143,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Paranormal.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Paranormal.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2837,7 +3193,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Paranormal.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Paranormal.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2883,7 +3244,12 @@
                 {
                   "tag": "wbr"
                 },
-                "CountryLiving.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "CountryLiving.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2912,7 +3278,12 @@
                 {
                   "tag": "wbr"
                 },
-                "JungleAdventure.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "JungleAdventure.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2941,7 +3312,12 @@
                 {
                   "tag": "wbr"
                 },
-                "NiftyKnitting.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "NiftyKnitting.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2987,7 +3363,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Life&amp;Death.package",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Life&amp;Death.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3029,7 +3410,12 @@
                 {
                   "tag": "wbr"
                 },
-                "Ghosts.ts4script",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Ghosts.ts4script"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3657,7 +4043,12 @@
             "★ "
           ]
         },
-        "chingyu_ZodiacSigns.ts4script",
+        {
+          "tag": "code",
+          "children": [
+            "chingyu_ZodiacSigns.ts4script"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -3671,7 +4062,12 @@
             "★ "
           ]
         },
-        "chingyu_ZodiacSigns.package",
+        {
+          "tag": "code",
+          "children": [
+            "chingyu_ZodiacSigns.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -3720,7 +4116,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                !chingyu_addon_ZodiacStrongerCompatibility.package",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "!chingyu_addon_ZodiacStrongerCompatibility.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3728,7 +4130,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                !chingyu_addon_ZodiacSubtleCompatibility.package",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "!chingyu_addon_ZodiacSubtleCompatibility.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3736,7 +4144,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Merged-Toddlers.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Merged-Toddlers.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3757,7 +4171,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                chingyu_addon_GrowUpAddSignsBySeasons_EP05.package",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "chingyu_addon_GrowUpAddSignsBySeasons_EP05.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3765,7 +4185,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                chingyu_addon_GrowUpAddSignsRandomly.package",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "chingyu_addon_GrowUpAddSignsRandomly.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -3773,7 +4199,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                chingyu_addon_ZodiacSignAutoSwitchVersion.package",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "chingyu_addon_ZodiacSignAutoSwitchVersion.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },

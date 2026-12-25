@@ -194,7 +194,11 @@
     /* 文字大小 */ font-size: 13px;
     /* 下方留白 */ margin-bottom: 3px;
 }
-.install-note-paper code {
+.install-note-paper code,
+.tips code,
+.warning-content code {
+    /* 共用等寬字體 */ font-family: monospace;
+    /* 保持檔名端正 */ font-style: normal;
     /* 文字大小 */ font-size: 11px;
     /* 長指令自動換行 */ overflow-wrap: anywhere;
 }

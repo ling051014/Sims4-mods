@@ -1311,7 +1311,13 @@
         {
           "tag": "br"
         },
-        "\n                        [UTOPYA] Pool Table a0.3.4.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "[UTOPYA] Pool Table a0.3.4.package"
+          ]
+        },
         {
           "tag": "br"
         },

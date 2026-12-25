@@ -89,7 +89,14 @@
         {
           "tag": "br"
         },
-        "\n                        「avatarcache.package」",
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "avatarcache.package"
+          ]
+        },
+        "」",
         {
           "tag": "br"
         },
@@ -97,7 +104,14 @@
         {
           "tag": "br"
         },
-        "\n                        「localthumbcache.package」\n                    "
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "localthumbcache.package"
+          ]
+        },
+        "」\n                    "
       ],
       "layout": {}
     },
@@ -343,7 +357,13 @@
             "class": "text-orange"
           },
           "children": [
-            "\n                            SimMattically_RefreshedMainMenu3_BASE.package",
+            "\n                            ",
+            {
+              "tag": "code",
+              "children": [
+                "SimMattically_RefreshedMainMenu3_BASE.package"
+              ]
+            },
             {
               "tag": "br"
             },
@@ -389,7 +409,13 @@
                 {
                   "tag": "span",
                   "children": [
-                    "\n                                SimMattically_RefreshedMainMenu3_DefaultBackground_#E7F1BFE1A7B056C9.package",
+                    "\n                                ",
+                    {
+                      "tag": "code",
+                      "children": [
+                        "SimMattically_RefreshedMainMenu3_DefaultBackground_#E7F1BFE1A7B056C9.package"
+                      ]
+                    },
                     {
                       "tag": "br"
                     },
@@ -418,7 +444,12 @@
                         "★ "
                       ]
                     },
-                    "SimMattically_LegacyBackgroundsPack.zip",
+                    {
+                      "tag": "code",
+                      "children": [
+                        "SimMattically_LegacyBackgroundsPack.zip"
+                      ]
+                    },
                     {
                       "tag": "br"
                     },
@@ -450,19 +481,44 @@
                         "class": "note-body"
                       },
                       "children": [
-                        "\n                                        CopperdaleShack_#C42FCEB070C239A7.package",
+                        "\n                                        ",
+                        {
+                          "tag": "code",
+                          "children": [
+                            "CopperdaleShack_#C42FCEB070C239A7.package"
+                          ]
+                        },
                         {
                           "tag": "br"
                         },
-                        "\n                                        Night_#92F021FF46AC24F4.package",
+                        "\n                                        ",
+                        {
+                          "tag": "code",
+                          "children": [
+                            "Night_#92F021FF46AC24F4.package"
+                          ]
+                        },
                         {
                           "tag": "br"
                         },
-                        "\n                                        RavenwoodWell_#3198D50FC98280CB.package",
+                        "\n                                        ",
+                        {
+                          "tag": "code",
+                          "children": [
+                            "RavenwoodWell_#3198D50FC98280CB.package"
+                          ]
+                        },
                         {
                           "tag": "br"
                         },
-                        "\n                                        TomarangBeach_#0FFC97DF4CAA0026.package\n                                    "
+                        "\n                                        ",
+                        {
+                          "tag": "code",
+                          "children": [
+                            "TomarangBeach_#0FFC97DF4CAA0026.package"
+                          ]
+                        },
+                        "\n                                    "
                       ]
                     },
                     "\n                                "
@@ -476,7 +532,13 @@
                     {
                       "tag": "br"
                     },
-                    "\n                                SimMattically_OriginalGameBackgroundsPack.zip",
+                    "\n                                ",
+                    {
+                      "tag": "code",
+                      "children": [
+                        "SimMattically_OriginalGameBackgroundsPack.zip"
+                      ]
+                    },
                     {
                       "tag": "br"
                     },
@@ -484,7 +546,13 @@
                     {
                       "tag": "br"
                     },
-                    "\n                                SimMattically_RefreshedMainMenu3_Optional_AlternativeLogo.package",
+                    "\n                                ",
+                    {
+                      "tag": "code",
+                      "children": [
+                        "SimMattically_RefreshedMainMenu3_Optional_AlternativeLogo.package"
+                      ]
+                    },
                     {
                       "tag": "br"
                     },
@@ -637,7 +705,13 @@
         {
           "tag": "br"
         },
-        "\n                        SimMattically_RefreshedMainMenu3_BASE.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SimMattically_RefreshedMainMenu3_BASE.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -753,7 +827,13 @@
         {
           "tag": "br"
         },
-        "\n                        [Chalk UI] Loading screens.zip",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "[Chalk UI] Loading screens.zip"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -761,7 +841,13 @@
         {
           "tag": "br"
         },
-        "\n                        00_Base UI 1 - Main - EA Notif.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "00_Base UI 1 - Main - EA Notif.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -830,7 +916,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「vyxated-Chalk'd-PhoneIcons_EA.package」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "vyxated-Chalk'd-PhoneIcons_EA.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -855,7 +948,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「2_Gallery - Text - Standalone.package」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "2_Gallery - Text - Standalone.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -863,7 +963,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「2_Gallery - Text.package」",
+                "\n                                「GFX-Text files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "2_Gallery - Text.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -871,7 +978,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「2_Gallery - Texture.package」",
+                "\n                                「Texture Files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "2_Gallery - Texture.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -892,7 +1006,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「3_World select - Text.package」",
+                "\n                                「GFX-Text files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "3_World select - Text.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -900,7 +1021,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「3_World select - Texture.package」",
+                "\n                                「Texture Files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "3_World select - Texture.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -971,7 +1099,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「0_Base UI 1 - Main - Text.package」",
+                "\n                                「GFX-Text files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "0_Base UI 1 - Main - Text.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -979,7 +1114,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「0_Base UI 1 - Main - Custom Notif.package」",
+                "\n                                「Texture Files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "0_Base UI 1 - Main - Custom Notif.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -1000,7 +1142,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「Live_2 - Notebook - Text.package」",
+                "\n                                「GFX-Text files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Live_2 - Notebook - Text.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -1008,7 +1157,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「Live_2 - Notebook - Texture.package」",
+                "\n                                「Texture Files」>「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Live_2 - Notebook - Texture.package"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -1104,7 +1260,14 @@
         {
           "tag": "br"
         },
-        "\n                        「2_Gallery - Texture.package」工坊背景",
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "2_Gallery - Texture.package"
+          ]
+        },
+        "」工坊背景",
         {
           "tag": "br"
         },
@@ -1112,7 +1275,14 @@
         {
           "tag": "br"
         },
-        "\n                        「3_World select - Texture.package」世界背景\n                    "
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "3_World select - Texture.package"
+          ]
+        },
+        "」世界背景\n                    "
       ],
       "layout": {}
     },
@@ -1198,7 +1368,14 @@
         {
           "tag": "br"
         },
-        "\n                        「0_Base UI 1 - Main - Custom Notif.package」",
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "0_Base UI 1 - Main - Custom Notif.package"
+          ]
+        },
+        "」",
         {
           "tag": "br"
         },
@@ -1210,7 +1387,14 @@
         {
           "tag": "br"
         },
-        "\n                        「Live_3 - Pickers - Change Outfit - Texture.package」",
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "Live_3 - Pickers - Change Outfit - Texture.package"
+          ]
+        },
+        "」",
         {
           "tag": "br"
         },
@@ -1300,7 +1484,14 @@
         {
           "tag": "br"
         },
-        "\n                        「Live_2 - Notebook - Texture.package」\n                    "
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "Live_2 - Notebook - Texture.package"
+          ]
+        },
+        "」\n                    "
       ],
       "layout": {}
     },
@@ -2038,7 +2229,14 @@
         }
       ],
       "notes": [
-        "\n                        只需要保留成人及兒童的 All.package 即可",
+        "\n                        只需要保留成人及兒童的 ",
+        {
+          "tag": "code",
+          "children": [
+            "All.package"
+          ]
+        },
+        " 即可",
         {
           "tag": "br"
         },
@@ -2161,7 +2359,14 @@
         {
           "tag": "br"
         },
-        "\n                        「xosdr_PhoneUI_Optional.package 」",
+        "\n                        「",
+        {
+          "tag": "code",
+          "children": [
+            "xosdr_PhoneUI_Optional.package"
+          ]
+        },
+        " 」",
         {
           "tag": "br"
         },
@@ -2210,7 +2415,13 @@
         {
           "tag": "br"
         },
-        "\n                        SulSulDUCK_PhoneWallPaper_Morandi Color.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SulSulDUCK_PhoneWallPaper_Morandi Color.package"
+          ]
+        },
         {
           "tag": "br"
         },

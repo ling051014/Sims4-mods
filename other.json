@@ -636,11 +636,23 @@
         {
           "close": "br"
         },
-        "\n                        32位元下載 ⇨ ShaderToggler_x86_101.zip",
+        "\n                        32位元下載 ⇨ ",
+        {
+          "tag": "code",
+          "children": [
+            "ShaderToggler_x86_101.zip"
+          ]
+        },
         {
           "close": "br"
         },
-        "\n                        DX9下載 ⇨ ShaderToggler.ini",
+        "\n                        DX9下載 ⇨ ",
+        {
+          "tag": "code",
+          "children": [
+            "ShaderToggler.ini"
+          ]
+        },
         {
           "close": "br"
         },
@@ -655,7 +667,13 @@
             "class": "text-red"
           },
           "children": [
-            "ini 檔案應該命名為 ShaderToggler.ini"
+            "ini 檔案應該命名為 ",
+            {
+              "tag": "code",
+              "children": [
+                "ShaderToggler.ini"
+              ]
+            }
           ]
         },
         {
@@ -795,7 +813,14 @@
         {
           "close": "br"
         },
-        "\n                        打開 SRWE 點擊左上角選擇「 TS4_x64.exe」",
+        "\n                        打開 SRWE 點擊左上角選擇「 ",
+        {
+          "tag": "code",
+          "children": [
+            "TS4_x64.exe"
+          ]
+        },
+        "」",
         {
           "close": "br"
         },
@@ -1346,7 +1371,13 @@
         }
       ],
       "notes": [
-        "Windows 7 ⇨ translator_1_4_win7_x64.7z",
+        "Windows 7 ⇨ ",
+        {
+          "tag": "code",
+          "children": [
+            "translator_1_4_win7_x64.7z"
+          ]
+        },
         {
           "tag": "br"
         },

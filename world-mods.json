@@ -342,7 +342,13 @@
         {
           "tag": "br"
         },
-        "\n                        Better Looking Npc_ADDON_LessBeards.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "Better Looking Npc_ADDON_LessBeards.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -350,7 +356,13 @@
         {
           "tag": "br"
         },
-        "\n                        Better Looking Npc_ADDON_NoArmHair.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "Better Looking Npc_ADDON_NoArmHair.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -358,7 +370,13 @@
         {
           "tag": "br"
         },
-        "\n                        Better Looking Npc_ADDON_NoChestBackHair.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "Better Looking Npc_ADDON_NoChestBackHair.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -366,7 +384,13 @@
         {
           "tag": "br"
         },
-        "\n                        Better Looking Npc_ADDON_NoLegHair.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "Better Looking Npc_ADDON_NoLegHair.package"
+          ]
+        },
         {
           "tag": "br"
         },

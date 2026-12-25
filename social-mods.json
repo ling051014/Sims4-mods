@@ -1362,7 +1362,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Main.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Main.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1380,7 +1386,12 @@
                     "★ "
                   ]
                 },
-                "MainV2.zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "MainV2.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1405,7 +1416,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Merged-All.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Merged-All.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1413,7 +1430,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Merged-All-NoVampires.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Merged-All-NoVampires.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1421,7 +1444,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Merged-Toddlers.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Merged-Toddlers.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1456,7 +1485,12 @@
                     "★ "
                   ]
                 },
-                "WakeUp (Vampire Support).zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "WakeUp (Vampire Support).zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1464,7 +1498,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                WakeUp (No Vampire Support).zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "WakeUp (No Vampire Support).zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1499,7 +1539,12 @@
                     "★ "
                   ]
                 },
-                "Toddlers.zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Toddlers.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1517,7 +1562,12 @@
                     "★ "
                   ]
                 },
-                "ToddlersWakeUp.zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ToddlersWakeUp.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1525,7 +1575,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Toddlers_DefaultWakeUp.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Toddlers_DefaultWakeUp.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1560,7 +1616,12 @@
                     "★ "
                   ]
                 },
-                "ToddlersExtras.zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ToddlersExtras.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1578,7 +1639,12 @@
                     "★ "
                   ]
                 },
-                "Morning&Night.zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Morning&Night.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1596,7 +1662,12 @@
                     "★ "
                   ]
                 },
-                "Moods.zip",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Moods.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1604,7 +1675,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                LifeSkills.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "LifeSkills.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -1612,7 +1689,13 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Vampires.zip",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "Vampires.zip"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -2316,7 +2399,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「[KawaiiStacie] Beauty & Fashion Features.ts4script」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "[KawaiiStacie] Beauty & Fashion Features.ts4script"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -2345,7 +2435,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「[KawaiiStacie] Fun Juice Features.ts4script」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "[KawaiiStacie] Fun Juice Features.ts4script"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -2374,7 +2471,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「[KawaiiStacie] Health Features.ts4script」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "[KawaiiStacie] Health Features.ts4script"
+                  ]
+                },
+                "」",
                 {
                   "close": "span"
                 },
@@ -2406,7 +2510,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「KawaiiStacie ♡ My Memories.ts4script」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "KawaiiStacie ♡ My Memories.ts4script"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -2435,7 +2546,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「[KawaiiStacie] Menstrual Cycle.ts4script」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "[KawaiiStacie] Menstrual Cycle.ts4script"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -2485,7 +2603,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「KawaiiStacie ♡ My Personality.ts4script」",
+                "\n                                「",
+                {
+                  "tag": "code",
+                  "children": [
+                    "KawaiiStacie ♡ My Personality.ts4script"
+                  ]
+                },
+                "」",
                 {
                   "tag": "br"
                 },
@@ -3049,7 +3174,13 @@
         {
           "tag": "br"
         },
-        "\n                        [medio] - Gradual Pregnancy Bump Changes 1.0.3A.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "[medio] - Gradual Pregnancy Bump Changes 1.0.3A.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -3057,7 +3188,13 @@
         {
           "tag": "br"
         },
-        "\n                        [medio] - Gradual Pregnancy Bump Changes 1.0.3B.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "[medio] - Gradual Pregnancy Bump Changes 1.0.3B.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -3523,7 +3660,7 @@
             "class": "text-green"
           },
           "children": [
-            "兼容"
+            "相容"
           ]
         },
         " v1.1版本",
@@ -3799,7 +3936,7 @@
             "class": "text-green"
           },
           "children": [
-            "兼容"
+            "相容"
           ]
         },
         " v1.9.9版本",
@@ -4386,7 +4523,7 @@
             "class": "text-green"
           },
           "children": [
-            "兼容"
+            "相容"
           ]
         },
         " v2版本",
@@ -4660,7 +4797,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_mirrorphoto_posepack_male.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_mirrorphoto_posepack_male.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -4668,7 +4811,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_mirrorphoto_posepack_female.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_mirrorphoto_posepack_female.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -4676,7 +4825,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_mirrorphoto_phone.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_mirrorphoto_phone.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -4701,7 +4856,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_mirrorphoto_v2_genderneutral.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_mirrorphoto_v2_genderneutral.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -4709,7 +4870,13 @@
         {
           "tag": "br"
         },
-        "\n                        simkatu_mirrorphoto.package",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_mirrorphoto.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -5497,7 +5664,13 @@
             "class": "text-orange"
           },
           "children": [
-            "A_Core.package 和 .ts4script ➜ 必裝核心檔案"
+            {
+              "tag": "code",
+              "children": [
+                "A_Core.package"
+              ]
+            },
+            " 和 .ts4script ➜ 必裝核心檔案"
           ]
         },
         {
@@ -5946,7 +6119,7 @@
             "class": "text-green"
           },
           "children": [
-            "兼容"
+            "相容"
           ]
         },
         " v7.7版本",
@@ -6114,7 +6287,13 @@
         {
           "tag": "br"
         },
-        "\n                        (後綴 ) MODULE_Allergies.package",
+        "\n                        (後綴 ) ",
+        {
+          "tag": "code",
+          "children": [
+            "MODULE_Allergies.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -6122,7 +6301,13 @@
         {
           "tag": "br"
         },
-        "\n                        (後綴 ) Injury.package",
+        "\n                        (後綴 ) ",
+        {
+          "tag": "code",
+          "children": [
+            "Injury.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -6130,7 +6315,13 @@
         {
           "tag": "br"
         },
-        "\n                        (後綴 ) Pregnancy.package",
+        "\n                        (後綴 ) ",
+        {
+          "tag": "code",
+          "children": [
+            "Pregnancy.package"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -6299,7 +6490,14 @@
         {
           "tag": "br"
         },
-        "\n                        ( adeepindigo_base_generalpiemenus_v3.package )",
+        "\n                        ( ",
+        {
+          "tag": "code",
+          "children": [
+            "adeepindigo_base_generalpiemenus_v3.package"
+          ]
+        },
+        " )",
         {
           "tag": "br"
         },
@@ -6314,7 +6512,13 @@
             "class": "text-orange"
           },
           "children": [
-            "CORE.package 和 .ts4script ➜ 必裝核心檔案"
+            {
+              "tag": "code",
+              "children": [
+                "CORE.package"
+              ]
+            },
+            " 和 .ts4script ➜ 必裝核心檔案"
           ]
         },
         {
