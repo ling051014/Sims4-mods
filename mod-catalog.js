@@ -167,7 +167,7 @@
             '<div class="details">'
         );
         for (const field of mod.fields)
-            rows.push('<div class="info-row"><strong>' + field.label + '</strong>' +
+            rows.push('<div class="info-row' + (field.label.startsWith('模組主體') ? ' mod-primary-file' : '') + '"><strong>' + field.label + '</strong>' +
                 rich(field.value) + '</div>');
         rows.push('</div>');
         if (!layout.notesOutside && notes) rows.push(notes);
@@ -184,6 +184,7 @@
             image.decoding = 'async';
         }
         for (const video of card.querySelectorAll('video')) video.preload = 'none';
+        window.L1nGCopyUI.prepareCard(card);
         return card;
     }
 

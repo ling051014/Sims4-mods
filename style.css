@@ -1774,3 +1774,82 @@ td.table-copy-active {
     .home-mod-catalog-tools .mod-sort-bar { margin-left: auto; }
     .home-mod-catalog-meta { padding: 0 12px; margin-bottom: -26px; }
 }
+
+/* ========【共用複製回饋】 設定 - 模組整理配色與卡片檔名 ======== */
+/* SVG 筆劃動畫：複製輪廓收回、勾號寫出、停留後依路徑復原。 */
+.l1ng-copy-glyph { display:block; width:20px; height:20px; flex:0 0 20px; overflow:visible; }
+.l1ng-copy-stroke, .l1ng-check-stroke { fill:none; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; }
+.l1ng-copy-stroke { stroke:currentColor; stroke-dashoffset:0; }
+.l1ng-check-stroke { stroke:#66ad8a; stroke-dashoffset:var(--stroke-hide); stroke-width:2.2; }
+.l1ng-copy-running .l1ng-copy-stroke { animation:l1ngTraceCopy 3.8s linear both; }
+.l1ng-copy-running .l1ng-check-stroke { animation:l1ngTraceCheck 3.8s linear both; }
+@keyframes l1ngTraceCopy {
+  0%,8% { stroke-dashoffset:0; }
+  8.01% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.4,0,.8,.7); }
+  23%,76% { stroke-dashoffset:var(--stroke-hide); }
+  76.01% { stroke-dashoffset:var(--stroke-hide); animation-timing-function:cubic-bezier(.2,.3,.2,1); }
+  91%,100% { stroke-dashoffset:0; }
+}
+@keyframes l1ngTraceCheck {
+  0%,22% { stroke-dashoffset:var(--stroke-hide); }
+  22.01% { stroke-dashoffset:var(--stroke-hide); animation-timing-function:cubic-bezier(.25,.35,.3,1); }
+  37%,67% { stroke-dashoffset:0; }
+  67.01% { stroke-dashoffset:0; animation-timing-function:cubic-bezier(.5,.05,.8,.7); }
+  82%,100% { stroke-dashoffset:var(--stroke-hide); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .l1ng-copy-running .l1ng-copy-stroke, .l1ng-copy-running .l1ng-check-stroke { animation:none; }
+  .l1ng-copy-running .l1ng-copy-stroke { stroke-dashoffset:var(--stroke-hide); }
+  .l1ng-copy-running .l1ng-check-stroke { stroke-dashoffset:0; }
+}
+.mod-card .mod-file-copy {
+    /* 文字顏色 */ color: inherit;
+    /* 可點擊提示 */ cursor: pointer;
+}
+.mod-card .mod-file-copy:hover,
+.mod-card .mod-file-copy:focus-visible {
+    /* 與網站連結共用色系 */ color: #55acee;
+    /* 可辨識的操作提示 */ text-decoration: underline dotted;
+}
+.mod-copy-button {
+    /* 與連結同行 */ display: inline-flex;
+    /* 垂直置中 */ vertical-align: middle;
+    /* 保留點擊空間 */ padding: 2px;
+    /* 圓角弧度 */ border-radius: 4px;
+    /* 與檔名分開 */ margin-left: 4px;
+    /* 不使用一整塊底色 */ background: transparent;
+    /* 移除原生邊框 */ border: 0;
+    /* 低調的圖示顏色 */ color: #999;
+    /* 文字與圖示不換行 */ white-space: nowrap;
+}
+.mod-copy-button .l1ng-copy-glyph {
+    /* 卡片中使用輕量尺寸 */ width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+}
+.mod-copy-button:hover,
+.mod-copy-button:focus-visible {
+    /* 與卡片連結配色一致 */ color: #55acee;
+    /* 柔和背景 */ background: #f5faff;
+}
+.mod-copy-feedback {
+    /* 固定於視窗避免卡片 overflow 裁切 */ position: fixed;
+    z-index: 10001;
+    /* 圖示及文字同行 */ display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    /* 柔和視覺 */ color: #666;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    padding: 5px 8px;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.mod-copy-feedback .l1ng-copy-glyph { width: 15px; height: 15px; flex: 0 0 15px; }
+@media (pointer: coarse) {
+    .mod-copy-button { padding: 5px; }
+}

@@ -239,56 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// ========【複製按鈕】 設定 - 關鍵字清單使用統一 SVG 筆劃動畫 ========
-const copyAnimationTimers = new WeakMap();
-document.addEventListener('click', async (event) => {
-    const button = event.target.closest('.copy-btn[data-copy]');
-    if (!button) return;
-    const value = button.dataset.copy;
-    if (!value) return;
-
-    let copied = false;
-    try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            await navigator.clipboard.writeText(value);
-            copied = true;
-        }
-    } catch (_) {
-        // 剪貼簿權限不足時改試舊式複製方法。
-    }
-    if (!copied) {
-        const textarea = document.createElement('textarea');
-        textarea.value = value;
-        textarea.setAttribute('readonly', '');
-        textarea.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try { copied = document.execCommand('copy'); } catch (_) {}
-        textarea.remove();
-    }
-    if (!copied) {
-        button.title = '複製失敗，請手動複製';
-        return;
-    }
-
-    if (navigator.vibrate) navigator.vibrate(80);
-    const glyph = button.querySelector('.l1ng-copy-glyph');
-    const previous = copyAnimationTimers.get(button);
-    if (previous) clearTimeout(previous);
-    if (glyph) {
-        glyph.classList.remove('l1ng-copy-running');
-        void glyph.getBoundingClientRect();
-        glyph.classList.add('l1ng-copy-running');
-    }
-    button.title = '已複製！';
-    button.setAttribute('aria-label', '已複製 ' + value);
-    copyAnimationTimers.set(button, setTimeout(() => {
-        if (glyph) glyph.classList.remove('l1ng-copy-running');
-        button.title = '點擊複製';
-        button.setAttribute('aria-label', '複製 ' + value);
-    }, 3900));
-});
-
 // ========【DLC對照表】 設定 - 載入外部 HTML ========
 function loadDLCTable(containerId, callback) {
     // 取得目標容器
