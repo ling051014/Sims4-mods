@@ -126,7 +126,6 @@
     width:32px; height:32px; padding:6px; border:0; border-radius:7px;
     background:transparent; color:#657786; cursor:pointer;
 }
-.keyword-copy .copy-btn:hover { background:#f5faff; color:#55acee; }
 .keyword-copy .copy-btn:focus-visible { outline:2px solid #55acee; outline-offset:2px; }
 /* ========【響應式】 設定 - 手機直向優化 ======== */
 @media (max-width: 600px) and (orientation: portrait) {

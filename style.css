@@ -1828,9 +1828,10 @@ td.table-copy-active {
     flex: 0 0 15px;
 }
 .mod-copy-button:hover,
-.mod-copy-button:focus-visible {
-    /* 與卡片連結配色一致 */ color: #55acee;
-    /* 柔和背景 */ background: #f5faff;
+.mod-copy-button:focus-visible,
+.keyword-copy .copy-btn:hover,
+.keyword-copy .copy-btn:focus-visible {
+    /* 主體與關鍵字共用 SVG 懸停顏色；不增加背景 */ color: #55acee;
 }
 .mod-copy-feedback {
     /* 固定於視窗避免卡片 overflow 裁切 */ position: fixed;
