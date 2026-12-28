@@ -3764,17 +3764,190 @@
             "class": "text-orange"
           },
           "children": [
-            "Kemzima_ResponsiblePregnancy_CoreModule_REQUIRED",
-            {
-              "tag": "br"
-            },
-            "\n                            ⤷ 必裝核心檔案"
+            "Kemzima_ResponsiblePregnancy_CoreModule_REQUIRED ➜ 必裝核心檔案"
           ]
         },
         {
           "tag": "br"
         },
-        "\n                    "
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "Kemzima_ResponsiblePregnancy_CoreSTRINGS_REQUIRED ➜ 必裝字串檔案"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            "\n                            ",
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "其他附加檔案 (可根據自己的需求下載 )"
+                  ]
+                }
+              ]
+            },
+            "\n                            ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module1-SubstanceAbuse ➜ 酒精、菸品及藥物使用風險",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module2-Caffeine ➜ 咖啡因攝取及孕期失眠",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module3-Toxoplasmosis ➜ 弓形蟲感染風險",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module4-HealthyEating ➜ 健康飲食及孕期營養",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module5-PrenatalExertion ➜ 孕期運動、補水及體溫 (需春夏秋冬)",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module6_HouseholdChores ➜ 家務勞動、坐骨神經痛及有害物質接觸",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "Module7-NewbornComplications ➜ 新生兒健康併發症 (需搭配 M1–M6 任一模組)",
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                "(EXTRA)_Kemzima_Adeepindigo_DevelopmentalDelay ➜ 新生兒發展遲緩 (需 Divergent Sims)",
+                {
+                  "tag": "br"
+                },
+                "\n                            "
+              ]
+            },
+            "\n                        "
+          ]
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "★ "
+          ]
+        },
+        "為目前已下載檔案\n                    "
       ],
       "layout": {}
     },
@@ -3990,7 +4163,23 @@
         {
           "tag": "br"
         },
-        "\n                        與 medio 的 Gradual Pregnant Belly Changes mod 相容\n                    "
+        "\n                        NoHugeBelly_Small ➜ 第一 / 二 / 三孕期及生產分別縮小 60% / 50% / 35%",
+        {
+          "tag": "br"
+        },
+        "\n                        NoHugeBelly_Small_SlightlyBiggerBelly ➜ 第一 / 二 / 三孕期及生產分別縮小 40% / 35% / 25%",
+        {
+          "tag": "br"
+        },
+        "\n                        NoHugeBelly_Small_FirstTrimesterOnly ➜ 第一孕期縮小 40%，第二、三孕期維持 EA 原版",
+        {
+          "tag": "br"
+        },
+        "\n                        ABitBiggerThanEAsBelly ➜ 第一 / 二 / 三孕期分別增大 25% / 15% / 10%",
+        {
+          "tag": "br"
+        },
+        "\n                        與 medio 的 Gradual Pregnancy Bump Changes mod 相容\n                    "
       ],
       "layout": {}
     },
@@ -5415,7 +5604,7 @@
             "target": "_blank"
           },
           "children": [
-            "咩梨MIELI_（果园汉化组）"
+            "咩梨MIELI_ (果园汉化组)"
           ]
         }
       ],
@@ -5425,7 +5614,7 @@
           "url": "https://www.patreon.com/SACRIFICIAL"
         },
         {
-          "name": "咩梨MIELI_（果园汉化组）",
+          "name": "咩梨MIELI_ (果园汉化组)",
           "url": "https://www.patreon.com/orchardsims"
         }
       ],
@@ -5501,15 +5690,6 @@
             "2026.05.06"
           ]
         }
-      ],
-      "notes": [
-        "\n                        ",
-        "與已有浪漫關係的市民 ➜ 浪漫，可相擁賞雲或觀星，並依日夜變化獲得不同心情",
-        {
-          "tag": "br"
-        },
-        "\n                        ",
-        "\n                    "
       ],
       "layout": {}
     },
