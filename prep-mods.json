@@ -845,7 +845,7 @@
                 "target": "_blank"
               },
               "children": [
-                "adeepindigo_basemod_sharedutilies_v1.8.zip"
+                "adeepindigo_basemod_sharedutilies_v1.9.1.zip"
               ]
             }
           ]
@@ -874,13 +874,13 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "v1.8"
+            "v1.9.1"
           ]
         },
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.11.12"
+            "2026.12.26"
           ]
         }
       ],

@@ -3421,13 +3421,13 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "v2.986"
+            "v3"
           ]
         },
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.09.07"
+            "2026.12.26"
           ]
         }
       ],
@@ -3452,7 +3452,7 @@
             "class": "text-orange"
           },
           "children": [
-            "M0_CoreLibrary ➜ 必裝核心檔案"
+            "M00_CoreLibrary_REQUIRED ➜ 必裝核心檔案"
           ]
         },
         {
@@ -3490,19 +3490,19 @@
                 "class": "warning-content"
               },
               "children": [
-                "\n                                M1_PregnancyPreferences&Impact ➜ 家庭偏好和懷孕反應",
+                "\n                                M01_FamilyPreferences&Impact ➜ 家庭偏好和懷孕反應",
                 {
                   "tag": "br"
                 },
-                "\n                                M2_Fertility&Protection ➜ 生育與保護",
+                "\n                                M02_Fertility&Protection ➜ 生育與保護",
                 {
                   "tag": "br"
                 },
-                "\n                                M3_WooHooTransmittedDiseases ➜ 嘿咻傳染病",
+                "\n                                M03_WooHooTransmittedDiseases ➜ 嘿咻傳染病",
                 {
                   "tag": "br"
                 },
-                "\n                                M4_PaternityTesting ➜ 親子鑑定和事件",
+                "\n                                M04_PaternityTesting ➜ 親子鑑定和事件",
                 {
                   "tag": "br"
                 },
@@ -3516,23 +3516,23 @@
                     "★ "
                   ]
                 },
-                "M5_TeenPregnancy ➜ 青少年懷孕和反應",
+                "M05_TeenPregnancy ➜ 青少年懷孕和反應",
                 {
                   "tag": "br"
                 },
-                "\n                                M6_TemporarySeparations ➜ 臨時分居 / 關係破裂",
+                "\n                                M06_TemporarySeparations ➜ 臨時分居 / 關係破裂",
                 {
                   "tag": "br"
                 },
-                "\n                                M7_Cheating (Infidelity) Expansion & Overhaul ➜ 欺騙 (不忠 ) 擴展與大修",
+                "\n                                M07_Cheating(Infidelity)&JealousyOverhaul ➜ 欺騙 (不忠 ) 擴展與大修",
                 {
                   "tag": "br"
                 },
-                "\n                                M8_Insemination&Surrogacy ➜ 授精與代孕",
+                "\n                                M08_Insemination&Surrogacy ➜ 授精與代孕",
                 {
                   "tag": "br"
                 },
-                "\n                                M9_AdoptionOverhaul ➜ 領養擴展和大修",
+                "\n                                M09_AdoptionExpansion ➜ 領養擴展和大修",
                 {
                   "tag": "br"
                 },
@@ -3572,11 +3572,11 @@
                     "★ "
                   ]
                 },
-                "M14_Pregnancy&FamilyTweaks ➜ 懷孕調整",
+                "M14_PregnancyTweaks&Special ➜ 懷孕調整",
                 {
                   "tag": "br"
                 },
-                "\n                                M15_DatingLife&RomanceTweaks ➜ 約會生活與浪漫調整",
+                "\n                                M15_Romances&Friendships ➜ 約會生活與浪漫調整",
                 {
                   "tag": "br"
                 },
@@ -3698,7 +3698,7 @@
                 "target": "_blank"
               },
               "children": [
-                "Kemzima_ResponsiblePregnancy_v6.1.zip"
+                "Kemzima_ResponsiblePregnancy_v7.zip"
               ]
             }
           ]
@@ -3733,13 +3733,13 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "v6.1"
+            "v7"
           ]
         },
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.09.07"
+            "2026.12.26"
           ]
         }
       ],
@@ -3764,7 +3764,7 @@
             "class": "text-orange"
           },
           "children": [
-            "Kemzima_ResponsiblePregnancy_CoreModule_REQUIRED ➜ 必裝核心檔案"
+            "Kemzima_ResponsiblePregnancy_CoreModule_REQUIRED.v7 ➜ 必裝核心檔案"
           ]
         },
         {
@@ -6974,7 +6974,7 @@
                 "target": "_blank"
               },
               "children": [
-                "adeepindigo_gameplaymods_EducationOverhaul_v6.6.2_BG_EANoSetUniforms.zip"
+                "adeepindigo_gameplaymods_EducationOverhaul_v6.6.3_BG_EANoSetUniforms.zip"
               ]
             }
           ]
@@ -7018,13 +7018,13 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "Apr 14, 2025"
+            "v6.6.3"
           ]
         },
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.10.20"
+            "2026.12.26"
           ]
         }
       ],
@@ -8230,7 +8230,7 @@
                 "target": "_blank"
               },
               "children": [
-                "Pandasama_ChildBirth_mod_v1.972.zip"
+                "Pandasama_ChildBirth_v1.983.zip"
               ]
             }
           ]
@@ -8265,13 +8265,13 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "v1.972"
+            "v1.983"
           ]
         },
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.09.23"
+            "2026.12.26"
           ]
         }
       ],
