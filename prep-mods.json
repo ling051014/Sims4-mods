@@ -882,10 +882,10 @@
       ],
       "preview": [
         {
-          "tag": "span",
-          "children": [
-            "暫無預覽圖"
-          ]
+          "tag": "img",
+          "attrs": {
+            "src": "preview/prep/.jpg"
+          }
         }
       ],
       "fields": [
