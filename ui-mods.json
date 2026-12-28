@@ -2407,7 +2407,13 @@
         {
           "tag": "br"
         },
-        "\n                        SulSulDUCK_xosdr_PhoneUI_Icons&Text_VerC",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SulSulDUCK_xosdr_PhoneUI_Icons&Text_VerC"
+          ]
+        },
         {
           "tag": "br"
         },
