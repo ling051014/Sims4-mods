@@ -2331,6 +2331,10 @@
         {
           "tag": "br"
         },
+        "\n                        使用期間需保持 Yamice Desktop 開啟才會生效",
+        {
+          "tag": "br"
+        },
         "\n                        ",
         {
           "tag": "details",
@@ -2588,6 +2592,10 @@
             "需下載XML注入器"
           ]
         },
+        {
+          "tag": "br"
+        },
+        "\n                        使用期間需保持 SomniaCraft Desktop 開啟才會生效",
         {
           "tag": "br"
         },
