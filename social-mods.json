@@ -1936,7 +1936,7 @@
                 "target": "_blank"
               },
               "children": [
-                "SimSoul正式版v8.9_Windows_繁體.zip"
+                "SimSoul正式版v9.3.1_Windows_繁體.zip"
               ]
             }
           ]
@@ -1960,13 +1960,13 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "v8.9"
+            "v9.3.1"
           ]
         },
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.07.31"
+            "2026.08.24"
           ]
         }
       ],
@@ -2276,32 +2276,40 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://github.com/56273/yamice_lpice/releases/tag/v1.2.4",
+                "href": "https://pan.baidu.com/s/16KF9YLqJO1ztBvIVuDJw6g?pwd=qvah",
                 "target": "_blank"
               },
               "children": [
-                "yamice.zip"
+                "yamice_win_1.2.4（含mod和桌面端）.zip"
               ]
             },
-            {
-              "tag": "br"
-            },
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://github.com/56273/yamice_lpice/releases/tag/v1.2.4",
-                "target": "_blank"
-              },
-              "children": [
-                "Yamice_win_1.2.4.zip"
-              ]
-            }
+            " 提取碼 : qvah"
           ]
         },
         {
           "label": "備用下載 ｜",
           "value": [
-            "無"
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://gitee.com/lpice/yamaice-update/releases/tag/v1.2.4",
+                "target": "_blank"
+              },
+              "children": [
+                "Gitee"
+              ]
+            },
+            " / ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://github.com/56273/yamice_lpice/releases",
+                "target": "_blank"
+              },
+              "children": [
+                "GitHub"
+              ]
+            }
           ]
         },
         {
