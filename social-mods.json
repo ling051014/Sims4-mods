@@ -8791,6 +8791,284 @@
         }
       ],
       "layout": {}
+    },
+    {
+      "id": "social-mods-060",
+      "order": 60,
+      "title": [
+        "No Auto Dance",
+        {
+          "tag": "br"
+        },
+        "禁止自主跳舞"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/ClaudiaSharon",
+            "target": "_blank"
+          },
+          "children": [
+            "ClaudiaSharon"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "ClaudiaSharon",
+          "url": "https://www.patreon.com/ClaudiaSharon"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/ClaudiaSharon/posts/no-autonomous-86761482",
+                "target": "_blank"
+              },
+              "children": [
+                "ClaudiaSharon_NoAutoDance.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.05.28"
+          ]
+        }
+      ],
+      "notes": [
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載LOT51核心庫"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            "\n                            ",
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "其他可自由選擇搭配下載"
+                  ]
+                }
+              ]
+            },
+            "\n                            ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoClean2025.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主清潔",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoDrinksorThirst2025.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主喝飲料及解渴",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoGrabFoodGrillOrCooking2025.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主拿食物、烤肉及烹飪",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoPhone2025.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主使用手機",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoPC2025.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主使用電腦",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoReadGrabBook.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主閱讀及拿取書籍",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoBeachTowel_Interactions_(IslandLiving+LOT51).package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主使用海灘浴巾（需要島嶼生活）",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoCoffeeorTea_(LOT51).package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主喝咖啡或茶",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "ClaudiaSharon_NoAutoDoYoga_(LOT51).package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "\n                                ⤷ 禁止自主做瑜珈",
+                {
+                  "tag": "br"
+                },
+                "\n                            "
+              ]
+            },
+            "\n                        "
+          ]
+        },
+        "\n                    "
+      ],
+      "layout": {}
     }
   ]
 }
