@@ -2841,7 +2841,34 @@
             "2種版本擇一下載"
           ]
         },
-        "\n                    "
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SimMattically_BetterSimologyPanel_v1.2.2.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ 一般版本",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SimMattically_BetterSimologyPanel_v1.2.4_withUICheatsExtension.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ UI Cheats Extension 相容版本\n                    "
       ],
       "layout": {}
     }
