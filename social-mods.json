@@ -4163,19 +4163,59 @@
         {
           "tag": "br"
         },
-        "\n                        NoHugeBelly_Small ➜ 第一 / 二 / 三孕期及生產分別縮小 60% / 50% / 35%",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_CF.zip"
+          ]
+        },
         {
           "tag": "br"
         },
-        "\n                        NoHugeBelly_Small_SlightlyBiggerBelly ➜ 第一 / 二 / 三孕期及生產分別縮小 40% / 35% / 25%",
+        "\n                        ⤷ 第一孕期 -60%、第二孕期 -50%、第三孕期及生產 -35%",
         {
           "tag": "br"
         },
-        "\n                        NoHugeBelly_Small_FirstTrimesterOnly ➜ 第一孕期縮小 40%，第二、三孕期維持 EA 原版",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_SlightlyBiggerBelly_CF.zip"
+          ]
+        },
         {
           "tag": "br"
         },
-        "\n                        ABitBiggerThanEAsBelly ➜ 第一 / 二 / 三孕期分別增大 25% / 15% / 10%",
+        "\n                        ⤷ 第一孕期 -40%、第二孕期 -35%、第三孕期及生產 -25%",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_FirstTrimesterOnly_CF.zip"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ 第一孕期 -40%、第二及第三孕期維持 EA 原版",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "LittleMsSam_PregnancyOverhaul_ABitBiggerThanEAsBelly_CF.zip"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ 第一孕期 +25%、第二孕期 +15%、第三孕期 +10%",
         {
           "tag": "br"
         },
