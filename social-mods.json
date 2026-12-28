@@ -2556,18 +2556,18 @@
         {
           "tag": "a",
           "attrs": {
-            "href": "https://www.patreon.com/SomniaCraft",
+            "href": "https://www.patreon.com/cw/SomniaCraft",
             "target": "_blank"
           },
           "children": [
-            "SomniaCraft"
+            "somnia"
           ]
         }
       ],
       "authors": [
         {
-          "name": "SomniaCraft",
-          "url": "https://www.patreon.com/SomniaCraft"
+          "name": "somnia",
+          "url": "https://www.patreon.com/cw/SomniaCraft"
         }
       ],
       "preview": [
