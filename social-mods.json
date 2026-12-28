@@ -4187,6 +4187,15 @@
         },
         "\n                        ",
         {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "★ "
+          ]
+        },
+        {
           "tag": "code",
           "children": [
             "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_SlightlyBiggerBelly_CF.zip"
@@ -4227,6 +4236,17 @@
         {
           "tag": "br"
         },
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "★ "
+          ]
+        },
+        "為目前已下載檔案",
         "\n                    "
       ],
       "layout": {}
