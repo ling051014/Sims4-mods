@@ -23,8 +23,8 @@ async function loadKeywords(placeholderId, categoryList) {
             // 【產生架構】定義主包裝容器
             let html = `
             <div class="keyword-side-wrapper">
-                <div class="keyword-side-tab">關鍵字</div>
-                <div class="keyword-cat-list">
+                <button type="button" class="keyword-side-tab" aria-expanded="false" aria-controls="${placeholderId}-keyword-categories">關鍵字</button>
+                <div class="keyword-cat-list" id="${placeholderId}-keyword-categories">
             `;
 
             // 【迴圈生成】依照類別建立膠囊
@@ -35,8 +35,8 @@ async function loadKeywords(placeholderId, categoryList) {
                 // 【建立膠囊】注入階梯延遲變數
                 html += `
                 <div class="keyword-cat" style="--delay: ${index * 0.08}s">
-                    <div class="keyword-cat-trigger">${catName}</div>
-                    <div class="keyword-cat-content">
+                    <button type="button" class="keyword-cat-trigger" aria-expanded="false" aria-controls="${placeholderId}-keyword-cat-${index}">${catName}</button>
+                    <div class="keyword-cat-content" id="${placeholderId}-keyword-cat-${index}">
                         <table class="keyword-table">
                             ${list.map(i => `
                                 <tr>
@@ -56,29 +56,69 @@ async function loadKeywords(placeholderId, categoryList) {
             html += `</div></div>`;
             placeholder.innerHTML = html;
 
-            // 【獲取物件】抓取側邊列與膠囊
+            // 【共用展開狀態】滑鼠懸停、觸控與鍵盤共用同一組分類狀態
             const wrapper = placeholder.querySelector('.keyword-side-wrapper');
-            const cats = wrapper.querySelectorAll('.keyword-cat');
+            const tab = wrapper.querySelector('.keyword-side-tab');
+            const list = wrapper.querySelector('.keyword-cat-list');
+            const cats = Array.from(wrapper.querySelectorAll('.keyword-cat'));
+            const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+            const setActive = selected => {
+                wrapper.classList.toggle('cat-selected', Boolean(selected));
+                cats.forEach(cat => {
+                    const active = cat === selected;
+                    cat.classList.toggle('active', active);
+                    cat.querySelector('.keyword-cat-trigger').setAttribute('aria-expanded', String(active));
+                    cat.querySelector('.keyword-cat-content').inert = !active;
+                });
+            };
+            const setOpen = open => {
+                wrapper.classList.toggle('is-open', open);
+                tab.setAttribute('aria-expanded', String(open));
+                list.inert = !open;
+                if (!open) setActive(null);
+            };
 
-            // 【事件綁定】滑入膠囊進行切換
+            // 【主標籤】桌機維持懸停，觸控／鍵盤按下切換
+            tab.addEventListener('click', event => {
+                if (!canHover.matches || event.detail === 0) {
+                    setOpen(!wrapper.classList.contains('is-open'));
+                }
+            });
+            wrapper.addEventListener('mouseenter', () => {
+                if (canHover.matches) setOpen(true);
+            });
+            wrapper.addEventListener('mouseleave', () => {
+                if (canHover.matches) {
+                    setOpen(false);
+                }
+            });
+
+            // 【分類膠囊】桌機懸停互斥，手機同分類再次點擊收合
             cats.forEach(cat => {
+                const trigger = cat.querySelector('.keyword-cat-trigger');
                 cat.addEventListener('mouseenter', () => {
-                    // 【啟動模式】加入選取狀態類別
-                    wrapper.classList.add('cat-selected');
-                    // 【互斥邏輯】移除其他 active
-                    cats.forEach(c => c.classList.remove('active'));
-                    // 【設定狀態】標記當前為 active
-                    cat.classList.add('active');
+                    if (canHover.matches) setActive(cat);
+                });
+                trigger.addEventListener('click', event => {
+                    if (!canHover.matches || event.detail === 0) {
+                        setOpen(true);
+                        setActive(cat.classList.contains('active') ? null : cat);
+                    }
                 });
             });
 
-            // 【滑出重置】離開區域即重置
-            wrapper.addEventListener('mouseleave', () => {
-                // 【移除模式】離開區域即關閉
-                wrapper.classList.remove('cat-selected');
-                // 【清除狀態】重置所有 active
-                cats.forEach(c => c.classList.remove('active'));
+            // 【收合】外部點擊或 Esc 皆關閉，複製按鈕在面板內不觸發關閉
+            document.addEventListener('pointerdown', event => {
+                if (!wrapper.contains(event.target)) setOpen(false);
             });
+            wrapper.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    setOpen(false);
+                    tab.focus();
+                }
+            });
+            canHover.addEventListener('change', () => setOpen(false));
+            setOpen(false);
         })
         
         // 【異常捕獲】處理錯誤提示顯示

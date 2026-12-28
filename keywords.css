@@ -9,6 +9,7 @@
 /* ========【關鍵字側邊索引模組】 設定 - 層次一：常駐標題 ======== */
 .keyword-side-tab {
     /* 區塊顯示 */ display: inline-block;
+    /* 原生按鈕重設 */ appearance: none; border: 0; font-family: inherit; font-size: inherit; color: inherit; cursor: pointer;
     /* 內距設定 */ padding: 15px 18px;
     /* 背景顏色 */ background: rgba(255,255,255,.88);
     /* 圓弧外型 */ border-radius: 0 20px 20px 0;
@@ -38,6 +39,7 @@
     /* 陰影效果 */ box-shadow: 0 3px 12px rgba(0,0,0,.08);
     /* 初始狀態 */ transform: translateX(-120%);
     /* 透明效果 */ opacity: 0;
+    /* 收合時不接受誤觸 */ pointer-events: none;
     /* 效能優化 */ will-change: transform;
     /* 動畫過渡 */
     transition:
@@ -49,9 +51,17 @@
 }
 
 /* ========【關鍵字側邊索引模組】 設定 - 滑入觸發顯示 ======== */
-.keyword-side-wrapper:hover .keyword-cat {
-    /* 位移重置 */ transform: translateX(0);
-    /* 完全顯示 */ opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+    .keyword-side-wrapper:hover .keyword-cat {
+        /* 位移重置 */ transform: translateX(0);
+        /* 完全顯示 */ opacity: 1;
+        pointer-events: auto;
+    }
+}
+.keyword-side-wrapper.is-open .keyword-cat {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
 }
 
 /* ========【關鍵字側邊索引模組】 設定 - 選取模式微縮 ======== */
@@ -67,6 +77,7 @@
 
 /* ========【關鍵字側邊索引模組】 設定 - 觸發區塊配置 ======== */
 .keyword-cat-trigger {
+    /* 原生按鈕重設 */ display:block; width:100%; appearance:none; border:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer;
     /* 內距設定 */ padding: 11px 16px;
     /* 文字不換行 */ white-space: nowrap;
     /* 字體加粗 */ font-weight: 600;
@@ -127,6 +138,33 @@
     background:transparent; color:#657786; cursor:pointer;
 }
 .keyword-copy .copy-btn:focus-visible { outline:2px solid #55acee; outline-offset:2px; }
+/* ========【響應式】 設定 - 觸控展開與可捲動內容 ======== */
+@media (hover: none), (pointer: coarse) {
+    .keyword-side-wrapper.is-open .keyword-cat-list {
+        max-height: calc(80dvh - 62px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        padding-bottom: 8px;
+    }
+    .keyword-cat {
+        max-width: 94vw;
+    }
+    .keyword-cat.active {
+        max-height: min(800px, 63dvh);
+    }
+    .keyword-cat.active .keyword-cat-content {
+        max-width: 94vw;
+        max-height: min(800px, 55dvh);
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    .keyword-side-wrapper.cat-selected .keyword-cat:not(.active) {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
 /* ========【響應式】 設定 - 手機直向優化 ======== */
 @media (max-width: 600px) and (orientation: portrait) {
     .keyword-side-tab {
@@ -157,4 +195,7 @@
     .keyword-cat-content {
         /* 啟用滾動 */ overflow: auto;
     }
+}
+@media (orientation: landscape) and (hover: none), (orientation: landscape) and (pointer: coarse) {
+    .keyword-side-wrapper.is-open .keyword-cat-list { max-height: calc(60dvh - 62px); }
 }
