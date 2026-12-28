@@ -61,7 +61,16 @@
         {
           "label": "備用下載 ｜",
           "value": [
-            "無"
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/modguard-mod-malware-protection",
+                "target": "_blank"
+              },
+              "children": [
+                "CurseForge"
+              ]
+            }
           ]
         },
         {
@@ -148,7 +157,16 @@
         {
           "label": "備用下載 ｜",
           "value": [
-            "無"
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/better-exceptions",
+                "target": "_blank"
+              },
+              "children": [
+                "CurseForge"
+              ]
+            }
           ]
         },
         {
@@ -901,7 +919,7 @@
         {
           "label": "下載日期 ｜",
           "value": [
-            "2026.11.10（本機檔案日期）"
+            "2026.11.10"
           ]
         }
       ],
