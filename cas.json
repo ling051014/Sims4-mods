@@ -85,12 +85,28 @@
           "children": [
             "vyxated"
           ]
-        }
+        },
+        " × \n                        ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://p00dle.tumblr.com/",
+            "target": "_blank"
+          },
+          "children": [
+            "p00dle"
+          ]
+        },
+        "\n                    "
       ],
       "authors": [
         {
           "name": "vyxated",
           "url": "https://www.patreon.com/vyxated"
+        },
+        {
+          "name": "p00dle",
+          "url": "https://p00dle.tumblr.com/"
         }
       ],
       "preview": [
@@ -108,7 +124,7 @@
             {
               "tag": "a",
               "attrs": {
-                "href": "https://simfileshare.net/download/3955041/",
+                "href": "https://p00dle.tumblr.com/post/729096358795083776/2109-update-for-the-horses",
                 "target": "_blank"
               },
               "children": [
@@ -120,7 +136,16 @@
         {
           "label": "備用下載 ｜",
           "value": [
-            "無"
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://simfileshare.net/download/3955041/",
+                "target": "_blank"
+              },
+              "children": [
+                "SFS"
+              ]
+            }
           ]
         },
         {
