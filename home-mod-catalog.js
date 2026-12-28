@@ -1,6 +1,7 @@
 // ========【首頁模組收藏】 設定 - 全部模組、分類篩選與成人卡片 ========
 (() => {
     const switcher = document.querySelector('.home-mod-view-switch');
+    const slider = switcher?.querySelector('.home-mod-view-slider');
     const categoryGrid = document.getElementById('home-category-grid');
     const allSection = document.getElementById('home-mod-catalog');
     const container = document.getElementById('home-mod-container');
@@ -9,7 +10,7 @@
     const sort = document.getElementById('home-mod-sort');
     const reset = document.getElementById('home-category-reset');
     const status = document.getElementById('home-mod-status');
-    if (!switcher || !categoryGrid || !allSection || !container) return;
+    if (!switcher || !slider || !categoryGrid || !allSection || !container) return;
 
     let loaded = false;
     let loading = null;
@@ -17,6 +18,8 @@
     let cards = [];
     let activeCategory = '';
     let unlocking = null;
+    let viewTimer = null;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const lazyObserver = 'IntersectionObserver' in window
         ? new IntersectionObserver(entries => {
             for (const entry of entries) if (entry.isIntersecting) {
@@ -109,14 +112,26 @@
             console.error('模組收藏載入失敗', error);
         } finally { loading = null; contentLoading = null; }
     }
-    function setView(mode) {
+    function showView(mode) {
         const all = mode === 'all';
         categoryGrid.hidden = all;
         allSection.hidden = !all;
+        if (all) void loadAll();
+    }
+
+    function setView(mode) {
+        const selected = switcher.querySelector('.home-mod-view-button[aria-pressed="true"]');
+        if (selected?.dataset.view === mode) return;
         for (const button of switcher.querySelectorAll('[data-view]'))
             button.setAttribute('aria-pressed', String(button.dataset.view === mode));
         positionSlider();
-        if (all) void loadAll();
+        // Let the single indicator finish its travel before rebuilding the large card list.
+        clearTimeout(viewTimer);
+        if (reducedMotion.matches) showView(mode);
+        else viewTimer = setTimeout(() => {
+            viewTimer = null;
+            showView(mode);
+        }, 420);
     }
 
     // ========【成人模組】 設定 - 確認後只替換原本鎖定的卡片 ========
@@ -150,8 +165,8 @@
     function positionSlider() {
         const active = switcher.querySelector('.home-mod-view-button[aria-pressed="true"]');
         if (!active) return;
-        switcher.style.setProperty('--view-slider-width', active.offsetWidth + 'px');
-        switcher.style.setProperty('--view-slider-x', active.offsetLeft + 'px');
+        slider.style.width = active.offsetWidth + 'px';
+        slider.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
     }
     if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(positionSlider);
@@ -159,6 +174,9 @@
         for (const button of switcher.querySelectorAll('.home-mod-view-button')) observer.observe(button);
     } else window.addEventListener('resize', positionSlider);
     positionSlider();
+    // Establish the initial position without an entrance animation.
+    slider.getBoundingClientRect();
+    switcher.classList.add('is-ready');
     switcher.addEventListener('click', event => {
         const button = event.target.closest('button[data-view]');
         if (!button) return;
