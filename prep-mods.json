@@ -798,12 +798,32 @@
           "children": [
             "a.deep.indigo"
           ]
-        }
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/meowcats",
+            "target": "_blank"
+          },
+          "children": [
+            "喵嗚 (MeowCats)"
+          ]
+        },
+        "\n                    "
       ],
       "authors": [
         {
           "name": "a.deep.indigo",
           "url": "https://www.patreon.com/adeepindigo"
+        },
+        {
+          "name": "喵嗚 (MeowCats)",
+          "url": "https://www.patreon.com/cw/meowcats"
         }
       ],
       "preview": [
