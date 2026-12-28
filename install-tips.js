@@ -27,8 +27,8 @@ function initInstallTips() {
         if (restoreFocus) tab.focus();
         setOpen(false);
     };
-    // ========【便利貼】 設定 - 滑鼠靠近與離開 ========
-    note.addEventListener('pointerenter', event => {
+    // ========【便利貼】 設定 - 標籤懸停展開、離開整張便利貼收合 ========
+    tab.addEventListener('pointerenter', event => {
         if (canHover.matches && event.pointerType === 'mouse') setOpen(true);
     });
     note.addEventListener('pointerleave', event => {

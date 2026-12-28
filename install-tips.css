@@ -10,11 +10,13 @@
     /* 滑動動畫 */ transition: transform 320ms cubic-bezier(.22,.75,.25,1);
     /* 顯示層級 */ z-index: 100;
     /* 獨立堆疊 */ isolation: isolate;
+    /* 透明容器不接收滑鼠事件 */ pointer-events: none;
 }
 .install-note[data-open="true"] {
     /* 滑出位移 */ transform: translate(0, 50%);
 }
 .install-note-tab {
+    /* 只讓實際標籤接收滑鼠事件 */ pointer-events: auto;
     /* 彈性空間 */ flex: 0 0 var(--note-tab-width);
     /* 寬度 */ width: var(--note-tab-width);
     /* 排列方式 */ display: flex;
@@ -53,10 +55,12 @@
     /* 最小寬度 */ min-width: 0;
     /* 紙張陰影 */ filter: drop-shadow(-5px 8px 10px #55451b1c);
     /* 顯示狀態 */ visibility: hidden;
+    /* 收合時不接收滑鼠事件 */ pointer-events: none;
     /* 滑動動畫 */ transition: visibility 0s 320ms;
 }
 .install-note[data-open="true"] .install-note-paper {
     /* 顯示狀態 */ visibility: visible;
+    /* 展開後允許操作內容 */ pointer-events: auto;
     /* 顯示延遲 */ transition-delay: 0s;
 }
 
