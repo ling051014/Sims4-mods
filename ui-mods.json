@@ -2831,23 +2831,17 @@
         }
       ],
       "notes": [
-        "模擬市民學面板新增分類篩選按鈕",
-        {
-          "tag": "br"
-        },
+        "\n                        ",
         {
           "tag": "span",
           "attrs": {
-            "class": "text-red"
+            "class": "text-orange"
           },
           "children": [
-            "一般版與 UI Cheats 相容版擇一下載"
+            "2種版本擇一下載"
           ]
         },
-        {
-          "tag": "br"
-        },
-        "使用 UI Cheats Extension 須安裝相容版，並將本模組排在 UI Cheats 前方"
+        "\n                    "
       ],
       "layout": {}
     }
