@@ -25,11 +25,20 @@
         return button;
     };
 
-    // 卡片動態建立時一次設定；不改寫原始下載連結。
+    // 依共用欄位語意設定，而非只辨識「模組主體」。
+    const fileLabels = new Set(['模組主體', '檔案名稱', '檔案主體', '插件主體', '程式主體', '其他檔案', '漢化版本', '官方網站']);
+    const fieldLabel = row => row.querySelector('strong')?.textContent
+        .replace(/[｜|：:]\s*$/, '').trim() || '';
     function prepareCard(card) {
-        for (const link of card.querySelectorAll('.mod-primary-file a[href]')) {
-            const value = valueOf(link);
-            if (value) link.after(makeIconButton(value));
+        const copiedLinks = new Set();
+        const addLinkCopy = (link, value) => {
+            if (!value || copiedLinks.has(link) || link.nextElementSibling?.classList.contains('mod-copy-button')) return;
+            copiedLinks.add(link);
+            link.after(makeIconButton(value));
+        };
+        for (const row of card.querySelectorAll('.info-row')) {
+            if (!fileLabels.has(fieldLabel(row))) continue;
+            for (const link of row.querySelectorAll('a[href]')) addLinkCopy(link, valueOf(link));
         }
         for (const code of card.querySelectorAll('.tips code, .warning-content code')) {
             const value = valueOf(code);
@@ -37,7 +46,7 @@
             const link = code.closest('a[href]');
             if (link) {
                 // 保留原說明中可下載的檔名連結，另提供複製。
-                link.after(makeIconButton(value));
+                addLinkCopy(link, value);
                 continue;
             }
             code.classList.add('mod-file-copy');

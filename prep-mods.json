@@ -831,6 +831,21 @@
           ]
         },
         {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/meowcats/posts/shared-utilities-179600359",
+                "target": "_blank"
+              },
+              "children": [
+                "!_adeepindigo_basemod_sharedutilies_CHT_BY MeowCats.package"
+              ]
+            }
+          ]
+        },
+        {
           "label": "備用下載 ｜",
           "value": [
             "無"
