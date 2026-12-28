@@ -2728,16 +2728,7 @@
         {
           "label": "備用下載 ｜",
           "value": [
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.twistedmexi.com/Mods/",
-                "target": "_blank"
-              },
-              "children": [
-                "作者官網"
-              ]
-            }
+            "無"
           ]
         },
         {
@@ -2754,7 +2745,7 @@
         }
       ],
       "notes": [
-        "可選取並複製作弊控制台的輸出文字。"
+        "可選取並複製作弊控制台的輸出文字"
       ],
       "layout": {}
     },
@@ -2821,7 +2812,7 @@
                 "target": "_blank"
               },
               "children": [
-                "CurseForge"
+                "curseforge"
               ]
             }
           ]
@@ -2840,7 +2831,7 @@
         }
       ],
       "notes": [
-        "新增分類篩選按鈕，可依人物特徵、偏好、成就等查看資料。",
+        "模擬市民學面板新增分類篩選按鈕",
         {
           "tag": "br"
         },
@@ -2850,13 +2841,13 @@
             "class": "text-red"
           },
           "children": [
-            "一般版與 UI Cheats 相容版擇一安裝。"
+            "一般版與 UI Cheats 相容版擇一下載"
           ]
         },
         {
           "tag": "br"
         },
-        "使用 UI Cheats Extension 時，需讓此模組優先載入；目前本機使用 UI Cheats 相容版。"
+        "使用 UI Cheats Extension 須安裝相容版，並將本模組排在 UI Cheats 前方"
       ],
       "layout": {}
     }

@@ -906,7 +906,7 @@
         }
       ],
       "notes": [
-        "讓第三方模組的自訂喜好、厭惡及偏好分類正常顯示。",
+        "讓其他模組的自訂偏好分類正常顯示",
         {
           "tag": "br"
         },
@@ -916,7 +916,7 @@
             "class": "text-red"
           },
           "children": [
-            "與 Unlimited Likes and Dislikes 功能重疊，不可同時安裝。"
+            "不可與 Unlimited Likes and Dislikes 同時安裝"
           ]
         }
       ],
