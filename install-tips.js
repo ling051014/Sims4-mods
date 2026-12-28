@@ -45,11 +45,24 @@ function initInstallTips() {
             else dismiss();
         } else { setOpen(true); setPinned(true); }
     });
-    pin.addEventListener('click', event => {
+    const togglePinned = event => {
         setOpen(true);
         setPinned(!pinned);
         // 滑鼠取消固定後，離開紙面才收合；鍵盤操作仍保留焦點。
-        if (!pinned && event.detail > 0) pin.blur();
+        if (!pinned && event.detail > 0 && paper.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+    };
+    pin.addEventListener('click', togglePinned);
+    paper.querySelector('.install-note-sheet').addEventListener('click', event => {
+        // 桌面也可直接點擊便利貼固定；不攔截內部按鈕、連結或選取文字。
+        if (!canHover.matches || !opened || event.defaultPrevented || event.detail !== 1 ||
+            event.button !== 0 || (event.pointerType && event.pointerType !== 'mouse')) return;
+        if (event.target.closest('a, button, input, textarea, select, label, summary, [role="button"], [contenteditable], [data-copy]')) return;
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed &&
+            (paper.contains(selection.anchorNode) || paper.contains(selection.focusNode))) return;
+        togglePinned(event);
     });
     close.addEventListener('click', () => dismiss(true));
     note.addEventListener('focusout', event => {
@@ -74,7 +87,7 @@ function loadInstallTips() {
     const container = document.getElementById('install-tips-placeholder');
     if (!container || container.dataset.loaded === 'true') return;
 
-    fetch('install-tips.html?v=20261229-pin-r2', { cache: 'no-cache' })
+    fetch('install-tips.html?v=20261229-paper-pin-r3', { cache: 'no-cache' })
         .then(response => {
             if (!response.ok) throw new Error('安裝小貼士載入失敗');
             return response.text();
