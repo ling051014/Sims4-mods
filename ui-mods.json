@@ -2671,6 +2671,194 @@
         }
       ],
       "layout": {}
+    },
+    {
+      "id": "ui-mods-022",
+      "order": 22,
+      "title": [
+        "Better Cheat Console",
+        {
+          "tag": "br"
+        },
+        "更好的作弊控制台"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/TwistedMexi",
+            "target": "_blank"
+          },
+          "children": [
+            "TwistedMexi"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "TwistedMexi",
+          "url": "https://www.patreon.com/TwistedMexi"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/ui/BetterCheatConsole.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/TwistedMexi/posts/better-cheat-v1-79790386",
+                "target": "_blank"
+              },
+              "children": [
+                "TwistedMexi's Better Cheat Console v1.0 Official.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.twistedmexi.com/Mods/",
+                "target": "_blank"
+              },
+              "children": [
+                "作者官網"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v1.0"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.09.25"
+          ]
+        }
+      ],
+      "notes": [
+        "可選取並複製作弊控制台的輸出文字。"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "ui-mods-023",
+      "order": 23,
+      "title": [
+        "Better Simology Panel",
+        {
+          "tag": "br"
+        },
+        "更好的模擬市民學面板"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/SimMattically",
+            "target": "_blank"
+          },
+          "children": [
+            "SimMattically"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "SimMattically",
+          "url": "https://www.patreon.com/SimMattically"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/ui/BetterSimologyPanel.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/SimMattically/posts/better-simology-130566542",
+                "target": "_blank"
+              },
+              "children": [
+                "SimMattically_BetterSimologyPanel_v1.2.4_withUICheatsExtension.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/better-simology-panel",
+                "target": "_blank"
+              },
+              "children": [
+                "CurseForge"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v1.2.4"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.10.20"
+          ]
+        }
+      ],
+      "notes": [
+        "新增分類篩選按鈕，可依人物特徵、偏好、成就等查看資料。",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "一般版與 UI Cheats 相容版擇一安裝。"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "使用 UI Cheats Extension 時，需讓此模組優先載入；目前本機使用 UI Cheats 相容版。"
+      ],
+      "layout": {}
     }
   ]
 }

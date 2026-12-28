@@ -1740,6 +1740,231 @@
         }
       ],
       "layout": {}
+    },
+    {
+      "id": "build-buy-013",
+      "order": 13,
+      "title": [
+        "Functional Air-conditioner",
+        {
+          "tag": "br"
+        },
+        "【功能性】冷氣"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/gua_cc",
+            "target": "_blank"
+          },
+          "children": [
+            "GUA"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "GUA",
+          "url": "https://www.patreon.com/gua_cc"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/build/GUA-Functional-Air-conditioner.png"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/gua_cc/posts/2024-08-air-109672784",
+                "target": "_blank"
+              },
+              "children": [
+                "GUA_202408_Functional Airconditioner.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/build-buy/gua-functional-air-conditioner",
+                "target": "_blank"
+              },
+              "children": [
+                "CurseForge"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "2024.08（未標明版本號）"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2024.08.08（本機檔案日期）"
+          ]
+        }
+      ],
+      "notes": [
+        "含壁掛式及落地式冷氣，各有一般／髒污樣式。",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需要《春夏秋冬》資料片。"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "建造模式搜尋「GUA」或「air」。"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "build-buy-014",
+      "order": 14,
+      "title": [
+        "the sims 4 cars collection Porsche",
+        {
+          "tag": "br"
+        },
+        "【功能性】可駕駛汽車"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/waaroonk",
+            "target": "_blank"
+          },
+          "children": [
+            "waronkcc"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/meowcats",
+            "target": "_blank"
+          },
+          "children": [
+            "喵嗚 (MeowCats)"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "waronkcc",
+          "url": "https://www.patreon.com/waaroonk"
+        },
+        {
+          "name": "喵嗚 (MeowCats)",
+          "url": "https://www.patreon.com/meowcats"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/build/waronkcc-Porsche.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/waaroonk/posts/sims-4-cars-85174254",
+                "target": "_blank"
+              },
+              "children": [
+                "waronkcc_cars_collection_Porsche.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/meowcats/posts/10-17-huang-yuan-98692137",
+                "target": "_blank"
+              },
+              "children": [
+                "!_waronkcc_21 car collectioms_CHT(merge)_BY MeowCats.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "家具分類 ｜",
+          "value": [
+            "活動和技能 > 室外活動"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.05.23（本機檔案日期）"
+          ]
+        }
+      ],
+      "notes": [
+        "可駕駛的兩款保時捷，含開車動畫和音效。其他車款可在喵嗚的合集頁依需求下載。",
+        {
+          "tag": "br"
+        },
+        "建造模式搜尋「waronk」。",
+        {
+          "tag": "br"
+        },
+        "如使用 DX11 而車輛顯示異常，可用 Sims 4 Studio 批次更新 DX11 圖片。"
+      ],
+      "layout": {}
     }
   ]
 }
