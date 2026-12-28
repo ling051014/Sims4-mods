@@ -2505,6 +2505,38 @@
           ]
         },
         "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ⚠️",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "需要有 API 額度才可以接入使用 AI 功能，",
+            {
+              "tag": "br"
+            },
+            "\n                            API 並非免費服務，使用量越多消耗越快"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ChatGPT Plus ≠ OpenAI API",
+        {
+          "tag": "br"
+        },
+        "\n                        Plus 會員不能直接拿來給 Yamice 用",
+        {
+          "tag": "br"
+        },
         "\n                    "
       ],
       "layout": {}
@@ -2854,6 +2886,38 @@
           ]
         },
         "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ⚠️",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "需要有 API 額度才可以接入使用 AI 功能，",
+            {
+              "tag": "br"
+            },
+            "\n                            API 並非免費服務，使用量越多消耗越快"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "br"
+        },
+        "\n                        ChatGPT Plus ≠ OpenAI API",
+        {
+          "tag": "br"
+        },
+        "\n                        Plus 會員不能直接拿來給 SomniaCraft 用",
+        {
+          "tag": "br"
+        },
         "\n                    "
       ],
       "layout": {}
