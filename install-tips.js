@@ -5,6 +5,7 @@ function initInstallTips() {
     const tab = document.getElementById('install-note-tab');
     const paper = document.getElementById('install-note-paper');
     const close = paper.querySelector('.install-note-close');
+    const pin = paper.querySelector('.install-note-pin');
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
     let pinned = false;
     let opened = false;
@@ -21,6 +22,8 @@ function initInstallTips() {
         pinned = state;
         note.dataset.pinned = String(state);
         tab.setAttribute('aria-pressed', String(state));
+        pin.setAttribute('aria-pressed', String(state));
+        pin.setAttribute('aria-label', state ? '取消釘選安裝小貼士' : '釘選安裝小貼士');
     };
     const dismiss = (restoreFocus = false) => {
         setPinned(false);
@@ -37,8 +40,16 @@ function initInstallTips() {
     });
     // ========【便利貼】 設定 - 點擊固定與收合 ========
     tab.addEventListener('click', () => {
-        if (pinned) dismiss();
-        else { setOpen(true); setPinned(true); }
+        if (pinned) {
+            if (canHover.matches) setPinned(false);
+            else dismiss();
+        } else { setOpen(true); setPinned(true); }
+    });
+    pin.addEventListener('click', event => {
+        setOpen(true);
+        setPinned(!pinned);
+        // 滑鼠取消固定後，離開紙面才收合；鍵盤操作仍保留焦點。
+        if (!pinned && event.detail > 0) pin.blur();
     });
     close.addEventListener('click', () => dismiss(true));
     note.addEventListener('focusout', event => {
@@ -63,7 +74,7 @@ function loadInstallTips() {
     const container = document.getElementById('install-tips-placeholder');
     if (!container || container.dataset.loaded === 'true') return;
 
-    fetch('install-tips.html?v=20261225-catalog-r5', { cache: 'no-cache' })
+    fetch('install-tips.html?v=20261229-pin-r2', { cache: 'no-cache' })
         .then(response => {
             if (!response.ok) throw new Error('安裝小貼士載入失敗');
             return response.text();

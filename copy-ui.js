@@ -99,23 +99,29 @@
         if (!button) return;
         const value = button.dataset.copy;
         if (!value) return;
+        const card = button.closest('.mod-card');
         const copied = await writeCopy(value);
+        clearTimeout(timers.get(button));
+        // 成功與錯誤都由自訂回饋呈現，不觸發瀏覽器原生提示。
+        button.removeAttribute('title');
         if (!copied) {
-            button.title = '複製失敗，請再試一次';
-            if (button.closest('.mod-card')) showFeedback(button, false);
+            button.setAttribute('aria-label', '複製失敗 ' + value);
+            showFeedback(button, false);
+            timers.set(button, setTimeout(() => {
+                button.title = '點擊複製';
+                button.setAttribute('aria-label', '複製 ' + value);
+            }, 1800));
             return;
         }
         if (navigator.vibrate) navigator.vibrate(80);
         const glyph = button.querySelector('.l1ng-copy-glyph');
-        clearTimeout(timers.get(button));
         if (glyph) {
             glyph.classList.remove('l1ng-copy-running');
             void glyph.getBoundingClientRect();
             glyph.classList.add('l1ng-copy-running');
         }
-        button.title = '已複製！';
         button.setAttribute('aria-label', '已複製 ' + value);
-        if (button.closest('.mod-card')) showFeedback(button, true);
+        if (card) showFeedback(button, true);
         timers.set(button, setTimeout(() => {
             glyph?.classList.remove('l1ng-copy-running');
             button.title = '點擊複製';

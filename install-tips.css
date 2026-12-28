@@ -45,7 +45,8 @@
     /* 直式文字 */ writing-mode: vertical-rl;
 }
 .install-note-tab:focus-visible,
-.install-note-close:focus-visible {
+.install-note-close:focus-visible,
+.install-note-pin:focus-visible {
     /* 鍵盤焦點框 */ outline: 2px solid #94723d;
     /* 焦點框內縮 */ outline-offset: -3px;
 }
@@ -143,12 +144,17 @@
         /* 彈性空間 */ flex: 0 0 32px;
         /* 內容置中 */ place-items: center;
         /* 圖釘顏色 */ color: #b86b62;
-        /* 未釘選位置 */ transform: translate(5px, -14px) rotate(-12deg) scale(1.15);
-        /* 未釘選透明度 */ opacity: 0;
+        /* 未釘選位置 */ transform: translate(3px, -3px) rotate(-12deg) scale(1.05);
+        /* 未釘選也顯示可操作圖釘 */ opacity: .6;
         /* 釘尖為動畫中心 */ transform-origin: 50% 85%;
         /* 釘上及拔掉的連續動畫 */ transition: transform 320ms cubic-bezier(.25,.8,.25,1), opacity 320ms ease;
-        /* 只供狀態顯示 */ pointer-events: none;
+        /* 圖釘本身可操作 */ cursor: pointer;
+        /* 保留紙張底色 */ background: transparent;
+        /* 移除原生邊框 */ border: 0;
+        /* 不向外擴張點擊範圍 */ padding: 0;
     }
+    .install-note-pin:hover,
+    .install-note-pin:focus-visible { opacity: 1; }
     .install-note-pin svg {
         /* 寬度 */ width: 24px;
         /* 高度 */ height: 24px;
