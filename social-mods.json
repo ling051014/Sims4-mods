@@ -4150,6 +4150,10 @@
         }
       ],
       "notes": [
+        "\n                        與 medio 的 Gradual Pregnancy Bump Changes mod 相容",
+        {
+          "tag": "br"
+        },
         "\n                        ",
         {
           "tag": "span",
@@ -4219,7 +4223,7 @@
         {
           "tag": "br"
         },
-        "\n                        與 medio 的 Gradual Pregnancy Bump Changes mod 相容\n                    "
+        "\n                    "
       ],
       "layout": {}
     },
