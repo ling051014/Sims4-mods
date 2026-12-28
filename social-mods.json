@@ -4176,7 +4176,10 @@
           "tag": "code",
           "children": [
             "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_CF.zip"
-          ]
+          ],
+          "attrs": {
+            "style": "overflow-wrap: anywhere; word-break: break-all;"
+          }
         },
         {
           "tag": "br"
@@ -4192,14 +4195,17 @@
             "class": "text-yellow"
           },
           "children": [
-            "★ "
+            "★ "
           ]
         },
         {
           "tag": "code",
           "children": [
             "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_SlightlyBiggerBelly_CF.zip"
-          ]
+          ],
+          "attrs": {
+            "style": "overflow-wrap: anywhere; word-break: break-all;"
+          }
         },
         {
           "tag": "br"
@@ -4213,7 +4219,10 @@
           "tag": "code",
           "children": [
             "LittleMsSam_PregnancyOverhaul_NoHugeBelly_Small_FirstTrimesterOnly_CF.zip"
-          ]
+          ],
+          "attrs": {
+            "style": "overflow-wrap: anywhere; word-break: break-all;"
+          }
         },
         {
           "tag": "br"
@@ -4227,7 +4236,10 @@
           "tag": "code",
           "children": [
             "LittleMsSam_PregnancyOverhaul_ABitBiggerThanEAsBelly_CF.zip"
-          ]
+          ],
+          "attrs": {
+            "style": "overflow-wrap: anywhere; word-break: break-all;"
+          }
         },
         {
           "tag": "br"
