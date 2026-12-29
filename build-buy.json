@@ -1975,6 +1975,254 @@
         "使用 DX11 時若車輛顯示異常，可使用 Sims 4 Studio 批次更新 DX11 圖片"
       ],
       "layout": {}
+    },
+    {
+      "id": "build-buy-015",
+      "order": 15,
+      "title": [
+        "Rideable Motorcycles",
+        {
+          "tag": "br"
+        },
+        "【功能性】可騎乘重機"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cukengcc864",
+            "target": "_blank"
+          },
+          "children": [
+            "Cukeng cc"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/meowcats",
+            "target": "_blank"
+          },
+          "children": [
+            "喵嗚 (MeowCats)"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "Cukeng cc",
+          "url": "https://www.patreon.com/cukengcc864"
+        },
+        {
+          "name": "喵嗚 (MeowCats)",
+          "url": "https://www.patreon.com/meowcats"
+        }
+      ],
+      "preview": [],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/cukengcc864/posts/sims-4-motocycle-99761810",
+                "target": "_blank"
+              },
+              "children": [
+                "bmw 1000rr rideable byy [waronk].package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/meowcats/posts/cukeng-ccs-gong-116125437",
+                "target": "_blank"
+              },
+              "children": [
+                "!_Cukeng cc_5 Functional motocycle_CHT(merge)_BY MeowCats.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "家具分類 ｜",
+          "value": [
+            "活動和技能 > 室外活動"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.05.23"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "其他四款重機皆需下載 BMW 1000rr 作為前置"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "建造模式搜尋「cc」",
+        {
+          "tag": "br"
+        },
+        "安裝漢化後可搜尋「Cukeng」",
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "其他附加檔案 (可根據自己的需求下載 )"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.patreon.com/cukengcc864/posts/sims-4-mod-rsv4-108296378",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "Aprilla RSV4.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ Aprilia (艾普瑞利亞 ) RSV4",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.patreon.com/cukengcc864/posts/sims-4-motocycle-99869818",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "Motorcycle_Yamaha YZF- R6.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ Yamaha (山葉 ) YZF-R6",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.patreon.com/cukengcc864/posts/sims-4-motocycle-99762195",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "Suzuuki GSX-R750.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ Suzuki (鈴木 ) GSX-R750",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.patreon.com/cukengcc864/posts/sims-4-motocycle-112684950",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "Yamaha XJ600.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ Yamaha (山葉 ) XJ600",
+                {
+                  "tag": "br"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "layout": {}
     }
   ]
 }

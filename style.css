@@ -317,8 +317,15 @@ body.mod-list-page {
 .info-row a {
     /* 連結顏色 */ color: #55acee;
     /* 移除底線 */ text-decoration: none;
-    /* 自動換行 */ overflow-wrap: break-word;
-    /* 切斷換行 */ word-break: break-word;
+
+}
+/* 模組欄位與註解共用長檔名的自然換行規則 */
+.info-row, .tips, .warning-content,
+.info-row a, .info-row code, .tips code, .warning-content code,
+.tips a, .warning-content a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
 }
 .info-row a:hover {
     /* Hover 底線顏色 */ border-bottom: 1px solid #55acee;

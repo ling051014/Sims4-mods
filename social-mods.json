@@ -2931,8 +2931,156 @@
       "layout": {}
     },
     {
-      "id": "social-mods-013",
+      "id": "social-mods-066",
       "order": 16,
+      "title": [
+        "Simstrology",
+        {
+          "tag": "br"
+        },
+        "模擬占星學"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/PlumAntics",
+            "target": "_blank"
+          },
+          "children": [
+            "Plum Antics"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/ling051014",
+            "target": "_blank"
+          },
+          "children": [
+            "L1nG"
+          ]
+        },
+        " (我)"
+      ],
+      "authors": [
+        {
+          "name": "Plum Antics",
+          "url": "https://www.patreon.com/PlumAntics"
+        },
+        {
+          "name": "L1nG",
+          "url": "https://www.patreon.com/cw/ling051014"
+        }
+      ],
+      "preview": [],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/big-three-astrology-mod/files/9821562",
+                "target": "_blank"
+              },
+              "children": [
+                "PlumAntics_Simstrology_v2.8.1.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "code",
+              "children": [
+                "!_PlumAntics_Simstrology_CHT_BY_L1nG.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://plumantics.itch.io/simstrology-mod",
+                "target": "_blank"
+              },
+              "children": [
+                "itch.io"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "所需DLC ｜",
+          "value": [
+            "春夏秋冬"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v2.8.1"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.12.10"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載XML注入器、LOT51核心庫、Lumpinou心情模組、Zerbu的自訂偏好"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "點擊市民 / 手機 ➜ 開啟占星中心 ➜ 建立或修復你的星盤",
+        {
+          "tag": "br"
+        },
+        "太陽優先：依序建立太陽、月亮與上升星座",
+        {
+          "tag": "br"
+        },
+        "上升優先：以上升星座為基準建立當時的天象星盤",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "占星中心 ➜ 占星學設定",
+        {
+          "tag": "br"
+        },
+        "可開關行星壓力、月相情緒、逆行效果及日誌通知"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "social-mods-013",
+      "order": 17,
       "title": [
         "Slice of Life Mod",
         {
@@ -3324,7 +3472,7 @@
     },
     {
       "id": "social-mods-014",
-      "order": 17,
+      "order": 18,
       "title": [
         "RPO關係與懷孕大修"
       ],
@@ -3632,7 +3780,7 @@
     },
     {
       "id": "social-mods-015",
-      "order": 18,
+      "order": 19,
       "title": [
         "Responsible Pregnancy",
         {
@@ -3953,7 +4101,7 @@
     },
     {
       "id": "social-mods-016",
-      "order": 19,
+      "order": 20,
       "title": [
         "Gradual Pregnancy Bump Changes",
         {
@@ -4079,7 +4227,7 @@
     },
     {
       "id": "social-mods-017",
-      "order": 20,
+      "order": 21,
       "title": [
         "Pregnancy Belly Size Part",
         {
@@ -4265,7 +4413,7 @@
     },
     {
       "id": "social-mods-018",
-      "order": 21,
+      "order": 22,
       "title": [
         "Make Friends Smart Interaction",
         {
@@ -4380,7 +4528,7 @@
     },
     {
       "id": "social-mods-064",
-      "order": 22,
+      "order": 23,
       "title": [
         "Open Love Life",
         {
@@ -4530,7 +4678,7 @@
     },
     {
       "id": "social-mods-019",
-      "order": 23,
+      "order": 24,
       "title": [
         "Cuddle And Bath Together",
         {
@@ -4645,7 +4793,7 @@
     },
     {
       "id": "social-mods-020",
-      "order": 24,
+      "order": 25,
       "title": [
         "Carry and Kiss",
         {
@@ -4790,7 +4938,7 @@
     },
     {
       "id": "social-mods-021",
-      "order": 25,
+      "order": 26,
       "title": [
         "More Kisses",
         {
@@ -4921,7 +5069,7 @@
     },
     {
       "id": "social-mods-022",
-      "order": 26,
+      "order": 27,
       "title": [
         "Kiss-n-Grind",
         {
@@ -5066,7 +5214,7 @@
     },
     {
       "id": "social-mods-023",
-      "order": 27,
+      "order": 28,
       "title": [
         "Wave-n-Grind",
         {
@@ -5197,7 +5345,7 @@
     },
     {
       "id": "social-mods-024",
-      "order": 28,
+      "order": 29,
       "title": [
         "Display of Affection",
         {
@@ -5344,7 +5492,7 @@
     },
     {
       "id": "social-mods-025",
-      "order": 29,
+      "order": 30,
       "title": [
         "Romantic Interaction Addition",
         {
@@ -5508,7 +5656,7 @@
     },
     {
       "id": "social-mods-026",
-      "order": 30,
+      "order": 31,
       "title": [
         "Lie On Lap Interaction",
         {
@@ -5653,7 +5801,7 @@
     },
     {
       "id": "social-mods-063",
-      "order": 31,
+      "order": 32,
       "title": [
         "Romantic Skygaze",
         {
@@ -5775,7 +5923,7 @@
     },
     {
       "id": "social-mods-027",
-      "order": 32,
+      "order": 33,
       "title": [
         "extended phone calls",
         {
@@ -5890,7 +6038,7 @@
     },
     {
       "id": "social-mods-028",
-      "order": 33,
+      "order": 34,
       "title": [
         "mirror selfie",
         {
@@ -6129,7 +6277,7 @@
     },
     {
       "id": "social-mods-029",
-      "order": 34,
+      "order": 35,
       "title": [
         "Motorbikes with refillable gas tank!",
         {
@@ -6260,7 +6408,7 @@
     },
     {
       "id": "social-mods-065",
-      "order": 35,
+      "order": 36,
       "title": [
         "Ride Together",
         {
@@ -6327,19 +6475,6 @@
               "children": [
                 "[UTOPYA] Ride Together_Mod a0.5.package"
               ]
-            },
-            {
-              "tag": "br"
-            },
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.patreon.com/UTOPYA_cc/posts/ride-together-0-142863954",
-                "target": "_blank"
-              },
-              "children": [
-                "[UTOPYA] Vintage Bicycle 0.2.package"
-              ]
             }
           ]
         },
@@ -6367,7 +6502,7 @@
         {
           "label": "所需DLC ｜",
           "value": [
-            "無（與寵物同騎需「貓狗寵物」）"
+            "無"
           ]
         },
         {
@@ -6384,7 +6519,6 @@
         }
       ],
       "notes": [
-        "\n                        ",
         {
           "tag": "span",
           "attrs": {
@@ -6397,24 +6531,73 @@
         {
           "tag": "br"
         },
-        "\n                        ",
-        "兩位市民可共乘一台自行車，停車時駕駛可點選乘客進行互動與自拍",
+        "兩位市民可共乘一台腳踏車，停車時駕駛可點選乘客進行互動與自拍",
         {
           "tag": "br"
         },
-        "\n                        ",
-        "[UTOPYA] Rental Ebike Station 0.2.package ➜ 可自由選擇搭配下載的電動自行車租借站",
         {
           "tag": "br"
         },
-        "\n                        ",
-        "\n                    "
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-bluegray"
+          },
+          "children": [
+            "非必要DLC"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "貓狗總動員 ➜ 寵物共乘",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-green"
+          },
+          "children": [
+            "其他附加檔案"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "code",
+          "children": [
+            "[UTOPYA] Vintage Bicycle 0.2.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 復古腳踏車",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "code",
+          "children": [
+            "[UTOPYA] Rental Ebike Station 0.2.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 電動腳踏車租借站"
       ],
       "layout": {}
     },
     {
       "id": "social-mods-030",
-      "order": 36,
+      "order": 37,
       "title": [
         "Travel To Venue",
         {
@@ -6536,13 +6719,13 @@
     },
     {
       "id": "social-mods-031",
-      "order": 37,
+      "order": 38,
       "title": [
         "Recipe Notebook",
         {
           "tag": "br"
         },
-        "筆記本食譜"
+        "記事本食譜"
       ],
       "byline": [
         "by ",
@@ -6625,8 +6808,276 @@
       "layout": {}
     },
     {
+      "id": "social-mods-067",
+      "order": 39,
+      "title": [
+        "Insimnia 食譜"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/Insimniacreations",
+            "target": "_blank"
+          },
+          "children": [
+            "Insimnia"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/meowcats",
+            "target": "_blank"
+          },
+          "children": [
+            "喵嗚 (MeowCats)"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "Insimnia",
+          "url": "https://www.patreon.com/Insimniacreations"
+        },
+        {
+          "name": "喵嗚 (MeowCats)",
+          "url": "https://www.patreon.com/meowcats"
+        }
+      ],
+      "preview": [],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/Insimniacreations/posts/new-insimnia-151200792",
+                "target": "_blank"
+              },
+              "children": [
+                "InsimniaEatsDeliveryMod.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/meowcats/posts/8-18geng-xin-xin-75755002",
+                "target": "_blank"
+              },
+              "children": [
+                "!_InsimniaEatsDeliveryMod_CHT_BY MeowCats.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "所需DLC ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.08.17"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載XML注入器"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "手機 ➜ 外送 ➜ Insimnia Eats",
+        {
+          "tag": "br"
+        },
+        "需另外下載指定品牌的食譜",
+        {
+          "tag": "br"
+        },
+        "僅使用外送不需下載攤位檔案",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-bluegray"
+          },
+          "children": [
+            "非必要DLC"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "都會生活 ➜ 擺攤",
+        {
+          "tag": "br"
+        },
+        "外出用餐 ➜ 餐廳自訂菜單",
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "麥當勞 (McDonald's )"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.curseforge.com/sims4/mods/mcdonalds-custom-food-stall",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "InsimniaMcDonaldsCustomStall.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 麥當勞攤位",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.curseforge.com/sims4/mods/mcdonalds-custom-food-stall",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "InsimniaMcDonaldsRecipes_FAST.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 第1部分食譜 (快速用餐 )",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.patreon.com/Insimniacreations/posts/mcdonalds-custom-56427860",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "InsimniaMcDonaldsRecipesPart2_SLOW.package"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 第2部分食譜 (慢速用餐 )",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://www.patreon.com/meowcats/posts/functional-stall-67173681",
+                    "target": "_blank"
+                  },
+                  "children": [
+                    {
+                      "tag": "code",
+                      "children": [
+                        "Insimnia_功能性麥當勞定制攤位+食譜Part1+2(CHT).zip"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 攤位及食譜繁中漢化"
+              ]
+            }
+          ]
+        }
+      ],
+      "layout": {}
+    },
+    {
       "id": "social-mods-032",
-      "order": 38,
+      "order": 40,
       "title": [
         "Turbo Careers Mod",
         {
@@ -6782,7 +7233,7 @@
     },
     {
       "id": "social-mods-033",
-      "order": 39,
+      "order": 41,
       "title": [
         "Connected Sims",
         {
@@ -6909,7 +7360,7 @@
     },
     {
       "id": "social-mods-059",
-      "order": 40,
+      "order": 42,
       "title": [
         "Education Overhaul",
         {
@@ -7096,7 +7547,12 @@
             "★ "
           ]
         },
-        "BG_EANoSetUniforms",
+        {
+          "tag": "code",
+          "children": [
+            "BG_EANoSetUniforms"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -7104,7 +7560,13 @@
         {
           "tag": "br"
         },
-        "\n                        SE_ChooseSnowyEscapeUniforms",
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SE_ChooseSnowyEscapeUniforms"
+          ]
+        },
         {
           "tag": "br"
         },
@@ -7155,7 +7617,13 @@
                     "★ "
                   ]
                 },
-                "B ➜ 課後及課外活動",
+                {
+                  "tag": "code",
+                  "children": [
+                    "B"
+                  ]
+                },
+                " ➜ 課後及課外活動",
                 {
                   "tag": "br"
                 },
@@ -7168,7 +7636,13 @@
                     "★ "
                   ]
                 },
-                "C ➜ 替代學校",
+                {
+                  "tag": "code",
+                  "children": [
+                    "C"
+                  ]
+                },
+                " ➜ 替代學校",
                 {
                   "tag": "br"
                 },
@@ -7181,7 +7655,13 @@
                     "★ "
                   ]
                 },
-                "D ➜ 寄宿學校",
+                {
+                  "tag": "code",
+                  "children": [
+                    "D"
+                  ]
+                },
+                " ➜ 寄宿學校",
                 {
                   "tag": "br"
                 },
@@ -7194,7 +7674,13 @@
                     "★ "
                   ]
                 },
-                "E ➜ 校外教學",
+                {
+                  "tag": "code",
+                  "children": [
+                    "E"
+                  ]
+                },
+                " ➜ 校外教學",
                 {
                   "tag": "br"
                 },
@@ -7207,7 +7693,13 @@
                     "★ "
                   ]
                 },
-                "F_PH ➜ 額外作業選項（需生兒育女）",
+                {
+                  "tag": "code",
+                  "children": [
+                    "F_PH"
+                  ]
+                },
+                " ➜ 額外作業選項（需生兒育女）",
                 {
                   "tag": "br"
                 },
@@ -7220,7 +7712,13 @@
                     "★ "
                   ]
                 },
-                "F_HSY_PH ➜ 作業相容檔（需高中歲月、生兒育女，搭配 F_PH）",
+                {
+                  "tag": "code",
+                  "children": [
+                    "F_HSY_PH"
+                  ]
+                },
+                " ➜ 作業相容檔（需高中歲月、生兒育女，搭配 F_PH）",
                 {
                   "tag": "br"
                 },
@@ -7233,7 +7731,13 @@
                     "★ "
                   ]
                 },
-                "G ➜ 幼兒學前班",
+                {
+                  "tag": "code",
+                  "children": [
+                    "G"
+                  ]
+                },
+                " ➜ 幼兒學前班",
                 {
                   "tag": "br"
                 },
@@ -7246,7 +7750,13 @@
                     "★ "
                   ]
                 },
-                "H ➜ 寒暑假及下雪停課（需春夏秋冬）",
+                {
+                  "tag": "code",
+                  "children": [
+                    "H"
+                  ]
+                },
+                " ➜ 寒暑假及下雪停課（需春夏秋冬）",
                 {
                   "tag": "br"
                 },
@@ -7259,7 +7769,13 @@
                     "★ "
                   ]
                 },
-                "I ➜ 校園日常及隨機事件",
+                {
+                  "tag": "code",
+                  "children": [
+                    "I"
+                  ]
+                },
+                " ➜ 校園日常及隨機事件",
                 {
                   "tag": "br"
                 },
@@ -7272,7 +7788,13 @@
                     "★ "
                   ]
                 },
-                "J ➜ 學校里程碑事件",
+                {
+                  "tag": "code",
+                  "children": [
+                    "J"
+                  ]
+                },
+                " ➜ 學校里程碑事件",
                 {
                   "tag": "br"
                 },
@@ -7285,11 +7807,23 @@
                     "★ "
                   ]
                 },
-                "K ➜ 虛擬學校",
+                {
+                  "tag": "code",
+                  "children": [
+                    "K"
+                  ]
+                },
+                " ➜ 虛擬學校",
                 {
                   "tag": "br"
                 },
-                "L ➜ 教育職涯（需玩轉大學）",
+                {
+                  "tag": "code",
+                  "children": [
+                    "L"
+                  ]
+                },
+                " ➜ 教育職涯（需玩轉大學）",
                 {
                   "tag": "br"
                 },
@@ -7302,7 +7836,13 @@
                     "★ "
                   ]
                 },
-                "M ➜ 高中相容（需高中歲月，與活躍的青少年生活指定檔案擇一）",
+                {
+                  "tag": "code",
+                  "children": [
+                    "M"
+                  ]
+                },
+                " ➜ 高中相容（需高中歲月，與活躍的青少年生活指定檔案擇一）",
                 {
                   "tag": "br"
                 },
@@ -7315,7 +7855,13 @@
                     "★ "
                   ]
                 },
-                "O ➜ 神祕學學校",
+                {
+                  "tag": "code",
+                  "children": [
+                    "O"
+                  ]
+                },
+                " ➜ 神祕學學校",
                 {
                   "tag": "br"
                 },
@@ -7328,11 +7874,23 @@
                     "★ "
                   ]
                 },
-                "P ➜ 在校技能及品格值增益",
+                {
+                  "tag": "code",
+                  "children": [
+                    "P"
+                  ]
+                },
+                " ➜ 在校技能及品格值增益",
                 {
                   "tag": "br"
                 },
-                "SE_SnowyEscapeAlternateUniformChoices ➜ 額外制服（雪國勝地）"
+                {
+                  "tag": "code",
+                  "children": [
+                    "SE_SnowyEscapeAlternateUniformChoices"
+                  ]
+                },
+                " ➜ 額外制服（雪國勝地）"
               ]
             }
           ]
@@ -7356,7 +7914,7 @@
     },
     {
       "id": "social-mods-034",
-      "order": 41,
+      "order": 43,
       "title": [
         "Dental Care",
         {
@@ -7546,7 +8104,7 @@
     },
     {
       "id": "social-mods-035",
-      "order": 42,
+      "order": 44,
       "title": [
         "Get to Work Health Overhaul",
         {
@@ -7745,7 +8303,7 @@
     },
     {
       "id": "social-mods-036",
-      "order": 43,
+      "order": 45,
       "title": [
         "Healthcare Redux",
         {
@@ -8164,7 +8722,7 @@
     },
     {
       "id": "social-mods-037",
-      "order": 44,
+      "order": 46,
       "title": [
         "Child Birth",
         {
@@ -8279,7 +8837,7 @@
     },
     {
       "id": "social-mods-038",
-      "order": 45,
+      "order": 47,
       "title": [
         "Sim Control Hub",
         {
@@ -8395,7 +8953,7 @@
     },
     {
       "id": "social-mods-039",
-      "order": 46,
+      "order": 48,
       "title": [
         "Front Desk Staff Mod",
         {
@@ -8518,7 +9076,7 @@
     },
     {
       "id": "social-mods-040",
-      "order": 47,
+      "order": 49,
       "title": [
         "patientssit",
         {
@@ -8605,7 +9163,7 @@
     },
     {
       "id": "social-mods-041",
-      "order": 48,
+      "order": 50,
       "title": [
         "Sit For Performances",
         {
@@ -8694,8 +9252,181 @@
       "layout": {}
     },
     {
+      "id": "social-mods-068",
+      "order": 51,
+      "title": [
+        "nap on the table",
+        {
+          "tag": "br"
+        },
+        "趴在桌上睡覺"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/simkatu",
+            "target": "_blank"
+          },
+          "children": [
+            "simkatu"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.abonnie.uk/",
+            "target": "_blank"
+          },
+          "children": [
+            "邦妮个站"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "simkatu",
+          "url": "https://www.patreon.com/simkatu"
+        },
+        {
+          "name": "邦妮个站",
+          "url": "https://www.abonnie.uk/"
+        }
+      ],
+      "preview": [],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/simkatu/posts/nap-on-table-112677899",
+                "target": "_blank"
+              },
+              "children": [
+                "simkatu_nap_on_the_table.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.abonnie.uk/nap-on-the-table",
+                "target": "_blank"
+              },
+              "children": [
+                "!simkatu_nap_on_the_table_CHT_CHS_ABonnie.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "所需DLC ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2025.11.10"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載XML注入器"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "點擊書桌或餐桌 ➜ 打盹",
+        {
+          "tag": "br"
+        },
+        "適用年齡：兒童至長者",
+        {
+          "tag": "br"
+        },
+        "每張桌子同時限一位市民使用",
+        {
+          "tag": "br"
+        },
+        "不適用暖桌、吧檯桌及八人座餐桌",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "2種版本擇一下載"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_nap_on_the_table.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 體力恢復速度一般",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_nap_on_the_table_more_energy.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 體力恢復速度較快"
+      ],
+      "layout": {}
+    },
+    {
       "id": "social-mods-060",
-      "order": 49,
+      "order": 52,
       "title": [
         "No Auto Dance",
         {
@@ -8949,7 +9680,7 @@
     },
     {
       "id": "social-mods-042",
-      "order": 50,
+      "order": 53,
       "title": [
         "Remove Sims From Conversations",
         {
@@ -9026,7 +9757,7 @@
     },
     {
       "id": "social-mods-043",
-      "order": 51,
+      "order": 54,
       "title": [
         "Improved Visitor Notifications",
         {
@@ -9123,7 +9854,7 @@
     },
     {
       "id": "social-mods-044",
-      "order": 52,
+      "order": 55,
       "title": [
         "Come In & Stick Around",
         {
@@ -9248,7 +9979,7 @@
     },
     {
       "id": "social-mods-045",
-      "order": 53,
+      "order": 56,
       "title": [
         "Stay Asleep from Cuddle",
         {
@@ -9322,7 +10053,7 @@
     },
     {
       "id": "social-mods-046",
-      "order": 54,
+      "order": 57,
       "title": [
         "Weather Realism Overhaul",
         {
@@ -9454,7 +10185,7 @@
     },
     {
       "id": "social-mods-047",
-      "order": 55,
+      "order": 58,
       "title": [
         "simschangeoutfitwhenhotorcold",
         {
@@ -9534,7 +10265,7 @@
     },
     {
       "id": "social-mods-048",
-      "order": 56,
+      "order": 59,
       "title": [
         "No More Gender Neutral Relationships",
         {
@@ -9643,7 +10374,7 @@
     },
     {
       "id": "social-mods-049",
-      "order": 57,
+      "order": 60,
       "title": [
         "Auto Grab Drink when Eating",
         {
@@ -9741,7 +10472,7 @@
     },
     {
       "id": "social-mods-050",
-      "order": 58,
+      "order": 61,
       "title": [
         "Better Autonomous Homework",
         {
@@ -9831,7 +10562,7 @@
     },
     {
       "id": "social-mods-051",
-      "order": 59,
+      "order": 62,
       "title": [
         "Ring Up Customers at Register",
         {
@@ -9921,7 +10652,7 @@
     },
     {
       "id": "social-mods-052",
-      "order": 60,
+      "order": 63,
       "title": [
         "Higher Distance for Sim Call Over",
         {
@@ -9995,7 +10726,7 @@
     },
     {
       "id": "social-mods-053",
-      "order": 61,
+      "order": 64,
       "title": [
         "Turn On TV",
         {
@@ -10072,7 +10803,7 @@
     },
     {
       "id": "social-mods-054",
-      "order": 62,
+      "order": 65,
       "title": [
         "No Fade On Everything",
         {
@@ -10179,7 +10910,7 @@
     },
     {
       "id": "social-mods-055",
-      "order": 63,
+      "order": 66,
       "title": [
         "(No) Bicycle Helmet",
         {
@@ -10253,7 +10984,7 @@
     },
     {
       "id": "social-mods-056",
-      "order": 64,
+      "order": 67,
       "title": [
         "No Censor Blur Mosaic",
         {
@@ -10334,7 +11065,7 @@
     },
     {
       "id": "social-mods-057",
-      "order": 65,
+      "order": 68,
       "title": [
         "AIRLINE EMPLOYEE CAREER",
         {

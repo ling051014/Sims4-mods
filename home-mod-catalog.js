@@ -18,8 +18,6 @@
     let cards = [];
     let activeCategory = '';
     let unlocking = null;
-    let viewTimer = null;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const lazyObserver = 'IntersectionObserver' in window
         ? new IntersectionObserver(entries => {
             for (const entry of entries) if (entry.isIntersecting) {
@@ -125,13 +123,8 @@
         for (const button of switcher.querySelectorAll('[data-view]'))
             button.setAttribute('aria-pressed', String(button.dataset.view === mode));
         positionSlider();
-        // Let the single indicator finish its travel before rebuilding the large card list.
-        clearTimeout(viewTimer);
-        if (reducedMotion.matches) showView(mode);
-        else viewTimer = setTimeout(() => {
-            viewTimer = null;
-            showView(mode);
-        }, 420);
+        // 內容與膠囊同時切換；滑動動畫維持原本的 CSS。
+        showView(mode);
     }
 
     // ========【成人模組】 設定 - 確認後只替換原本鎖定的卡片 ========

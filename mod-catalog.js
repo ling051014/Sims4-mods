@@ -62,7 +62,7 @@
             throw new Error('請先確認年齡');
         if (!slugs.includes(slug)) throw new Error('無效的模組分類：' + slug);
         if (!catalog.has(slug)) {
-            const task = fetch(slug + '.json?v=20261229-utility-pie-note-r4').then(response => {
+            const task = fetch(slug + '.json?v=20261230-card-batch-r1').then(response => {
                 if (!response.ok) throw new Error(slug + '.json HTTP ' + response.status);
                 return response.json();
             }).then(data => checkData(data, slug)).catch(error => {
@@ -178,7 +178,6 @@
                     if (failedSources.size === sources.length && !valid(item.getAttribute('src'))) markFailed(item);
                 }, { once: true });
             }
-            if (item.tagName === 'IMG' && item.complete && item.naturalWidth === 0) markFailed(item);
         }
     }
 

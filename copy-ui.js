@@ -40,7 +40,9 @@
             if (!fileLabels.has(fieldLabel(row))) continue;
             for (const link of row.querySelectorAll('a[href]')) addLinkCopy(link, valueOf(link));
         }
-        for (const code of card.querySelectorAll('.tips code, .warning-content code')) {
+        for (const code of card.querySelectorAll('.info-row code, .tips code, .warning-content code')) {
+            const row = code.closest('.info-row');
+            if (row && !fileLabels.has(fieldLabel(row))) continue;
             const value = valueOf(code);
             if (!value) continue;
             const link = code.closest('a[href]');

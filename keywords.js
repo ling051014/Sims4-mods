@@ -61,7 +61,9 @@ async function loadKeywords(placeholderId, categoryList) {
             const tab = wrapper.querySelector('.keyword-side-tab');
             const list = wrapper.querySelector('.keyword-cat-list');
             const cats = Array.from(wrapper.querySelectorAll('.keyword-cat'));
-            const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+            const isMouse = event => event.pointerType === 'mouse';
+            const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+            let lastPointerType = '';
             const setActive = selected => {
                 wrapper.classList.toggle('cat-selected', Boolean(selected));
                 cats.forEach(cat => {
@@ -79,28 +81,33 @@ async function loadKeywords(placeholderId, categoryList) {
             };
 
             // 【主標籤】桌機維持懸停，觸控／鍵盤按下切換
+            wrapper.addEventListener('pointerdown', event => { lastPointerType = event.pointerType; });
+            const clickCanToggle = event => event.detail === 0 ||
+                (event.pointerType || lastPointerType) === 'touch' ||
+                (!(event.pointerType || lastPointerType) && !canHover.matches);
             tab.addEventListener('click', event => {
-                if (!canHover.matches || event.detail === 0) {
-                    setOpen(!wrapper.classList.contains('is-open'));
-                }
+                if (clickCanToggle(event)) setOpen(!wrapper.classList.contains('is-open'));
             });
-            wrapper.addEventListener('mouseenter', () => {
-                if (canHover.matches) setOpen(true);
-            });
-            wrapper.addEventListener('mouseleave', () => {
-                if (canHover.matches) {
-                    setOpen(false);
-                }
+            const openFromMouse = event => {
+                if (isMouse(event) && !wrapper.classList.contains('is-open')) setOpen(true);
+            };
+            tab.addEventListener('pointerenter', openFromMouse);
+            tab.addEventListener('pointermove', openFromMouse);
+            wrapper.addEventListener('pointerleave', event => {
+                if (isMouse(event)) setOpen(false);
             });
 
             // 【分類膠囊】桌機懸停互斥，手機同分類再次點擊收合
             cats.forEach(cat => {
                 const trigger = cat.querySelector('.keyword-cat-trigger');
-                cat.addEventListener('mouseenter', () => {
-                    if (canHover.matches) setActive(cat);
+                cat.addEventListener('pointerenter', event => {
+                    if (isMouse(event)) {
+                        setOpen(true);
+                        setActive(cat);
+                    }
                 });
                 trigger.addEventListener('click', event => {
-                    if (!canHover.matches || event.detail === 0) {
+                    if (clickCanToggle(event)) {
                         setOpen(true);
                         setActive(cat.classList.contains('active') ? null : cat);
                     }

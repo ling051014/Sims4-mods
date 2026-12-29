@@ -26,7 +26,7 @@
     /* 項目間距 */ gap: 6px;
     /* 絕對定位 */ position: absolute;
     /* 頂部對齊 */ top: 100%;
-    /* 位置補償 */ margin-top: 12px;
+    /* 位置補償：保留原間距，讓滑鼠可連續移到分類 */ padding-top: 12px;
 }
 
 /* ========【關鍵字側邊索引模組】 設定 - 層次二：單個膠囊 ======== */
@@ -52,7 +52,7 @@
 }
 
 /* ========【關鍵字側邊索引模組】 設定 - 滑入觸發顯示 ======== */
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
     .keyword-side-wrapper:hover .keyword-cat {
         /* 位移重置 */ transform: translateX(0);
         /* 完全顯示 */ opacity: 1;
@@ -140,7 +140,7 @@
 }
 .keyword-copy .copy-btn:focus-visible { outline:2px solid #55acee; outline-offset:2px; }
 /* ========【響應式】 設定 - 觸控展開與可捲動內容 ======== */
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none), (any-pointer: coarse) and (not (any-pointer: fine)) {
     .keyword-side-wrapper.is-open .keyword-cat-list {
         max-height: calc(80dvh - 62px);
         overflow-y: auto;
@@ -197,6 +197,6 @@
         /* 啟用滾動 */ overflow: auto;
     }
 }
-@media (orientation: landscape) and (hover: none), (orientation: landscape) and (pointer: coarse) {
+@media (orientation: landscape) and (any-hover: none), (orientation: landscape) and (any-pointer: coarse) and (not (any-pointer: fine)) {
     .keyword-side-wrapper.is-open .keyword-cat-list { max-height: calc(60dvh - 62px); }
 }
