@@ -319,11 +319,11 @@ body.mod-list-page {
     /* 移除底線 */ text-decoration: none;
 
 }
-/* 模組欄位與註解共用長檔名的自然換行規則 */
+/* 模組欄位與註解沿用原本底線、句點與副檔名換行規則。 */
 .info-row, .tips, .warning-content,
 .info-row a, .info-row code, .tips code, .warning-content code,
 .tips a, .warning-content a {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     word-break: break-word;
     white-space: normal;
 }

@@ -327,21 +327,6 @@ const modCardObserver = 'IntersectionObserver' in window
     : null;
 function initializeModCardUI(container) {
     if (!container) return;
-    for (const link of container.querySelectorAll('.info-row a, .info-row span, .warning-content span')) {
-        // 只處理純文字節點，避免改寫原本的巢狀標籤與連結。
-        const textNodes = [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE);
-        for (const node of textNodes) {
-            const original = node.nodeValue;
-            if (!original || !/[_\.]/.test(original)) continue;
-            const fragment = document.createDocumentFragment();
-            const parts = original.split(/(?<=_)|(?<=\.)(?!\d)|(?=\.[a-z0-9]+$)/gi);
-            for (let i = 0; i < parts.length; i++) {
-                fragment.appendChild(document.createTextNode(parts[i]));
-                if (i < parts.length - 1 && parts[i]) fragment.appendChild(document.createElement('wbr'));
-            }
-            node.replaceWith(fragment);
-        }
-    }
     for (const card of container.querySelectorAll('.mod-card')) {
         if (modCardObserver) modCardObserver.observe(card);
         else card.classList.add('is-visible');

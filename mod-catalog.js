@@ -62,7 +62,7 @@
             throw new Error('請先確認年齡');
         if (!slugs.includes(slug)) throw new Error('無效的模組分類：' + slug);
         if (!catalog.has(slug)) {
-            const task = fetch(slug + '.json?v=20261230-card-batch-r1').then(response => {
+            const task = fetch(slug + '.json?v=20261230-filename-wrap-r2').then(response => {
                 if (!response.ok) throw new Error(slug + '.json HTTP ' + response.status);
                 return response.json();
             }).then(data => checkData(data, slug)).catch(error => {
@@ -181,6 +181,37 @@
         }
     }
 
+    // 共用既有檔名換行規則：在底線、非版本數字的句點及副檔名前放置 wbr。
+    // 卡片欄位、連結和無連結檔名共用；不變更檔名文字或手動換行。
+    function prepareFileWrapping(card) {
+        const selectors = '.info-row a, .info-row span, .info-row code, .tips code, .tips a, .warning-content span, .tips, .warning-content';
+        const targets = new Set(card.querySelectorAll(selectors));
+        // 無連結、無 span/code 包裝的實際欄位文字也適用。
+        for (const row of card.querySelectorAll('.info-row')) targets.add(row);
+        for (const target of targets) {
+            const textNodes = [...target.childNodes].filter(node => node.nodeType === Node.TEXT_NODE);
+            for (const node of textNodes) {
+                const original = node.nodeValue;
+                if (!original || !/[_\.]/.test(original) || /^\s*v?\d+(?:\.\d+)+\s*$/i.test(original)) continue;
+                // 註解中未以 code 包住的舊檔名，僅處理檔名前綴，不碰說明文字。
+                let filename = original, suffix = '';
+                if (target.matches('.tips, .warning-content')) {
+                    const match = original.match(/^(\s*[!\[\(A-Za-z0-9][^\n]*?)(\s+➜.*|\s*)$/s);
+                    if (!match || !/[_\.]|\.(?:package|zip|rar|ts4script)\b/i.test(match[1])) continue;
+                    filename = match[1]; suffix = match[2];
+                }
+                const parts = filename.split(/(?<=_)|(?<=\.)(?!\d)|(?=\.[a-z0-9]+$)/gi);
+                const fragment = document.createDocumentFragment();
+                for (let i = 0; i < parts.length; i++) {
+                    fragment.appendChild(document.createTextNode(parts[i]));
+                    if (i < parts.length - 1 && parts[i]) fragment.appendChild(document.createElement('wbr'));
+                }
+                if (suffix) fragment.appendChild(document.createTextNode(suffix));
+                node.replaceWith(fragment);
+            }
+        }
+    }
+
     function createCard(mod, slug, showCategory = false) {
         const layout = mod.layout || {};
         const noteTag = layout.notesTag || 'div';
@@ -225,6 +256,7 @@
         }
         for (const video of card.querySelectorAll('video')) video.preload = 'none';
         preparePreview(card.querySelector('.preview-img'));
+        prepareFileWrapping(card);
         window.L1nGCopyUI.prepareCard(card);
         return card;
     }
