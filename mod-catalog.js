@@ -141,6 +141,47 @@
         return fragment;
     }
 
+    // ========【模組卡片】 設定 - 缺少預覽圖時，保留同一預覽區塊 ========
+    function preparePreview(preview) {
+        if (!preview) return;
+        const media = [...preview.querySelectorAll('img, video')];
+        const failed = new Set();
+        const valid = src => typeof src === 'string' && src.trim() !== '' &&
+            !/(?:^|\/)\.[^/?#]+(?:[?#].*)?$/.test(src.trim());
+        const showMissing = () => {
+            preview.classList.add('preview-img-missing');
+            const message = document.createElement('span');
+            message.textContent = '預覽圖待補';
+            preview.replaceChildren(message);
+        };
+        const markFailed = item => {
+            failed.add(item);
+            if (failed.size === media.length) showMissing();
+            else item.hidden = true;
+        };
+        if (!media.length) {
+            showMissing();
+            return;
+        }
+        for (const item of media) {
+            const sources = item.tagName === 'VIDEO' ? [...item.querySelectorAll('source')] : [];
+            const usable = valid(item.getAttribute('src')) || sources.some(node => valid(node.getAttribute('src')));
+            if (!usable) {
+                markFailed(item);
+                continue;
+            }
+            item.addEventListener('error', () => markFailed(item), { once: true });
+            if (sources.length) {
+                const failedSources = new Set();
+                for (const source of sources) source.addEventListener('error', () => {
+                    failedSources.add(source);
+                    if (failedSources.size === sources.length && !valid(item.getAttribute('src'))) markFailed(item);
+                }, { once: true });
+            }
+            if (item.tagName === 'IMG' && item.complete && item.naturalWidth === 0) markFailed(item);
+        }
+    }
+
     function createCard(mod, slug, showCategory = false) {
         const layout = mod.layout || {};
         const noteTag = layout.notesTag || 'div';
@@ -184,6 +225,7 @@
             image.decoding = 'async';
         }
         for (const video of card.querySelectorAll('video')) video.preload = 'none';
+        preparePreview(card.querySelector('.preview-img'));
         window.L1nGCopyUI.prepareCard(card);
         return card;
     }

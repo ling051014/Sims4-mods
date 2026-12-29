@@ -257,6 +257,15 @@ body.mod-list-page {
     /* 裁切填滿 */ object-fit: cover;
 }
 
+.preview-img.preview-img-missing {
+    /* 缺少預覽圖時保留原區塊高度與底色 */
+    display: grid;
+    place-items: center;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
 /* ========【模組卡片】 設定 - 影片預覽音量切換按鈕 ======== */
 .volume-btn {
     /* 絕對定位 */ position: absolute;
