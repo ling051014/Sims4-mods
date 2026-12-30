@@ -22,14 +22,14 @@
             '</div>' +
         '</div>';
 
+    // 模組列表與首頁全部模組的同一張佔位卡：排版由 style.css 正式卡片規則共同提供。
     const card = () =>
-        '<div class="l1ng-sk-card">' +
-            block("l1ng-sk-card-media") +
+        '<div class="l1ng-sk-card" aria-hidden="true">' +
+            '<div class="l1ng-sk-card-media">' + block("sk-image-fill") + '</div>' +
             '<div class="l1ng-sk-card-body">' +
-                block("l1ng-sk-line lg") +
-                block("l1ng-sk-line sm") +
-                block("l1ng-sk-line") +
-                block("l1ng-sk-line") +
+                '<h2 class="l1ng-sk-card-title">' + block("l1ng-sk-line lg") + '<br>' + block("l1ng-sk-line") + '</h2>' +
+                '<div class="l1ng-sk-card-author">' + block("l1ng-sk-line sm") + '</div>' +
+                Array.from({length:5}, () => '<div class="l1ng-sk-card-row">' + block("l1ng-sk-line") + '</div>').join("") +
             '</div>' +
         '</div>';
 
@@ -152,20 +152,37 @@
             '</div>' +
         '</div>';
 
+    const modInstallTab = () => '<aside class="mods-sk-install-note"><div class="mods-sk-install-tab">' +
+        block("sk-install-icon") + block("sk-install-label") + '</div><div class="mods-sk-install-paper"></div></aside>';
+
     const templates = {
         "mods-home": () =>
-            '<div class="mods-home-head">' + block("title") + block("l1ng-sk-line meta") + '</div>' +
-            '<div class="mods-home-switch"><div class="mods-home-switch-track">' +
-                block("mods-home-switch-selection") + block("mods-home-switch-label") +
-                block("mods-home-switch-label") + '</div></div>' +
+            '<div class="mods-home-head"><h1 class="mods-home-title">' + block("sk-home-title") + '</h1>' +
+            '<div class="mods-home-meta">' + block("sk-home-meta-line") + '<br>' + block("sk-home-meta-line short") + '</div></div>' +
+            '<div class="mods-home-switch-track">' + block("mods-home-switch-selection") +
+                '<div class="mods-home-switch-button">' + block("mods-home-switch-label") + '</div>' +
+                '<div class="mods-home-switch-button">' + block("mods-home-switch-label short") + '</div></div>' +
             '<div class="mods-category-grid">' + repeat(12, () =>
-                '<div class="mods-category-tile">' + block("l1ng-sk-line") + block("l1ng-sk-line sm") + '</div>'
-            ) + '</div><div class="mods-home-panels">' +
-                block("mods-home-panel") + block("mods-home-panel") + '</div>',
+                '<div class="mods-category-tile">' + block("sk-category-line") + '<br>' + block("sk-category-line short") + '</div>'
+            ) + '</div>' +
+            repeat(3, i => '<div class="mods-sk-tips-container"><div class="mods-sk-resource-detail"><div class="mods-sk-resource-summary">' +
+                block("sk-resource-arrow") + block("sk-resource-label resource-" + i) + '</div></div></div>') +
+            '<footer class="mods-sk-footer"><div class="mods-sk-footer-inner"><div class="mods-sk-footer-main">' +
+                '<div><div class="mods-sk-footer-title">' + block("sk-footer-heading") + '</div><div class="mods-sk-footer-links">' +
+                repeat(8, () => '<div class="mods-sk-footer-link">' + block("sk-footer-link") + '</div>') +
+                '</div></div><div class="mods-sk-footer-info"><div class="mods-sk-footer-title">' + block("sk-footer-heading") + '</div>' +
+                '<p class="mods-sk-footer-disclaimer">' + block("sk-footer-copy") + '<br>' + block("sk-footer-copy short") + '</p>' +
+                '<p class="mods-sk-footer-terms">' + block("sk-footer-copy short") + '</p></div>' +
+                '</div><div class="mods-sk-footer-bottom">' + block("sk-footer-count") + block("sk-footer-return") + '</div></div></footer>' +
+            modInstallTab(),
 
         "mods-list": () =>
-            '<div class="mods-list-toolbar">' + block("l1ng-sk-line crumb") + block("l1ng-sk-pill search") + '</div>' +
-            '<div class="sk-mods-scroll"><div class="mods-sort-placeholder">' + block("mods-sort-label") + block("mods-sort-select") + '</div><div class="mods-card-grid">' + repeat(12, card) + '</div></div>',
+            '<div class="mods-list-toolbar"><div class="mods-sk-nav-links">' + block("sk-nav-crumb") + block("sk-nav-slash") + block("sk-nav-section") + '</div>' +
+                '<div class="mods-sk-search-box"><div class="mods-sk-search-input">' + block("sk-nav-search") + '</div></div></div>' +
+            '<div class="sk-mods-scroll"><div class="mods-sort-placeholder">' + block("mods-sort-label") +
+                '<div class="mods-sort-select">' + block("sk-sort-copy") + '</div></div><div class="mods-card-grid">' +
+                repeat(Math.max(1, Number(script.dataset.skeletonCount) || 12), card) + '</div></div>' +
+            modInstallTab(),
 
         "mods-table": () =>
             '<div class="mods-list-toolbar">' + block("l1ng-sk-line crumb") + block("l1ng-sk-pill search") + '</div>' +
@@ -302,7 +319,7 @@
         if (finished || internalScroll || !document.body?.getBoundingClientRect || !skeleton.style) return;
         // 使用實際頁面自然高度，不讓骨架自己撐大捲動範圍。
         const height = Math.max(
-            document.body.getBoundingClientRect().height,
+            document.body.getBoundingClientRect().bottom + window.scrollY,
             document.body.offsetHeight || 0,
             document.documentElement?.clientHeight || 0,
             window.innerHeight || 0
@@ -371,11 +388,12 @@
     function startLoading(target, variant = "table", count = 4) {
         if (!target) return null;
         const loading = document.createElement("div");
-        loading.className = "l1ng-content-skeleton l1ng-content-skeleton-" + variant;
+        const modCards = variant === "cards" && target.classList.contains("mod-container");
+        loading.className = "l1ng-content-skeleton l1ng-content-skeleton-" + variant + (modCards ? " mod-cards-loading" : "");
         loading.setAttribute("role", "status");
         loading.setAttribute("aria-label", "內容載入中");
         const block = (type = "line") => '<span class="l1ng-sk-block l1ng-content-' + type + '"></span>';
-        loading.innerHTML = variant === "dlc-table" ? dlcTableSkeleton(count) : Array.from({ length: Math.min(8, Math.max(1, count)) }, () =>
+        loading.innerHTML = modCards ? repeat(Math.max(1, count), card) : variant === "dlc-table" ? dlcTableSkeleton(count) : Array.from({ length: Math.min(8, Math.max(1, count)) }, () =>
             variant === "cards"
                 ? '<div class="l1ng-content-card">' + block("media") +
                     '<div class="l1ng-content-card-body">' +

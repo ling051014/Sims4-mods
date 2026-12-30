@@ -62,7 +62,7 @@
             throw new Error('請先確認年齡');
         if (!slugs.includes(slug)) throw new Error('無效的模組分類：' + slug);
         if (!catalog.has(slug)) {
-            const task = fetch(slug + '.json?v=20261230-card-batch-r3').then(response => {
+            const task = fetch(slug + '.json?v=20261230-layout-r4').then(response => {
                 if (!response.ok) throw new Error(slug + '.json HTTP ' + response.status);
                 return response.json();
             }).then(data => checkData(data, slug)).catch(error => {
@@ -200,13 +200,25 @@
                     if (!match || !/[_\.]|\.(?:package|zip|rar|ts4script)\b/i.test(match[1])) continue;
                     filename = match[1]; suffix = match[2];
                 }
-                const parts = filename.split(/(?<=_)|(?<=\.)(?!\d)|(?=\.[a-z0-9]+$)/gi);
+                // 最後一個句點跟副檔名是單一排版單位；尾端空白不參與檔名判斷。
+                const trailing = filename.match(/\s*$/)[0];
+                filename = filename.slice(0, filename.length - trailing.length);
+                const extension = filename.match(/\.[a-z0-9]+$/i)?.[0] || '';
+                const stem = extension ? filename.slice(0, -extension.length) : filename;
+                const parts = stem.split(/(?<=_)|(?<=\.)(?!\d)/gi);
                 const fragment = document.createDocumentFragment();
                 for (let i = 0; i < parts.length; i++) {
                     fragment.appendChild(document.createTextNode(parts[i]));
                     if (i < parts.length - 1 && parts[i]) fragment.appendChild(document.createElement('wbr'));
                 }
-                if (suffix) fragment.appendChild(document.createTextNode(suffix));
+                if (extension) {
+                    if (stem) fragment.appendChild(document.createElement('wbr'));
+                    const ending = document.createElement('span');
+                    ending.className = 'file-extension';
+                    ending.textContent = extension;
+                    fragment.appendChild(ending);
+                }
+                if (trailing || suffix) fragment.appendChild(document.createTextNode(trailing + suffix));
                 node.replaceWith(fragment);
             }
         }

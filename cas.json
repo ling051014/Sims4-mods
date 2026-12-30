@@ -761,65 +761,83 @@
         }
       ],
       "notes": [
-        "\n            重製原版抱負為單一長期目標，並新增兒童、老年及幽靈等專屬抱負。",
+        "\n            重製原版抱負為單一長期目標，並新增兒童、老年及幽靈等專屬抱負",
         {
           "tag": "br"
         },
-        "\n            ",
         {
           "tag": "br"
         },
-        "\n            ",
         {
           "tag": "span",
           "attrs": {
             "class": "text-red"
           },
           "children": [
-            "請依照已購買的 DLC 選擇檔案，未擁有的資料片對應檔案不可安裝。"
+            "請依照已購買的 DLC 選擇檔案，未擁有的資料片對應檔案不可安裝"
           ]
         },
         {
           "tag": "br"
         },
-        "\n            ",
         {
           "tag": "span",
           "attrs": {
             "class": "text-orange"
           },
           "children": [
-            "與舊版 ky-e v0.5 不可混用；更換前先備份存檔及抱負進度。"
+            "與舊版 ky-e v0.5 不可混用，更換前請先備份存檔及抱負進度"
           ]
         },
         {
           "tag": "br"
         },
-        "\n            ",
         {
           "tag": "br"
         },
-        "\n            ",
         {
           "tag": "span",
           "attrs": {
-            "class": "text-green"
+            "class": "text-orange"
           },
           "children": [
-            "目前依 DLC 建議保留 33 個檔案，另外 1 個腳本可選用。"
+            "必裝核心腳本"
           ]
         },
         {
           "tag": "br"
         },
-        "\n            ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-yellow"
+          },
+          "children": [
+            "★ "
+          ]
+        },
+        {
+          "tag": "code",
+          "children": [
+            "NC4T_LifetimeAspirations.ts4script"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 主要腳本 (必要)",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
         {
           "tag": "details",
           "attrs": {
             "class": "warning-accordion"
           },
           "children": [
-            "\n                ",
             {
               "tag": "summary",
               "attrs": {
@@ -832,19 +850,17 @@
                     "class": "text-green"
                   },
                   "children": [
-                    "目前 DLC 可安裝的檔案 (33 個)"
+                    "其他附加檔案"
                   ]
                 }
               ]
             },
-            "\n                ",
             {
               "tag": "div",
               "attrs": {
                 "class": "warning-content"
               },
               "children": [
-                "\n                    ",
                 {
                   "tag": "span",
                   "attrs": {
@@ -857,7 +873,6 @@
                 {
                   "tag": "br"
                 },
-                "\n                    ",
                 {
                   "tag": "span",
                   "attrs": {
@@ -870,36 +885,301 @@
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "BG_",
-                {
-                  "tag": "wbr"
-                },
                 {
                   "tag": "code",
                   "children": [
-                    "BaseGame.package"
+                    "NC4T_LifetimeAspirationsReworked_EP02_GetTogether.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 遊戲本體即可使用",
+                "⤷ 需要 EP02《同歡共樂》",
                 {
                   "tag": "br"
                 },
-                "\n                    ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP06_GetFamous.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP06《星夢起飛》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP08_DiscoverUniversity.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP08《玩轉大學》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP09_EcoLifestyle.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP09《綠色生活》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP11_CottageLiving.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP11《鄉間生活》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP14_HorseRanch.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP14《駿馬牧場》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP16_Lovestruck.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP16《怦然心動》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP17_Life&amp;Death.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP17《生與死》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP19_EnchantedByNature.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP19《自然奇境》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_EP20_AdventureAwaits.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP20《冒險啟程》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP01_OutdoorRetreat.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP01《露天度假》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP05_Parenthood.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP05《生兒育女》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP06_JungleAdventure.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP06《叢林探險》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP07_StrangerVille.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP07《詭奇小鎮》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP08_RealmofMagic.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP08《魔法世界》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP09_JourneytoBatuu.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP09《星際大戰：巴圖星之旅》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_GP12_Werewolves.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP12《狼人》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_KIDS_BG_BaseGame.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 遊戲本體即可使用",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_KIDS_EP13_GrowingTogether.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP13《成長路上》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_KIDS_EP20_AdventureAwaits.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP20《冒險啟程》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_SP17_NiftyKnitting.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP17《巧手針織》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_SP22_BusttheDust.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP22《灰塵大作戰》",
+                {
+                  "tag": "br"
+                },
                 {
                   "tag": "span",
                   "attrs": {
@@ -912,336 +1192,295 @@
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "TEENS_",
-                {
-                  "tag": "wbr"
-                },
-                "EP12_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "HighSchoolYears.package"
+                    "NC4T_LifetimeAspirationsReworked_BG.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP12《高中歲月》",
+                "⤷ 遊戲本體即可使用",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "BG.package"
+                    "NC4T_LifetimeAspirationsReworked_EP03_CityLiving.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 遊戲本體即可使用",
+                "⤷ 需要 EP03《都會生活》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP03_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "CityLiving.package"
+                    "NC4T_LifetimeAspirationsReworked_EP04_Cats&amp;Dogs.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP03《都會生活》",
+                "⤷ 需要 EP04《貓狗總動員》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP04_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Cats&amp;Dogs.package"
+                    "NC4T_LifetimeAspirationsReworked_EP07_IslandLiving.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP04《貓狗總動員》",
+                "⤷ 需要 EP07《島嶼生活》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP07_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "IslandLiving.package"
+                    "NC4T_LifetimeAspirationsReworked_EP10_SnowyEscape.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP07《島嶼生活》",
+                "⤷ 需要 EP10《雪國勝地》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP10_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "SnowyEscape.package"
+                    "NC4T_LifetimeAspirationsReworked_EP15_ForRent.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP10《雪國勝地》",
+                "⤷ 需要 EP15《出租住宅》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP15_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "ForRent.package"
+                    "NC4T_LifetimeAspirationsReworked_EP18_B&amp;H.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP15《出租住宅》",
+                "⤷ 需要 EP18《事業與嗜好》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP18_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "B&amp;H.package"
+                    "NC4T_LifetimeAspirationsReworked_EP21_RoyaltyLegacy.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP18《事業與嗜好》",
+                "⤷ 需要 EP21《王室與傳承》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP21_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "RoyaltyLegacy.package"
+                    "NC4T_LifetimeAspirationsReworked_GP02_SpaDay.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP21《王室與傳承》",
+                "⤷ 需要 GP02《一日水療》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP02_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "SpaDay.package"
+                    "NC4T_LifetimeAspirationsReworked_GP04_Vampires.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 GP02《一日水療》",
+                "⤷ 需要 GP04《吸血鬼》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP04_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Vampires.package"
+                    "NC4T_LifetimeAspirationsReworked_SP46_HomeChefHustle.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 GP04《吸血鬼》",
+                "⤷ 需要 SP46《居家主廚》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "SP46_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "HomeChefHustle.package"
+                    "NC4T_LifetimeAspirationsReworked_SP49_CrystalCreations.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 SP46《居家主廚》",
+                "⤷ 需要 SP49《水晶創意》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "SP49_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "CrystalCreations.package"
+                    "NC4T_LifetimeAspirationsReworked_TEENS_EP12_HighSchoolYears.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 SP49《水晶創意》",
+                "⤷ 需要 EP12《高中歲月》",
                 {
                   "tag": "br"
                 },
-                "\n                    ",
                 {
                   "tag": "br"
                 },
-                "\n                    ",
                 {
                   "tag": "span",
                   "attrs": {
@@ -1254,7 +1493,6 @@
                 {
                   "tag": "br"
                 },
-                "\n                    ",
                 {
                   "tag": "span",
                   "attrs": {
@@ -1267,394 +1505,547 @@
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "BG_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "BaseGame.package"
+                    "NC4T_NewAspirations_BG_BaseGame.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 遊戲本體即可使用",
+                "⤷ 遊戲本體即可使用",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "EP05_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Seasons.package"
+                    "NC4T_NewAspirations_EP01_GetToWork.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP05《春夏秋冬》",
+                "⤷ 需要 EP01《來去上班》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "BG_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "BaseGame.package"
+                    "NC4T_NewAspirations_EP02_GetTogether.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 遊戲本體即可使用",
+                "⤷ 需要 EP02《同歡共樂》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP01_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "GetToWork.package"
+                    "NC4T_NewAspirations_EP03_CityLiving.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP01《來去上班》",
+                "⤷ 需要 EP03《都會生活》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP03_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "CityLiving.package"
+                    "NC4T_NewAspirations_EP04_CatsAndDogs.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP03《都會生活》",
+                "⤷ 需要 EP04《貓狗總動員》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP04_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "CatsAndDogs.package"
+                    "NC4T_NewAspirations_EP05_Seasons.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP04《貓狗總動員》",
+                "⤷ 需要 EP05《春夏秋冬》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP05_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Seasons.package"
+                    "NC4T_NewAspirations_EP07_IslandLiving.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP05《春夏秋冬》",
+                "⤷ 需要 EP07《島嶼生活》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP07_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "IslandLiving.package"
+                    "NC4T_NewAspirations_EP08_DiscoverUniversity.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP07《島嶼生活》",
+                "⤷ 需要 EP08《玩轉大學》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP10_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "SnowyEscape.package"
+                    "NC4T_NewAspirations_EP09_EcoLifestyle.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP10《雪國勝地》",
+                "⤷ 需要 EP09《綠色生活》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP15_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "ForRent.package"
+                    "NC4T_NewAspirations_EP10_SnowyEscape.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP15《出租住宅》",
+                "⤷ 需要 EP10《雪國勝地》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP18_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Businesses&amp;Hobbies.package"
+                    "NC4T_NewAspirations_EP11_CottageLiving.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP18《事業與嗜好》",
+                "⤷ 需要 EP11《鄉間生活》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP21_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "RoyaltyLegacy.package"
+                    "NC4T_NewAspirations_EP15_ForRent.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP21《王室與傳承》",
+                "⤷ 需要 EP15《出租住宅》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "GP03_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "DineOut.package"
+                    "NC4T_NewAspirations_EP16_Lovestruck.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 GP03《外出用餐》",
+                "⤷ 需要 EP16《怦然心動》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "GP04_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Vampires.package"
+                    "NC4T_NewAspirations_EP17_Life&amp;Death.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 GP04《吸血鬼》",
+                "⤷ 需要 EP17《生與死》",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "SP46_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "HomeChefHustle.package"
+                    "NC4T_NewAspirations_EP18_Businesses&amp;Hobbies.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 SP46《居家主廚》",
+                "⤷ 需要 EP18《事業與嗜好》",
                 {
                   "tag": "br"
                 },
-                "\n                    ",
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_EP19_EnchantedByNature.package"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
-                "\n                    ",
+                "⤷ 需要 EP19《自然奇境》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_EP20_AdventureAwaits.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP20《冒險啟程》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_EP21_RoyaltyLegacy.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP21《王室與傳承》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_GP01_OutdoorRetreat.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP01《露天度假》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_GP03_DineOut.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP03《外出用餐》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_GP04_Vampires.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP04《吸血鬼》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_GP07_Strangerville.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP07《詭奇小鎮》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_GP10_DreamHomeDecorator.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 GP10《夢幻居家改造》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_KIDS_BG_BaseGame.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 遊戲本體即可使用",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_KIDS_EP05_Seasons.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP05《春夏秋冬》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_KIDS_EP06_GetFamous.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP06《星夢起飛》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_KIDS_EP20_AdventureAwaits.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP20《冒險啟程》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_KIDS_SP07_KidsRoomStuff.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP07《童樂房間組合》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_SP18_Paranormal.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP18《靈異大追擊》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_SP46_HomeChefHustle.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP46《居家主廚》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_x_MULTI-PACK_Life&amp;Death-Vampires-Paranormal.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP17《生與死》、SP18《靈異大追擊》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
                 {
                   "tag": "span",
                   "attrs": {
@@ -1667,1703 +2058,92 @@
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "ElderAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "BG_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "BaseGame.package"
+                    "NC4T_ElderAspirations_BG_BaseGame.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 遊戲本體即可使用",
+                "⤷ 遊戲本體即可使用",
                 {
                   "tag": "br"
                 },
-                "\n                    NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "ElderAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP05_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Seasons.package"
+                    "NC4T_ElderAspirations_EP05_Seasons.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 需要 EP05《春夏秋冬》",
+                "⤷ 需要 EP05《春夏秋冬》",
                 {
                   "tag": "br"
-                },
-                "\n                    ",
-                {
-                  "tag": "br"
-                },
-                "\n                    ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-purple"
-                  },
-                  "children": [
-                    "Scripts / 腳本"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "LifetimeAspirations.ts4script"
+                    "NC4T_ElderAspirations_EP11_CountryLiving.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 主要腳本 (必要)",
+                "⤷ 需要 EP11《鄉間生活》",
                 {
                   "tag": "br"
-                },
-                "\n                    NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirations_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Elder.ts4script"
+                    "NC4T_ElderAspirations_GP06_JungleAdventure.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                    ⤷ 老年抱負分類腳本 (安裝老年抱負時必要)",
+                "⤷ 需要 GP06《叢林探險》",
                 {
                   "tag": "br"
-                },
-                "\n                    ",
-                {
-                  "tag": "br"
-                },
-                "\n                "
-              ]
-            },
-            "\n            "
-          ]
-        },
-        "\n            ",
-        {
-          "tag": "details",
-          "attrs": {
-            "class": "warning-accordion"
-          },
-          "children": [
-            "\n                ",
-            {
-              "tag": "summary",
-              "attrs": {
-                "class": "warning-toggle-btn"
-              },
-              "children": [
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-orange"
-                  },
-                  "children": [
-                    "其他附加檔案 (1 個選用)"
-                  ]
-                }
-              ]
-            },
-            "\n                ",
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "warning-content"
-              },
-              "children": [
-                "\n                                ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-purple"
-                  },
-                  "children": [
-                    "Scripts / 腳本"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirations_",
-                {
-                  "tag": "wbr"
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "RewardStoreChanges.ts4script"
+                    "NC4T_ElderAspirations_SP17_NiftyKnitting.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                                ⤷ 獎勵商店調整腳本 (選用，不需要可不安裝)",
+                "⤷ 需要 SP17《巧手針織》",
                 {
                   "tag": "br"
                 },
-                "\n                                ",
                 {
                   "tag": "br"
                 },
-                "\n                "
-              ]
-            },
-            "\n            "
-          ]
-        },
-        "\n            ",
-        {
-          "tag": "details",
-          "attrs": {
-            "class": "warning-accordion"
-          },
-          "children": [
-            "\n                ",
-            {
-              "tag": "summary",
-              "attrs": {
-                "class": "warning-toggle-btn"
-              },
-              "children": [
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 DLC，需移除的檔案 (42 個)"
-                  ]
-                }
-              ]
-            },
-            "\n                ",
-            {
-              "tag": "div",
-              "attrs": {
-                "class": "warning-content"
-              },
-              "children": [
-                "\n                                ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-purple"
-                  },
-                  "children": [
-                    "01 Lifetime Aspirations / 原版終生抱負重製"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-orange"
-                  },
-                  "children": [
-                    "!Lifetime Aspirations KIDS"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "EP13_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "GrowingTogether.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP13《成長路上》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "EP20_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "AdventureAwaits.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP20《冒險啟程》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP02_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "GetTogether.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP02《同歡共樂》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP06_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "GetFamous.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP06《星夢起飛》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP08_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "DiscoverUniversity.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP08《玩轉大學》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP09_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "EcoLifestyle.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP09《綠色生活》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP11_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "CottageLiving.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP11《鄉間生活》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP14_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "HorseRanch.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP14《駿馬牧場》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP16_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Lovestruck.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP16《怦然心動》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP17_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Life&amp;Death.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP17《生與死》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP19_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "EnchantedByNature.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP19《自然奇境》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "EP20_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "AdventureAwaits.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP20《冒險啟程》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP01_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "OutdoorRetreat.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP01《露天度假》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP05_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Parenthood.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP05《生兒育女》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP06_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "JungleAdventure.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP06《叢林探險》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP07_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "StrangerVille.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP07《詭奇小鎮》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP08_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "RealmofMagic.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP08《魔法世界》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP09_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "JourneytoBatuu.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP09《星際大戰：巴圖星之旅》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "GP12_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Werewolves.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP12《狼人》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "SP17_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NiftyKnitting.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 SP17《巧手針織》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirationsReworked_",
-                {
-                  "tag": "wbr"
-                },
-                "SP22_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "BusttheDust.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 SP22《灰塵大作戰》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-purple"
-                  },
-                  "children": [
-                    "02 New Aspirations / 新增終生抱負"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-orange"
-                  },
-                  "children": [
-                    "!New Aspirations KIDS"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "EP06_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "GetFamous.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP06《星夢起飛》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "EP20_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "AdventureAwaits.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP20《冒險啟程》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "KIDS_",
-                {
-                  "tag": "wbr"
-                },
-                "SP07_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "KidsRoomStuff.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 SP07《童樂房間組合》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP02_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "GetTogether.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP02《同歡共樂》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP08_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "DiscoverUniversity.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP08《玩轉大學》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP09_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "EcoLifestyle.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP09《綠色生活》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP11_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "CottageLiving.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP11《鄉間生活》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP16_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Lovestruck.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP16《怦然心動》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP17_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Life&amp;Death.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP17《生與死》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP19_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "EnchantedByNature.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP19《自然奇境》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP20_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "AdventureAwaits.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP20《冒險啟程》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "GP01_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "OutdoorRetreat.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP01《露天度假》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "GP07_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Strangerville.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP07《詭奇小鎮》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "GP10_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "DreamHomeDecorator.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP10《夢幻居家改造》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "SP18_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Paranormal.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 SP18《靈異大追擊》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "NewAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "x_",
-                {
-                  "tag": "wbr"
-                },
-                "MULTI-",
-                {
-                  "tag": "wbr"
-                },
-                "PACK_",
-                {
-                  "tag": "wbr"
-                },
-                "Life&amp;Death-",
-                {
-                  "tag": "wbr"
-                },
-                "Vampires-",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "Paranormal.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP17《生與死》、SP18《靈異大追擊》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-purple"
-                  },
-                  "children": [
-                    "03 Elder Aspirations / 老年專屬抱負"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "ElderAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "EP11_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "CountryLiving.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP11《鄉間生活》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "ElderAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "GP06_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "JungleAdventure.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 GP06《叢林探險》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "ElderAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "SP17_",
-                {
-                  "tag": "wbr"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NiftyKnitting.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ⤷ ",
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 SP17《巧手針織》，請移除"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
                 {
                   "tag": "span",
                   "attrs": {
@@ -3376,45 +2156,22 @@
                 {
                   "tag": "br"
                 },
-                "\n                                NC4T_",
-                {
-                  "tag": "wbr"
-                },
-                "GhostAspirations_",
-                {
-                  "tag": "wbr"
-                },
-                "Ep17_",
-                {
-                  "tag": "wbr"
-                },
                 {
                   "tag": "code",
                   "children": [
-                    "Life&amp;Death.package"
+                    "NC4T_GhostAspirations_Ep17_Life&amp;Death.package"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                                ⤷ ",
+                "⤷ 需要 EP17《生與死》",
                 {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-red"
-                  },
-                  "children": [
-                    "缺少 EP17《生與死》，請移除"
-                  ]
+                  "tag": "br"
                 },
                 {
                   "tag": "br"
                 },
-                "\n                                ",
-                {
-                  "tag": "br"
-                },
-                "\n                                ",
                 {
                   "tag": "span",
                   "attrs": {
@@ -3427,68 +2184,71 @@
                 {
                   "tag": "br"
                 },
-                "\n                                NC4T_",
                 {
-                  "tag": "wbr"
-                },
-                "LifetimeAspirations_",
-                {
-                  "tag": "wbr"
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
                 },
                 {
                   "tag": "code",
                   "children": [
-                    "Ghosts.ts4script"
+                    "NC4T_LifetimeAspirations_Elder.ts4script"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                                ⤷ ",
+                "⤷ 老年抱負分類腳本 (安裝老年抱負時必要)",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirations_Ghosts.ts4script"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP17《生與死》",
+                {
+                  "tag": "br"
+                },
                 {
                   "tag": "span",
                   "attrs": {
-                    "class": "text-red"
+                    "class": "text-yellow"
                   },
                   "children": [
-                    "缺少 EP17《生與死》，請移除"
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirations_RewardStoreChanges.ts4script"
                   ]
                 },
                 {
                   "tag": "br"
                 },
-                "\n                                ",
+                "⤷ 獎勵商店調整腳本 (選用，不需要可不安裝)",
                 {
                   "tag": "br"
-                },
-                "\n                            "
+                }
               ]
-            },
-            "\n                    "
-          ]
-        },
-        "\n                    ",
-        {
-          "tag": "br"
-        },
-        "\n                    ",
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-orange"
-          },
-          "children": [
-            "你沒有 EP17《生與死》，因此幽靈專屬抱負及幽靈腳本都要移除。"
+            }
           ]
         },
         {
           "tag": "br"
         },
-        "\n                    漢化為獨立純文字 PACKAGE，與原作者模組共同安裝，不會取代玩法檔案。",
-        {
-          "tag": "br"
-        },
-        "\n                "
+        "漢化為獨立純文字 PACKAGE，與原作者模組共同安裝，不會取代玩法檔案"
       ],
       "layout": {}
     },

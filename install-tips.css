@@ -1,5 +1,5 @@
 /* ========【首頁安裝便利貼】 固定在右側，滑出時不影響網頁排版 ======== */
-.install-note {
+.install-note, .mods-sk-install-note {
     /* 收合後的入口寬度 */ --note-tab-width: 42px;
     /* 定位方式 */ position: fixed;
     /* 固定於畫面右側 */ inset: auto 0 50% auto;
@@ -15,7 +15,7 @@
 .install-note[data-open="true"] {
     /* 滑出位移 */ transform: translate(0, 50%);
 }
-.install-note-tab {
+.install-note-tab, .mods-sk-install-tab {
     /* 只讓實際標籤接收滑鼠事件 */ pointer-events: auto;
     /* 彈性空間 */ flex: 0 0 var(--note-tab-width);
     /* 寬度 */ width: var(--note-tab-width);
@@ -50,7 +50,7 @@
     /* 鍵盤焦點框 */ outline: 2px solid #94723d;
     /* 焦點框內縮 */ outline-offset: -3px;
 }
-.install-note-paper {
+.install-note-paper, .mods-sk-install-paper {
     /* 定位方式 */ position: relative;
     /* 彈性空間 */ flex: 1;
     /* 最小寬度 */ min-width: 0;
@@ -213,7 +213,7 @@
     /* 長指令自動換行 */ overflow-wrap: anywhere;
 }
 @media (max-width: 600px) {
-    .install-note {
+    .install-note, .mods-sk-install-note {
         /* 收合後的入口寬度 */ --note-tab-width: 38px;
         /* 寬度 */ width: min(390px, calc(100vw - 8px));
     }

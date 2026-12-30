@@ -41,6 +41,8 @@
             for (const link of row.querySelectorAll('a[href]')) addLinkCopy(link, valueOf(link));
         }
         for (const code of card.querySelectorAll('.info-row code, .tips code, .warning-content code')) {
+            // 片段檔名或副檔名僅呈現格式，不偽裝成可複製的完整檔名。
+            if (code.classList.contains('filename-label')) continue;
             const row = code.closest('.info-row');
             if (row && !fileLabels.has(fieldLabel(row))) continue;
             const value = valueOf(code);

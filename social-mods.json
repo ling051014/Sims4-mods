@@ -8564,13 +8564,33 @@
                 "CORE.package"
               ]
             },
-            " 和 .ts4script ➜ 必裝核心檔案"
+            " 和 ",
+            {
+              "tag": "code",
+              "attrs": {
+                "class": "filename-label"
+              },
+              "children": [
+                ".ts4script"
+              ]
+            },
+            " ➜ 必裝核心檔案"
           ]
         },
         {
           "tag": "br"
         },
-        "\n                        Mesh_Required檔案必須安裝",
+        "\n                        ",
+        {
+          "tag": "code",
+          "attrs": {
+            "class": "filename-label"
+          },
+          "children": [
+            "Mesh_Required"
+          ]
+        },
+        "檔案必須安裝",
         {
           "tag": "br"
         },
@@ -8610,7 +8630,17 @@
                 "class": "warning-content"
               },
               "children": [
-                "\n                                Allergies (過敏 )",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "Allergies"
+                  ]
+                },
+                " (過敏 )",
                 {
                   "tag": "br"
                 },
@@ -8618,7 +8648,17 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Conditions (環境 )",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "Conditions"
+                  ]
+                },
+                " (環境 )",
                 {
                   "tag": "br"
                 },
@@ -8626,7 +8666,17 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Emergencies (醫療緊急情況 )",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "Emergencies"
+                  ]
+                },
+                " (醫療緊急情況 )",
                 {
                   "tag": "br"
                 },
@@ -8634,7 +8684,17 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Injuries (受傷 )",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "Injuries"
+                  ]
+                },
+                " (受傷 )",
                 {
                   "tag": "br"
                 },
@@ -8642,7 +8702,17 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Gynecology (婦科 )",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "Gynecology"
+                  ]
+                },
+                " (婦科 )",
                 {
                   "tag": "br"
                 },
@@ -8650,7 +8720,17 @@
                 {
                   "tag": "br"
                 },
-                "\n                                Pregnancy (懷孕 )",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "Pregnancy"
+                  ]
+                },
+                " (懷孕 )",
                 {
                   "tag": "br"
                 },
@@ -8716,7 +8796,16 @@
                 {
                   "tag": "br"
                 },
-                "\n                                AJNebula_CochlearImplant_Meshes",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "AJNebula_CochlearImplant_Meshes"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -8724,7 +8813,16 @@
                 {
                   "tag": "br"
                 },
-                "\n                                CochlerImplants_Auto",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "CochlerImplants_Auto"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -8732,7 +8830,16 @@
                 {
                   "tag": "br"
                 },
-                "\n                                DiabetesGlucoseMonitor",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "DiabetesGlucoseMonitor"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -8740,7 +8847,16 @@
                 {
                   "tag": "br"
                 },
-                "\n                                DiseaseImmunityChance",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "DiseaseImmunityChance"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -8748,7 +8864,16 @@
                 {
                   "tag": "br"
                 },
-                "\n                                OPTIONAL_MedicationReminder",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "OPTIONAL_MedicationReminder"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
@@ -8756,7 +8881,16 @@
                 {
                   "tag": "br"
                 },
-                "\n                                ModDeath _GlobalDisabler",
+                "\n                                ",
+                {
+                  "tag": "code",
+                  "attrs": {
+                    "class": "filename-label"
+                  },
+                  "children": [
+                    "ModDeath _GlobalDisabler"
+                  ]
+                },
                 {
                   "tag": "br"
                 },
