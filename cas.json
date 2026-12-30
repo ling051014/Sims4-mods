@@ -874,18 +874,6 @@
                   "tag": "br"
                 },
                 {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-orange"
-                  },
-                  "children": [
-                    "!Lifetime Aspirations KIDS"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                {
                   "tag": "code",
                   "children": [
                     "NC4T_LifetimeAspirationsReworked_EP02_GetTogether.package"
@@ -1107,54 +1095,6 @@
                   "tag": "br"
                 },
                 {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-yellow"
-                  },
-                  "children": [
-                    "★ "
-                  ]
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NC4T_LifetimeAspirationsReworked_KIDS_BG_BaseGame.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "⤷ 遊戲本體即可使用",
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NC4T_LifetimeAspirationsReworked_KIDS_EP13_GrowingTogether.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "⤷ 需要 EP13《成長路上》",
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NC4T_LifetimeAspirationsReworked_KIDS_EP20_AdventureAwaits.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "⤷ 需要 EP20《冒險啟程》",
-                {
-                  "tag": "br"
-                },
-                {
                   "tag": "code",
                   "children": [
                     "NC4T_LifetimeAspirationsReworked_SP17_NiftyKnitting.package"
@@ -1177,18 +1117,6 @@
                   "tag": "br"
                 },
                 "⤷ 需要 SP22《灰塵大作戰》",
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-orange"
-                  },
-                  "children": [
-                    "!Lifetime Aspirations TEENS"
-                  ]
-                },
                 {
                   "tag": "br"
                 },
@@ -1457,6 +1385,84 @@
                   "tag": "br"
                 },
                 {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-orange"
+                  },
+                  "children": [
+                    "!Lifetime Aspirations KIDS"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_KIDS_BG_BaseGame.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 遊戲本體即可使用",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_KIDS_EP13_GrowingTogether.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP13《成長路上》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_LifetimeAspirationsReworked_KIDS_EP20_AdventureAwaits.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP20《冒險啟程》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-orange"
+                  },
+                  "children": [
+                    "!Lifetime Aspirations TEENS"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                {
                   "tag": "span",
                   "attrs": {
                     "class": "text-yellow"
@@ -1488,18 +1494,6 @@
                   },
                   "children": [
                     "02 New Aspirations / 新增終生抱負"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-orange"
-                  },
-                  "children": [
-                    "!New Aspirations KIDS"
                   ]
                 },
                 {
@@ -1913,6 +1907,69 @@
                   "tag": "br"
                 },
                 {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_SP18_Paranormal.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP18《靈異大追擊》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-yellow"
+                  },
+                  "children": [
+                    "★ "
+                  ]
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_SP46_HomeChefHustle.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 SP46《居家主廚》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "NC4T_NewAspirations_x_MULTI-PACK_Life&amp;Death-Vampires-Paranormal.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 需要 EP17《生與死》、SP18《靈異大追擊》",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-orange"
+                  },
+                  "children": [
+                    "!New Aspirations KIDS"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                {
                   "tag": "span",
                   "attrs": {
                     "class": "text-yellow"
@@ -1992,54 +2049,6 @@
                   "tag": "br"
                 },
                 "⤷ 需要 SP07《童樂房間組合》",
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NC4T_NewAspirations_SP18_Paranormal.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "⤷ 需要 SP18《靈異大追擊》",
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "text-yellow"
-                  },
-                  "children": [
-                    "★ "
-                  ]
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NC4T_NewAspirations_SP46_HomeChefHustle.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "⤷ 需要 SP46《居家主廚》",
-                {
-                  "tag": "br"
-                },
-                {
-                  "tag": "code",
-                  "children": [
-                    "NC4T_NewAspirations_x_MULTI-PACK_Life&amp;Death-Vampires-Paranormal.package"
-                  ]
-                },
-                {
-                  "tag": "br"
-                },
-                "⤷ 需要 EP17《生與死》、SP18《靈異大追擊》",
                 {
                   "tag": "br"
                 },
