@@ -5,8 +5,89 @@
   "sourceFile": "social-mods.html",
   "mods": [
     {
-      "id": "social-mods-001",
+      "id": "social-mods-069",
       "order": 1,
+      "title": [
+        "Improved Autonomy During Loading Screens",
+        {
+          "tag": "br"
+        },
+        "改善載入畫面期間的自主性"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/weerbesu",
+            "target": "_blank"
+          },
+          "children": [
+            "weerbesu"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "weerbesu",
+          "url": "https://www.patreon.com/cw/weerbesu"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/ImprovedAutonomyDuringLoadingScreens.png"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/weerbesu/posts/improved-during-25395301",
+                "target": "_blank"
+              },
+              "children": [
+                "Improved_Autonomy_During_Loading_Screens.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "2026.06.04"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.08.17"
+          ]
+        }
+      ],
+      "notes": [
+        "載入地段時，讓其他模擬市民先離開生成點並執行符合場景的行動，減少進入地段後 NPC 聚集在入口發呆的情況",
+        {
+          "tag": "br"
+        },
+        "(依地段人數及行動佇列延長載入時間，並非加速載入 )"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "social-mods-001",
+      "order": 2,
       "title": [
         "Quicker Sim Autonomy & Simulation Lag Improvements",
         {
@@ -484,7 +565,7 @@
     },
     {
       "id": "social-mods-002",
-      "order": 2,
+      "order": 3,
       "title": [
         "Simulation Unclogger",
         {
@@ -570,7 +651,7 @@
     },
     {
       "id": "social-mods-003",
-      "order": 3,
+      "order": 4,
       "title": [
         "Auto Pause On Pie Menu",
         {
@@ -644,7 +725,7 @@
     },
     {
       "id": "social-mods-004",
-      "order": 4,
+      "order": 5,
       "title": [
         "Smarter Self-Care",
         {
@@ -718,7 +799,7 @@
     },
     {
       "id": "social-mods-005",
-      "order": 5,
+      "order": 6,
       "title": [
         "Better Reactions",
         {
@@ -799,7 +880,7 @@
     },
     {
       "id": "social-mods-006",
-      "order": 6,
+      "order": 7,
       "title": [
         "Run, Don't Jog!",
         {
@@ -873,7 +954,7 @@
     },
     {
       "id": "social-mods-007",
-      "order": 7,
+      "order": 8,
       "title": [
         "Run when busting to pee!",
         {
@@ -947,7 +1028,7 @@
     },
     {
       "id": "social-mods-008",
-      "order": 8,
+      "order": 9,
       "title": [
         "Stackable Go Here Interaction",
         {
@@ -1021,7 +1102,7 @@
     },
     {
       "id": "social-mods-009",
-      "order": 9,
+      "order": 10,
       "title": [
         "Interactions Queue Extender",
         {
@@ -1107,7 +1188,7 @@
     },
     {
       "id": "social-mods-010",
-      "order": 10,
+      "order": 11,
       "title": [
         "Take It Off: No Shoes! No Accessories!",
         {
@@ -1232,7 +1313,7 @@
     },
     {
       "id": "social-mods-011",
-      "order": 11,
+      "order": 12,
       "title": [
         "Better Sleep Autonomy",
         {
@@ -1729,7 +1810,7 @@
     },
     {
       "id": "social-mods-012",
-      "order": 12,
+      "order": 13,
       "title": [
         "A Morning Routine Mod",
         {
@@ -1856,7 +1937,7 @@
     },
     {
       "id": "social-mods-058",
-      "order": 13,
+      "order": 14,
       "title": [
         "SimSoul",
         {
@@ -2234,7 +2315,7 @@
     },
     {
       "id": "social-mods-061",
-      "order": 14,
+      "order": 15,
       "title": [
         "Yamice",
         {
@@ -2551,7 +2632,7 @@
     },
     {
       "id": "social-mods-062",
-      "order": 15,
+      "order": 16,
       "title": [
         "SomniaCraft",
         {
@@ -2932,7 +3013,7 @@
     },
     {
       "id": "social-mods-066",
-      "order": 16,
+      "order": 17,
       "title": [
         "Simstrology",
         {
@@ -3080,7 +3161,7 @@
     },
     {
       "id": "social-mods-013",
-      "order": 17,
+      "order": 18,
       "title": [
         "Slice of Life Mod",
         {
@@ -3472,7 +3553,7 @@
     },
     {
       "id": "social-mods-014",
-      "order": 18,
+      "order": 19,
       "title": [
         "RPO關係與懷孕大修"
       ],
@@ -3780,7 +3861,7 @@
     },
     {
       "id": "social-mods-015",
-      "order": 19,
+      "order": 20,
       "title": [
         "Responsible Pregnancy",
         {
@@ -4185,7 +4266,7 @@
     },
     {
       "id": "social-mods-016",
-      "order": 20,
+      "order": 21,
       "title": [
         "Gradual Pregnancy Bump Changes",
         {
@@ -4311,7 +4392,7 @@
     },
     {
       "id": "social-mods-017",
-      "order": 21,
+      "order": 22,
       "title": [
         "Pregnancy Belly Size Part",
         {
@@ -4489,7 +4570,7 @@
     },
     {
       "id": "social-mods-018",
-      "order": 22,
+      "order": 23,
       "title": [
         "Make Friends Smart Interaction",
         {
@@ -4603,8 +4684,272 @@
       "layout": {}
     },
     {
+      "id": "social-mods-070",
+      "order": 24,
+      "title": [
+        "Romantica: A Lover's Type",
+        {
+          "tag": "br"
+        },
+        "浪漫主義：戀人類型"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/ellesimsworld",
+            "target": "_blank"
+          },
+          "children": [
+            "ellesimsworld"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/meowcats",
+            "target": "_blank"
+          },
+          "children": [
+            "喵嗚 (MeowCats)"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "ellesimsworld",
+          "url": "https://www.patreon.com/cw/ellesimsworld"
+        },
+        {
+          "name": "喵嗚 (MeowCats)",
+          "url": "https://www.patreon.com/cw/meowcats"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/Romantica.png"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/ellesimsworld/posts/download-lovers-137991992",
+                "target": "_blank"
+              },
+              "children": [
+                "ellesimsworld_Romantica.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/meowcats/posts/romantica-lovers-140675167",
+                "target": "_blank"
+              },
+              "children": [
+                "ellesimsworld_浪漫主義：戀人類型(CHT).zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2025.11.09"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載XML注入器"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "新增六種戀人類型：熱情、溫柔、火辣、佔有欲強、嬌縱、淡然，每種均有 7 種專屬浪漫互動",
+        {
+          "tag": "br"
+        },
+        "可為青年到老年市民設定多種戀人類型，互動須由玩家手動選擇，不會自主觸發",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "開啟大密技 testingcheats true 後按住 Shift 點擊主控市民，在「浪漫主義」選單中指定、隨機選擇或移除戀人類型",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "details",
+          "attrs": {
+            "class": "warning-accordion"
+          },
+          "children": [
+            {
+              "tag": "summary",
+              "attrs": {
+                "class": "warning-toggle-btn"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "壓縮檔內檔案"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "warning-content"
+              },
+              "children": [
+                {
+                  "tag": "code",
+                  "children": [
+                    "ellesimsworld_Romantica_CORE.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 核心檔案 (必須下載)",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "ellesimsworld_Romantica_TUNINGS.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 互動設定 (必須下載)",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "ellesimsworld_LoveyDovey_ADDON.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 情意綿綿，新增 10 種不限戀人類型的浪漫互動 (可根據自己的需求下載)",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "text-green"
+                  },
+                  "children": [
+                    "漢化版本內檔案"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "!_ellesimsworld_Romantica_CHT(merge)_BY MeowCats.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 戀人類型漢化",
+                {
+                  "tag": "br"
+                },
+                {
+                  "tag": "code",
+                  "children": [
+                    "!_ellesimsworld_LoveyDovey_ADDON_CHT_BY MeowCats.package"
+                  ]
+                },
+                {
+                  "tag": "br"
+                },
+                "⤷ 情意綿綿漢化"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "漢化作者回報"
+          ]
+        },
+        "：選擇其他市民時，戀人類型可能仍套用至主控市民；是否已修正尚未確認"
+      ],
+      "layout": {}
+    },
+    {
       "id": "social-mods-064",
-      "order": 23,
+      "order": 25,
       "title": [
         "Open Love Life",
         {
@@ -4754,7 +5099,7 @@
     },
     {
       "id": "social-mods-019",
-      "order": 24,
+      "order": 26,
       "title": [
         "Cuddle And Bath Together",
         {
@@ -4869,7 +5214,7 @@
     },
     {
       "id": "social-mods-020",
-      "order": 25,
+      "order": 27,
       "title": [
         "Carry and Kiss",
         {
@@ -5014,7 +5359,7 @@
     },
     {
       "id": "social-mods-021",
-      "order": 26,
+      "order": 28,
       "title": [
         "More Kisses",
         {
@@ -5145,7 +5490,7 @@
     },
     {
       "id": "social-mods-022",
-      "order": 27,
+      "order": 29,
       "title": [
         "Kiss-n-Grind",
         {
@@ -5290,7 +5635,7 @@
     },
     {
       "id": "social-mods-023",
-      "order": 28,
+      "order": 30,
       "title": [
         "Wave-n-Grind",
         {
@@ -5421,7 +5766,7 @@
     },
     {
       "id": "social-mods-024",
-      "order": 29,
+      "order": 31,
       "title": [
         "Display of Affection",
         {
@@ -5568,7 +5913,7 @@
     },
     {
       "id": "social-mods-025",
-      "order": 30,
+      "order": 32,
       "title": [
         "Romantic Interaction Addition",
         {
@@ -5744,7 +6089,7 @@
     },
     {
       "id": "social-mods-026",
-      "order": 31,
+      "order": 33,
       "title": [
         "Lie On Lap Interaction",
         {
@@ -5889,7 +6234,7 @@
     },
     {
       "id": "social-mods-063",
-      "order": 32,
+      "order": 34,
       "title": [
         "Romantic Skygaze",
         {
@@ -6011,7 +6356,7 @@
     },
     {
       "id": "social-mods-027",
-      "order": 33,
+      "order": 35,
       "title": [
         "extended phone calls",
         {
@@ -6126,7 +6471,7 @@
     },
     {
       "id": "social-mods-028",
-      "order": 34,
+      "order": 36,
       "title": [
         "mirror selfie",
         {
@@ -6365,7 +6710,7 @@
     },
     {
       "id": "social-mods-029",
-      "order": 35,
+      "order": 37,
       "title": [
         "Motorbikes with refillable gas tank!",
         {
@@ -6496,7 +6841,7 @@
     },
     {
       "id": "social-mods-065",
-      "order": 36,
+      "order": 38,
       "title": [
         "Ride Together",
         {
@@ -6685,7 +7030,7 @@
     },
     {
       "id": "social-mods-030",
-      "order": 37,
+      "order": 39,
       "title": [
         "Travel To Venue",
         {
@@ -6807,7 +7152,7 @@
     },
     {
       "id": "social-mods-031",
-      "order": 38,
+      "order": 40,
       "title": [
         "Recipe Notebook",
         {
@@ -6897,7 +7242,7 @@
     },
     {
       "id": "social-mods-067",
-      "order": 39,
+      "order": 41,
       "title": [
         "Insimnia 食譜"
       ],
@@ -7165,7 +7510,7 @@
     },
     {
       "id": "social-mods-032",
-      "order": 40,
+      "order": 42,
       "title": [
         "Turbo Careers Mod",
         {
@@ -7321,7 +7666,7 @@
     },
     {
       "id": "social-mods-033",
-      "order": 41,
+      "order": 43,
       "title": [
         "Connected Sims",
         {
@@ -7448,7 +7793,7 @@
     },
     {
       "id": "social-mods-059",
-      "order": 42,
+      "order": 44,
       "title": [
         "Education Overhaul",
         {
@@ -8009,7 +8354,7 @@
     },
     {
       "id": "social-mods-034",
-      "order": 43,
+      "order": 45,
       "title": [
         "Dental Care",
         {
@@ -8199,7 +8544,7 @@
     },
     {
       "id": "social-mods-035",
-      "order": 44,
+      "order": 46,
       "title": [
         "Get to Work Health Overhaul",
         {
@@ -8398,7 +8743,7 @@
     },
     {
       "id": "social-mods-036",
-      "order": 45,
+      "order": 47,
       "title": [
         "Healthcare Redux",
         {
@@ -8951,7 +9296,7 @@
     },
     {
       "id": "social-mods-037",
-      "order": 46,
+      "order": 48,
       "title": [
         "Child Birth",
         {
@@ -9066,7 +9411,7 @@
     },
     {
       "id": "social-mods-038",
-      "order": 47,
+      "order": 49,
       "title": [
         "Sim Control Hub",
         {
@@ -9182,7 +9527,7 @@
     },
     {
       "id": "social-mods-039",
-      "order": 48,
+      "order": 50,
       "title": [
         "Front Desk Staff Mod",
         {
@@ -9305,7 +9650,7 @@
     },
     {
       "id": "social-mods-040",
-      "order": 49,
+      "order": 51,
       "title": [
         "patientssit",
         {
@@ -9392,7 +9737,7 @@
     },
     {
       "id": "social-mods-041",
-      "order": 50,
+      "order": 52,
       "title": [
         "Sit For Performances",
         {
@@ -9482,7 +9827,7 @@
     },
     {
       "id": "social-mods-068",
-      "order": 51,
+      "order": 53,
       "title": [
         "nap on the table",
         {
@@ -9655,7 +10000,7 @@
     },
     {
       "id": "social-mods-060",
-      "order": 52,
+      "order": 54,
       "title": [
         "No Auto Dance",
         {
@@ -9909,7 +10254,7 @@
     },
     {
       "id": "social-mods-042",
-      "order": 53,
+      "order": 55,
       "title": [
         "Remove Sims From Conversations",
         {
@@ -9986,7 +10331,7 @@
     },
     {
       "id": "social-mods-043",
-      "order": 54,
+      "order": 56,
       "title": [
         "Improved Visitor Notifications",
         {
@@ -10082,7 +10427,7 @@
     },
     {
       "id": "social-mods-044",
-      "order": 55,
+      "order": 57,
       "title": [
         "Come In & Stick Around",
         {
@@ -10207,7 +10552,7 @@
     },
     {
       "id": "social-mods-045",
-      "order": 56,
+      "order": 58,
       "title": [
         "Stay Asleep from Cuddle",
         {
@@ -10281,7 +10626,7 @@
     },
     {
       "id": "social-mods-046",
-      "order": 57,
+      "order": 59,
       "title": [
         "Weather Realism Overhaul",
         {
@@ -10413,7 +10758,7 @@
     },
     {
       "id": "social-mods-047",
-      "order": 58,
+      "order": 60,
       "title": [
         "simschangeoutfitwhenhotorcold",
         {
@@ -10493,7 +10838,7 @@
     },
     {
       "id": "social-mods-048",
-      "order": 59,
+      "order": 61,
       "title": [
         "No More Gender Neutral Relationships",
         {
@@ -10601,8 +10946,106 @@
       "layout": {}
     },
     {
+      "id": "social-mods-071",
+      "order": 62,
+      "title": [
+        "No Spoils",
+        {
+          "tag": "br"
+        },
+        "食物及飲品不腐壞"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://kingzace.wixsite.com/kingzaceofthesims4",
+            "target": "_blank"
+          },
+          "children": [
+            "King Zace"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "King Zace",
+          "url": "https://kingzace.wixsite.com/kingzaceofthesims4"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/NoSpoils.png"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://kingzace.wixsite.com/kingzaceofthesims4/no-spoils",
+                "target": "_blank"
+              },
+              "children": [
+                "King_Zace_NoSpoils.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/kingzace/posts/no-spoils-mod-68708881",
+                "target": "_blank"
+              },
+              "children": [
+                "Patreon"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2025.11.10"
+          ]
+        }
+      ],
+      "notes": [
+        "讓原本會隨時間腐壞的食物及飲品維持目前狀態，不再因時間經過而變質",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "原作者最後更新為 2022.08.08"
+          ]
+        }
+      ],
+      "layout": {}
+    },
+    {
       "id": "social-mods-049",
-      "order": 60,
+      "order": 63,
       "title": [
         "Auto Grab Drink when Eating",
         {
@@ -10700,7 +11143,7 @@
     },
     {
       "id": "social-mods-050",
-      "order": 61,
+      "order": 64,
       "title": [
         "Better Autonomous Homework",
         {
@@ -10790,7 +11233,7 @@
     },
     {
       "id": "social-mods-051",
-      "order": 62,
+      "order": 65,
       "title": [
         "Ring Up Customers at Register",
         {
@@ -10880,7 +11323,7 @@
     },
     {
       "id": "social-mods-052",
-      "order": 63,
+      "order": 66,
       "title": [
         "Higher Distance for Sim Call Over",
         {
@@ -10954,7 +11397,7 @@
     },
     {
       "id": "social-mods-053",
-      "order": 64,
+      "order": 67,
       "title": [
         "Turn On TV",
         {
@@ -11031,7 +11474,7 @@
     },
     {
       "id": "social-mods-054",
-      "order": 65,
+      "order": 68,
       "title": [
         "No Fade On Everything",
         {
@@ -11138,7 +11581,7 @@
     },
     {
       "id": "social-mods-055",
-      "order": 66,
+      "order": 69,
       "title": [
         "(No) Bicycle Helmet",
         {
@@ -11212,7 +11655,7 @@
     },
     {
       "id": "social-mods-056",
-      "order": 67,
+      "order": 70,
       "title": [
         "No Censor Blur Mosaic",
         {
@@ -11293,7 +11736,7 @@
     },
     {
       "id": "social-mods-057",
-      "order": 68,
+      "order": 71,
       "title": [
         "AIRLINE EMPLOYEE CAREER",
         {

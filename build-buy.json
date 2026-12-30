@@ -1164,8 +1164,143 @@
       "layout": {}
     },
     {
-      "id": "build-buy-007",
+      "id": "build-buy-016",
       "order": 7,
+      "title": [
+        "Open Buffet Table",
+        {
+          "tag": "br"
+        },
+        "【功能性】豪華自助餐桌"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/SomikSeverinka",
+            "target": "_blank"
+          },
+          "children": [
+            "Somik and Severinka"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/SulSulDUCK",
+            "target": "_blank"
+          },
+          "children": [
+            "鴨呀 (SulSulDUCK)"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "Somik and Severinka",
+          "url": "https://www.patreon.com/cw/SomikSeverinka"
+        },
+        {
+          "name": "鴨呀 (SulSulDUCK)",
+          "url": "https://www.patreon.com/cw/SulSulDUCK"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/build/OpenBuffetTable.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/open-buffet-table/files/6130982",
+                "target": "_blank"
+              },
+              "children": [
+                "[SS] Functional Open Buffet Table.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/SulSulDUCK/posts/shi-wu-mo-zu-wu-122057931",
+                "target": "_blank"
+              },
+              "children": [
+                "!_[SS] Functional Open Buffet Table_CH_SulSulDUCK.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "家具分類 ｜",
+          "value": [
+            "活動和技能 > 酒吧"
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/SomikSeverinka/posts/open-buffet-120893157",
+                "target": "_blank"
+              },
+              "children": [
+                "Patreon（需會員）"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "Jan 27, 2025"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2025.11.10"
+          ]
+        }
+      ],
+      "notes": [
+        "兩款自助餐桌：簡約款 (4 種顏色)、桌巾款 (6 種顏色)",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        "點擊「擺放餐點」可選擇早餐、午餐或甜點，食物會直接出現在桌上",
+        {
+          "tag": "br"
+        },
+        "點擊「清空餐桌」可一次移除全部食物"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "build-buy-007",
+      "order": 8,
       "title": [
         "Billiard",
         {
@@ -1331,7 +1466,7 @@
     },
     {
       "id": "build-buy-008",
-      "order": 8,
+      "order": 9,
       "title": [
         "Lumen Squeezy Hidden Lights",
         {
@@ -1446,7 +1581,7 @@
     },
     {
       "id": "build-buy-009",
-      "order": 9,
+      "order": 10,
       "title": [
         "Uplifting Elevator Portals",
         {
@@ -1523,7 +1658,7 @@
     },
     {
       "id": "build-buy-010",
-      "order": 10,
+      "order": 11,
       "title": [
         "Functional garage doors",
         {
@@ -1600,7 +1735,7 @@
     },
     {
       "id": "build-buy-011",
-      "order": 11,
+      "order": 12,
       "title": [
         "【功能性】各種交通工具"
       ],
@@ -1673,7 +1808,7 @@
     },
     {
       "id": "build-buy-012",
-      "order": 12,
+      "order": 13,
       "title": [
         "【功能性】男性立式馬桶"
       ],
@@ -1743,7 +1878,7 @@
     },
     {
       "id": "build-buy-013",
-      "order": 13,
+      "order": 14,
       "title": [
         "Functional Air-conditioner",
         {
@@ -1839,7 +1974,7 @@
     },
     {
       "id": "build-buy-014",
-      "order": 14,
+      "order": 15,
       "title": [
         "Cars Collection Porsche",
         {
@@ -1960,7 +2095,7 @@
     },
     {
       "id": "build-buy-015",
-      "order": 15,
+      "order": 16,
       "title": [
         "Rideable Motorcycles",
         {

@@ -954,11 +954,11 @@
         "模組可視化"
       ],
       "byline": [
-        "by GAMETIME DEV"
+        "by GameTimeDev"
       ],
       "authors": [
         {
-          "name": "GAMETIME DEV",
+          "name": "GameTimeDev",
           "url": null
         }
       ],
@@ -1001,12 +1001,22 @@
         {
           "label": "下載版本 ｜",
           "value": [
-            "[B]2.1.9)"
+            "v2.1.9 Beta"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.08.10"
           ]
         }
       ],
       "notes": [
-        "最強大的模組管理工具，支援圖片預覽，可快速抓出重複或損壞的檔案。"
+        "支援模組縮圖與 3D 預覽、自訂分類及批次管理",
+        {
+          "tag": "br"
+        },
+        "可檢查重複檔案，並直接下載與更新 CurseForge 模組"
       ],
       "layout": {}
     },
