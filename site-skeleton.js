@@ -237,7 +237,7 @@
             '<div class="sk-translations-body">' + title() +
                 '<div class="sk-translation-toolbar">' + block("sk-search") +
                     repeat(3, () => block("sk-filter")) + '</div>' +
-                '<div class="sk-translation-grid">' + repeat(8, () =>
+                '<div class="sk-translation-grid">' + repeat(9, () =>
                     '<div class="sk-translation-card">' + rowLines() + block("sk-button") + '</div>'
                 ) + '</div>' + documentSection(3) + documentSection(3) + '</div>',
 

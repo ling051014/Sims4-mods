@@ -3318,7 +3318,14 @@
           "url": "https://www.patreon.com/cw/ling051014"
         }
       ],
-      "preview": [],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/Simstrology.png"
+          }
+        }
+      ],
       "fields": [
         {
           "label": "模組主體 ｜",
@@ -3339,7 +3346,11 @@
           "label": "漢化版本 ｜",
           "value": [
             {
-              "tag": "code",
+              "tag": "a",
+              "attrs": {
+                "href": "https://translations.by-l1ng.com/#translation-simstrology",
+                "target": "_blank"
+              },
               "children": [
                 "!_PlumAntics_Simstrology_CHT_BY_L1nG.zip"
               ]
