@@ -1187,8 +1187,95 @@
       "layout": {}
     },
     {
-      "id": "social-mods-010",
+      "id": "social-mods-072",
       "order": 11,
+      "title": [
+        "Queue Guard",
+        {
+          "tag": "br"
+        },
+        "自主互動防卡死"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.curseforge.com/members/tyjokr/projects",
+            "target": "_blank"
+          },
+          "children": [
+            "tyjokr"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "tyjokr",
+          "url": "https://www.curseforge.com/members/tyjokr/projects"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/QueueGuard.png"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/queue-guard",
+                "target": "_blank"
+              },
+              "children": [
+                "tyjokr_QueueGuard.zip"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "所需DLC ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "Dec 15, 2026"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.12.30"
+          ]
+        }
+      ],
+      "notes": [
+        "當市民反覆嘗試執行相同自主互動時，暫時阻止該互動再次進入佇列",
+        {
+          "tag": "br"
+        },
+        "可減少因自主互動重複觸發而卡住的情況"
+      ],
+      "layout": {}
+    },
+    {
+      "id": "social-mods-010",
+      "order": 12,
       "title": [
         "Take It Off: No Shoes! No Accessories!",
         {
@@ -1313,7 +1400,7 @@
     },
     {
       "id": "social-mods-011",
-      "order": 12,
+      "order": 13,
       "title": [
         "Better Sleep Autonomy",
         {
@@ -1810,7 +1897,7 @@
     },
     {
       "id": "social-mods-012",
-      "order": 13,
+      "order": 14,
       "title": [
         "A Morning Routine Mod",
         {
@@ -1936,8 +2023,181 @@
       "layout": {}
     },
     {
+      "id": "social-mods-068",
+      "order": 15,
+      "title": [
+        "nap on the table",
+        {
+          "tag": "br"
+        },
+        "趴在桌上睡覺"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/simkatu",
+            "target": "_blank"
+          },
+          "children": [
+            "simkatu"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.abonnie.uk/",
+            "target": "_blank"
+          },
+          "children": [
+            "邦妮个站"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "simkatu",
+          "url": "https://www.patreon.com/simkatu"
+        },
+        {
+          "name": "邦妮个站",
+          "url": "https://www.abonnie.uk/"
+        }
+      ],
+      "preview": [],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/simkatu/posts/nap-on-table-112677899",
+                "target": "_blank"
+              },
+              "children": [
+                "simkatu_nap_on_the_table.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "漢化版本 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.abonnie.uk/nap-on-the-table",
+                "target": "_blank"
+              },
+              "children": [
+                "!simkatu_nap_on_the_table_CHT_CHS_ABonnie.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "所需DLC ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2025.11.10"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需下載XML注入器"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "點擊書桌或餐桌 ➜ 打盹",
+        {
+          "tag": "br"
+        },
+        "適用年齡：兒童至長者",
+        {
+          "tag": "br"
+        },
+        "每張桌子同時限一位市民使用",
+        {
+          "tag": "br"
+        },
+        "不適用暖桌、吧檯桌及八人座餐桌",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "2種版本擇一下載"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_nap_on_the_table.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 體力恢復速度一般",
+        {
+          "tag": "br"
+        },
+        {
+          "tag": "code",
+          "children": [
+            "simkatu_nap_on_the_table_more_energy.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "⤷ 體力恢復速度較快"
+      ],
+      "layout": {}
+    },
+    {
       "id": "social-mods-058",
-      "order": 14,
+      "order": 16,
       "title": [
         "SimSoul",
         {
@@ -2315,7 +2575,7 @@
     },
     {
       "id": "social-mods-061",
-      "order": 15,
+      "order": 17,
       "title": [
         "Yamice",
         {
@@ -2632,7 +2892,7 @@
     },
     {
       "id": "social-mods-062",
-      "order": 16,
+      "order": 18,
       "title": [
         "SomniaCraft",
         {
@@ -3013,7 +3273,7 @@
     },
     {
       "id": "social-mods-066",
-      "order": 17,
+      "order": 19,
       "title": [
         "Simstrology",
         {
@@ -3161,7 +3421,7 @@
     },
     {
       "id": "social-mods-013",
-      "order": 18,
+      "order": 20,
       "title": [
         "Slice of Life Mod",
         {
@@ -3553,7 +3813,7 @@
     },
     {
       "id": "social-mods-014",
-      "order": 19,
+      "order": 21,
       "title": [
         "RPO關係與懷孕大修"
       ],
@@ -3861,7 +4121,7 @@
     },
     {
       "id": "social-mods-015",
-      "order": 20,
+      "order": 22,
       "title": [
         "Responsible Pregnancy",
         {
@@ -4266,7 +4526,7 @@
     },
     {
       "id": "social-mods-016",
-      "order": 21,
+      "order": 23,
       "title": [
         "Gradual Pregnancy Bump Changes",
         {
@@ -4392,7 +4652,7 @@
     },
     {
       "id": "social-mods-017",
-      "order": 22,
+      "order": 24,
       "title": [
         "Pregnancy Belly Size Part",
         {
@@ -4570,7 +4830,7 @@
     },
     {
       "id": "social-mods-018",
-      "order": 23,
+      "order": 25,
       "title": [
         "Make Friends Smart Interaction",
         {
@@ -4685,7 +4945,7 @@
     },
     {
       "id": "social-mods-070",
-      "order": 24,
+      "order": 26,
       "title": [
         "Romantica: A Lover's Type",
         {
@@ -4949,7 +5209,7 @@
     },
     {
       "id": "social-mods-064",
-      "order": 25,
+      "order": 27,
       "title": [
         "Open Love Life",
         {
@@ -5099,7 +5359,7 @@
     },
     {
       "id": "social-mods-019",
-      "order": 26,
+      "order": 28,
       "title": [
         "Cuddle And Bath Together",
         {
@@ -5214,7 +5474,7 @@
     },
     {
       "id": "social-mods-020",
-      "order": 27,
+      "order": 29,
       "title": [
         "Carry and Kiss",
         {
@@ -5359,7 +5619,7 @@
     },
     {
       "id": "social-mods-021",
-      "order": 28,
+      "order": 30,
       "title": [
         "More Kisses",
         {
@@ -5490,7 +5750,7 @@
     },
     {
       "id": "social-mods-022",
-      "order": 29,
+      "order": 31,
       "title": [
         "Kiss-n-Grind",
         {
@@ -5635,7 +5895,7 @@
     },
     {
       "id": "social-mods-023",
-      "order": 30,
+      "order": 32,
       "title": [
         "Wave-n-Grind",
         {
@@ -5766,7 +6026,7 @@
     },
     {
       "id": "social-mods-024",
-      "order": 31,
+      "order": 33,
       "title": [
         "Display of Affection",
         {
@@ -5913,7 +6173,7 @@
     },
     {
       "id": "social-mods-025",
-      "order": 32,
+      "order": 34,
       "title": [
         "Romantic Interaction Addition",
         {
@@ -6089,7 +6349,7 @@
     },
     {
       "id": "social-mods-026",
-      "order": 33,
+      "order": 35,
       "title": [
         "Lie On Lap Interaction",
         {
@@ -6234,7 +6494,7 @@
     },
     {
       "id": "social-mods-063",
-      "order": 34,
+      "order": 36,
       "title": [
         "Romantic Skygaze",
         {
@@ -6356,7 +6616,7 @@
     },
     {
       "id": "social-mods-027",
-      "order": 35,
+      "order": 37,
       "title": [
         "extended phone calls",
         {
@@ -6471,7 +6731,7 @@
     },
     {
       "id": "social-mods-028",
-      "order": 36,
+      "order": 38,
       "title": [
         "mirror selfie",
         {
@@ -6710,7 +6970,7 @@
     },
     {
       "id": "social-mods-029",
-      "order": 37,
+      "order": 39,
       "title": [
         "Motorbikes with refillable gas tank!",
         {
@@ -6841,7 +7101,7 @@
     },
     {
       "id": "social-mods-065",
-      "order": 38,
+      "order": 40,
       "title": [
         "Ride Together",
         {
@@ -7030,7 +7290,7 @@
     },
     {
       "id": "social-mods-030",
-      "order": 39,
+      "order": 41,
       "title": [
         "Travel To Venue",
         {
@@ -7152,7 +7412,7 @@
     },
     {
       "id": "social-mods-031",
-      "order": 40,
+      "order": 42,
       "title": [
         "Recipe Notebook",
         {
@@ -7242,7 +7502,7 @@
     },
     {
       "id": "social-mods-067",
-      "order": 41,
+      "order": 43,
       "title": [
         "Insimnia 食譜"
       ],
@@ -7510,7 +7770,7 @@
     },
     {
       "id": "social-mods-032",
-      "order": 42,
+      "order": 44,
       "title": [
         "Turbo Careers Mod",
         {
@@ -7666,7 +7926,7 @@
     },
     {
       "id": "social-mods-033",
-      "order": 43,
+      "order": 45,
       "title": [
         "Connected Sims",
         {
@@ -7793,7 +8053,7 @@
     },
     {
       "id": "social-mods-059",
-      "order": 44,
+      "order": 46,
       "title": [
         "Education Overhaul",
         {
@@ -8354,7 +8614,7 @@
     },
     {
       "id": "social-mods-034",
-      "order": 45,
+      "order": 47,
       "title": [
         "Dental Care",
         {
@@ -8544,7 +8804,7 @@
     },
     {
       "id": "social-mods-035",
-      "order": 46,
+      "order": 48,
       "title": [
         "Get to Work Health Overhaul",
         {
@@ -8743,7 +9003,7 @@
     },
     {
       "id": "social-mods-036",
-      "order": 47,
+      "order": 49,
       "title": [
         "Healthcare Redux",
         {
@@ -9296,7 +9556,7 @@
     },
     {
       "id": "social-mods-037",
-      "order": 48,
+      "order": 50,
       "title": [
         "Child Birth",
         {
@@ -9411,7 +9671,7 @@
     },
     {
       "id": "social-mods-038",
-      "order": 49,
+      "order": 51,
       "title": [
         "Sim Control Hub",
         {
@@ -9527,7 +9787,7 @@
     },
     {
       "id": "social-mods-039",
-      "order": 50,
+      "order": 52,
       "title": [
         "Front Desk Staff Mod",
         {
@@ -9650,7 +9910,7 @@
     },
     {
       "id": "social-mods-040",
-      "order": 51,
+      "order": 53,
       "title": [
         "patientssit",
         {
@@ -9737,7 +9997,7 @@
     },
     {
       "id": "social-mods-041",
-      "order": 52,
+      "order": 54,
       "title": [
         "Sit For Performances",
         {
@@ -9826,181 +10086,8 @@
       "layout": {}
     },
     {
-      "id": "social-mods-068",
-      "order": 53,
-      "title": [
-        "nap on the table",
-        {
-          "tag": "br"
-        },
-        "趴在桌上睡覺"
-      ],
-      "byline": [
-        "by ",
-        {
-          "tag": "a",
-          "attrs": {
-            "href": "https://www.patreon.com/simkatu",
-            "target": "_blank"
-          },
-          "children": [
-            "simkatu"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        {
-          "tag": "a",
-          "attrs": {
-            "href": "https://www.abonnie.uk/",
-            "target": "_blank"
-          },
-          "children": [
-            "邦妮个站"
-          ]
-        }
-      ],
-      "authors": [
-        {
-          "name": "simkatu",
-          "url": "https://www.patreon.com/simkatu"
-        },
-        {
-          "name": "邦妮个站",
-          "url": "https://www.abonnie.uk/"
-        }
-      ],
-      "preview": [],
-      "fields": [
-        {
-          "label": "模組主體 ｜",
-          "value": [
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.patreon.com/simkatu/posts/nap-on-table-112677899",
-                "target": "_blank"
-              },
-              "children": [
-                "simkatu_nap_on_the_table.package"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "漢化版本 ｜",
-          "value": [
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.abonnie.uk/nap-on-the-table",
-                "target": "_blank"
-              },
-              "children": [
-                "!simkatu_nap_on_the_table_CHT_CHS_ABonnie.package"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "備用下載 ｜",
-          "value": [
-            "無"
-          ]
-        },
-        {
-          "label": "所需DLC ｜",
-          "value": [
-            "無"
-          ]
-        },
-        {
-          "label": "下載版本 ｜",
-          "value": [
-            "無"
-          ]
-        },
-        {
-          "label": "下載日期 ｜",
-          "value": [
-            "2025.11.10"
-          ]
-        }
-      ],
-      "notes": [
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-red"
-          },
-          "children": [
-            "需下載XML注入器"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "點擊書桌或餐桌 ➜ 打盹",
-        {
-          "tag": "br"
-        },
-        "適用年齡：兒童至長者",
-        {
-          "tag": "br"
-        },
-        "每張桌子同時限一位市民使用",
-        {
-          "tag": "br"
-        },
-        "不適用暖桌、吧檯桌及八人座餐桌",
-        {
-          "tag": "br"
-        },
-        {
-          "tag": "br"
-        },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-orange"
-          },
-          "children": [
-            "2種版本擇一下載"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        {
-          "tag": "code",
-          "children": [
-            "simkatu_nap_on_the_table.package"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "⤷ 體力恢復速度一般",
-        {
-          "tag": "br"
-        },
-        {
-          "tag": "code",
-          "children": [
-            "simkatu_nap_on_the_table_more_energy.package"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "⤷ 體力恢復速度較快"
-      ],
-      "layout": {}
-    },
-    {
       "id": "social-mods-060",
-      "order": 54,
+      "order": 55,
       "title": [
         "No Auto Dance",
         {
@@ -10254,7 +10341,7 @@
     },
     {
       "id": "social-mods-042",
-      "order": 55,
+      "order": 56,
       "title": [
         "Remove Sims From Conversations",
         {
@@ -10331,7 +10418,7 @@
     },
     {
       "id": "social-mods-043",
-      "order": 56,
+      "order": 57,
       "title": [
         "Improved Visitor Notifications",
         {
@@ -10427,7 +10514,7 @@
     },
     {
       "id": "social-mods-044",
-      "order": 57,
+      "order": 58,
       "title": [
         "Come In & Stick Around",
         {
@@ -10552,7 +10639,7 @@
     },
     {
       "id": "social-mods-045",
-      "order": 58,
+      "order": 59,
       "title": [
         "Stay Asleep from Cuddle",
         {
@@ -10626,7 +10713,7 @@
     },
     {
       "id": "social-mods-046",
-      "order": 59,
+      "order": 60,
       "title": [
         "Weather Realism Overhaul",
         {
@@ -10758,7 +10845,7 @@
     },
     {
       "id": "social-mods-047",
-      "order": 60,
+      "order": 61,
       "title": [
         "simschangeoutfitwhenhotorcold",
         {
@@ -10838,7 +10925,7 @@
     },
     {
       "id": "social-mods-048",
-      "order": 61,
+      "order": 62,
       "title": [
         "No More Gender Neutral Relationships",
         {
@@ -10947,7 +11034,7 @@
     },
     {
       "id": "social-mods-071",
-      "order": 62,
+      "order": 63,
       "title": [
         "No Spoils",
         {
@@ -11045,7 +11132,7 @@
     },
     {
       "id": "social-mods-049",
-      "order": 63,
+      "order": 64,
       "title": [
         "Auto Grab Drink when Eating",
         {
@@ -11143,7 +11230,7 @@
     },
     {
       "id": "social-mods-050",
-      "order": 64,
+      "order": 65,
       "title": [
         "Better Autonomous Homework",
         {
@@ -11233,7 +11320,7 @@
     },
     {
       "id": "social-mods-051",
-      "order": 65,
+      "order": 66,
       "title": [
         "Ring Up Customers at Register",
         {
@@ -11323,7 +11410,7 @@
     },
     {
       "id": "social-mods-052",
-      "order": 66,
+      "order": 67,
       "title": [
         "Higher Distance for Sim Call Over",
         {
@@ -11397,7 +11484,7 @@
     },
     {
       "id": "social-mods-053",
-      "order": 67,
+      "order": 68,
       "title": [
         "Turn On TV",
         {
@@ -11474,7 +11561,7 @@
     },
     {
       "id": "social-mods-054",
-      "order": 68,
+      "order": 69,
       "title": [
         "No Fade On Everything",
         {
@@ -11581,7 +11668,7 @@
     },
     {
       "id": "social-mods-055",
-      "order": 69,
+      "order": 70,
       "title": [
         "(No) Bicycle Helmet",
         {
@@ -11655,7 +11742,7 @@
     },
     {
       "id": "social-mods-056",
-      "order": 70,
+      "order": 71,
       "title": [
         "No Censor Blur Mosaic",
         {
@@ -11736,7 +11823,7 @@
     },
     {
       "id": "social-mods-057",
-      "order": 71,
+      "order": 72,
       "title": [
         "AIRLINE EMPLOYEE CAREER",
         {
