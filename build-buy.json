@@ -1351,7 +1351,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/build/.jpg"
+            "src": "preview/build/Billiard.jpg"
           }
         }
       ],
@@ -2139,7 +2139,14 @@
           "url": "https://www.patreon.com/meowcats"
         }
       ],
-      "preview": [],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/build/RideableMotorcycles.jpg"
+          }
+        }
+      ],
       "fields": [
         {
           "label": "模組主體 ｜",

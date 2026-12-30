@@ -2068,7 +2068,14 @@
           "url": "https://www.abonnie.uk/"
         }
       ],
-      "preview": [],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/social/NapOnTheTable.jpg"
+          }
+        }
+      ],
       "fields": [
         {
           "label": "模組主體 ｜",
@@ -4892,7 +4899,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/social/.jpg"
+            "src": "preview/social/TryToMakeFriends.png"
           }
         }
       ],
@@ -5812,7 +5819,8 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/social/Kiss-n-Grind.gif"
+            "src": "preview/social/Kiss-n-Grind.jpg",
+            "style": "object-position: right center;"
           }
         }
       ],
@@ -7162,7 +7170,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/social/.jpg"
+            "src": "preview/social/RideTogether.jpg"
           }
         }
       ],
@@ -8114,7 +8122,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/prep/.jpg"
+            "src": "preview/social/EducationOverhaul.jpg"
           }
         }
       ],
@@ -12003,7 +12011,7 @@
         {
           "tag": "img",
           "attrs": {
-            "src": "preview/social/.jpg"
+            "src": "preview/social/AirlineEmployeeCareer.jpg"
           }
         }
       ],
