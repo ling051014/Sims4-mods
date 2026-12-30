@@ -6,10 +6,13 @@
   const base = new URL('./', script.src);
   const assetVersion = new URL(script.src).searchParams.get('v') || '20261212-feedback-title-r1';
   const isPreview = /^(raw|rawcdn)\.githack\.com$/i.test(base.hostname);
+  let previewRequestSequence = 0;
   function pageRequest(target) {
     const url = new URL(target, base);
     url.hash = '';
-    if (isPreview) url.searchParams.set('v', assetVersion);
+    // Branch previews may serve cached HTML from different commits. Give each
+    // preview navigation a fresh request key; the production URL stays unchanged.
+    if (isPreview) url.searchParams.set('v', `${assetVersion}-${Date.now()}-${++previewRequestSequence}`);
     return url;
   }
   const pages = new Set([
@@ -41,7 +44,9 @@
     if (document.getElementById('siteHeader')) return;
     const slot = document.querySelector('[data-realdate-header-slot]');
     if (!slot) throw new Error('RealDate shared header slot not found');
-    const response = await fetch(pageRequest('index.html'), { credentials: 'same-origin' });
+    const response = await fetch(pageRequest('index.html'), {
+      credentials: 'same-origin', cache: isPreview ? 'no-store' : 'default'
+    });
     if (!response.ok) throw new Error('RealDate shared header unavailable: ' + response.status);
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const source = doc.querySelector('header#siteHeader');
@@ -149,6 +154,7 @@
     try {
       const response = await fetch(pageRequest(url.href), {
         credentials: 'same-origin',
+        cache: isPreview ? 'no-store' : 'default',
         headers: { 'Accept': 'text/html' },
         signal: controller.signal
       });
