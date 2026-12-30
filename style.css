@@ -331,6 +331,9 @@ body.mod-list-page {
 }
 /* 副檔名與句點同一個不可分割的排版單位。 */
 .file-extension { display: inline-block; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+/* 註解中的連結副檔名延續原有連結實線，不影響獨立複製檔名的虛線。 */
+.tips a[href] .file-extension,
+.warning-content a[href] .file-extension { text-decoration: underline; }
 .info-row a:hover {
     /* Hover 底線顏色 */ border-bottom: 1px solid #55acee;
 }
