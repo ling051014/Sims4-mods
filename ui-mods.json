@@ -89,14 +89,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "avatarcache.package"
           ]
         },
-        "」",
+        "",
         {
           "tag": "br"
         },
@@ -104,14 +104,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "localthumbcache.package"
           ]
         },
-        "」\n                    "
+        "\n                    "
       ],
       "layout": {}
     },
@@ -916,14 +916,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「",
+                "\n                                ",
                 {
                   "tag": "code",
                   "children": [
                     "vyxated-Chalk'd-PhoneIcons_EA.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -948,14 +948,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「",
+                "\n                                ",
                 {
                   "tag": "code",
                   "children": [
                     "2_Gallery - Text - Standalone.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -963,14 +963,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「",
+                "\n                                「GFX-Text files」>",
                 {
                   "tag": "code",
                   "children": [
                     "2_Gallery - Text.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -978,14 +978,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「",
+                "\n                                「Texture Files」>",
                 {
                   "tag": "code",
                   "children": [
                     "2_Gallery - Texture.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1006,14 +1006,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「",
+                "\n                                「GFX-Text files」>",
                 {
                   "tag": "code",
                   "children": [
                     "3_World select - Text.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1021,14 +1021,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「",
+                "\n                                「Texture Files」>",
                 {
                   "tag": "code",
                   "children": [
                     "3_World select - Texture.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1099,14 +1099,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「",
+                "\n                                「GFX-Text files」>",
                 {
                   "tag": "code",
                   "children": [
                     "0_Base UI 1 - Main - Text.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1114,14 +1114,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「",
+                "\n                                「Texture Files」>",
                 {
                   "tag": "code",
                   "children": [
                     "0_Base UI 1 - Main - Custom Notif.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1142,14 +1142,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「GFX-Text files」>「",
+                "\n                                「GFX-Text files」>",
                 {
                   "tag": "code",
                   "children": [
                     "Live_2 - Notebook - Text.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1157,14 +1157,14 @@
                 {
                   "tag": "br"
                 },
-                "\n                                「Texture Files」>「",
+                "\n                                「Texture Files」>",
                 {
                   "tag": "code",
                   "children": [
                     "Live_2 - Notebook - Texture.package"
                   ]
                 },
-                "」",
+                "",
                 {
                   "tag": "br"
                 },
@@ -1260,14 +1260,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "2_Gallery - Texture.package"
           ]
         },
-        "」工坊背景",
+        "工坊背景",
         {
           "tag": "br"
         },
@@ -1275,14 +1275,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "3_World select - Texture.package"
           ]
         },
-        "」世界背景\n                    "
+        "世界背景\n                    "
       ],
       "layout": {}
     },
@@ -1368,14 +1368,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "0_Base UI 1 - Main - Custom Notif.package"
           ]
         },
-        "」",
+        "",
         {
           "tag": "br"
         },
@@ -1387,14 +1387,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "Live_3 - Pickers - Change Outfit - Texture.package"
           ]
         },
-        "」",
+        "",
         {
           "tag": "br"
         },
@@ -1484,14 +1484,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "Live_2 - Notebook - Texture.package"
           ]
         },
-        "」\n                    "
+        "\n                    "
       ],
       "layout": {}
     },
@@ -2359,14 +2359,14 @@
         {
           "tag": "br"
         },
-        "\n                        「",
+        "\n                        ",
         {
           "tag": "code",
           "children": [
             "xosdr_PhoneUI_Optional.package"
           ]
         },
-        " 」",
+        "",
         {
           "tag": "br"
         },

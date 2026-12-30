@@ -315,7 +315,7 @@ function updateModCount() {
     }
 }
 
-// ========【動態模組卡片】載入完成後套用舊版檔名換行與入場動畫 ========
+// ========【動態模組卡片】載入完成後套用入場動畫 ========
 const modCardObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver(entries => {
         for (const entry of entries) {

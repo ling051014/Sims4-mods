@@ -812,14 +812,14 @@
         {
           "close": "br"
         },
-        "\n                        打開 SRWE 點擊左上角選擇「 ",
+        "\n                        打開 SRWE 點擊左上角選擇",
         {
           "tag": "code",
           "children": [
             "TS4_x64.exe"
           ]
         },
-        "」",
+        "",
         {
           "close": "br"
         },

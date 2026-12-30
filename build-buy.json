@@ -1420,7 +1420,7 @@
         {
           "label": "家具分類 ｜",
           "value": [
-            "？ > ？"
+            "照明 > 綜合"
           ]
         },
         {
@@ -1816,9 +1816,9 @@
           ]
         },
         {
-          "label": "下載版本 ｜",
+          "label": "所需DLC ｜",
           "value": [
-            "2024.08（未標明版本號）"
+            "春夏秋冬"
           ]
         },
         {
@@ -1833,18 +1833,6 @@
         {
           "tag": "br"
         },
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-red"
-          },
-          "children": [
-            "需要《春夏秋冬》資料片"
-          ]
-        },
-        {
-          "tag": "br"
-        },
         "建造模式搜尋「GUA」或「air」"
       ],
       "layout": {}
@@ -1853,11 +1841,11 @@
       "id": "build-buy-014",
       "order": 14,
       "title": [
-        "the sims 4 cars collection Porsche",
+        "Cars Collection Porsche",
         {
           "tag": "br"
         },
-        "【功能性】可駕駛汽車"
+        "【功能性】可駕駛保時捷"
       ],
       "byline": [
         "by ",
@@ -1942,12 +1930,6 @@
         },
         {
           "label": "備用下載 ｜",
-          "value": [
-            "無"
-          ]
-        },
-        {
-          "label": "下載版本 ｜",
           "value": [
             "無"
           ]
@@ -2062,12 +2044,6 @@
         },
         {
           "label": "備用下載 ｜",
-          "value": [
-            "無"
-          ]
-        },
-        {
-          "label": "下載版本 ｜",
           "value": [
             "無"
           ]
