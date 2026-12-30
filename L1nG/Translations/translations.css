@@ -571,9 +571,35 @@ section[id] {
 }
 
 .card-mark.bilingual {
-    font-size:22px;
-    letter-spacing:-.2px;
-    white-space:nowrap;
+    position:relative;
+}
+
+.card-mark.bilingual > span {
+    position:absolute;
+    font-size:25px;
+    line-height:1;
+}
+
+.card-mark.bilingual > span:first-child {
+    top:7px;
+    left:8px;
+}
+
+.card-mark.bilingual > span:last-child {
+    right:8px;
+    bottom:7px;
+}
+
+.card-mark.bilingual::after {
+    content:"";
+    position:absolute;
+    width:42px;
+    height:1px;
+    background:currentColor;
+    opacity:.55;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(-45deg);
 }
 
 .card-content {
