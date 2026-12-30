@@ -570,6 +570,13 @@ section[id] {
     font-weight:700;
 }
 
+.card-mark.bilingual {
+    width:auto;
+    min-width:68px;
+    padding-inline:12px;
+    white-space:nowrap;
+}
+
 .card-content {
     margin-top:auto;
 }
