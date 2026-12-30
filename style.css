@@ -1836,7 +1836,9 @@ td.table-copy-active {
     /* 可點擊提示 */ cursor: pointer;
 }
 .mod-card .mod-file-copy:hover,
-.mod-card .mod-file-copy:focus-visible {
+.mod-card .mod-file-copy:focus-visible,
+.mod-card .mod-file-copy:hover .file-extension,
+.mod-card .mod-file-copy:focus-visible .file-extension {
     /* 與網站連結共用色系 */ color: #55acee;
     /* 可辨識的操作提示 */ text-decoration: underline dotted;
 }
