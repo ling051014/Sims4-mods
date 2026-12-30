@@ -331,9 +331,7 @@ body.mod-list-page {
 }
 /* 副檔名與句點同一個不可分割的排版單位。 */
 .file-extension { display: inline-block; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
-.info-row a:hover {
-    /* Hover 底線顏色 */ border-bottom: 1px solid #55acee;
-}
+
 
 /* ========【模組卡片】 設定 - 底部備註區塊 ======== */
 .tips,
@@ -356,6 +354,7 @@ body.mod-list-page {
 .warning-content a {
     /* 指標手勢 */ cursor: pointer;
     /* 繼承顏色 */ color: inherit;
+    /* 與檔名一致，僅懸停或鍵盤聚焦時顯示底線。 */ text-decoration: none;
 }
 .text-red { 
     /* 強調紅色 */color: #ef8181; font-weight: 500; }
@@ -1835,10 +1834,17 @@ td.table-copy-active {
     /* 文字顏色 */ color: inherit;
     /* 可點擊提示 */ cursor: pointer;
 }
-.mod-card .mod-file-copy:hover,
-.mod-card .mod-file-copy:focus-visible {
-    /* 與網站連結共用色系 */ color: #55acee;
-    /* 可辨識的操作提示 */ text-decoration: underline dotted;
+.mod-card :is(.info-row a[href], .tips a[href], .warning-content a[href], .mod-file-copy):hover,
+.mod-card :is(.info-row a[href], .tips a[href], .warning-content a[href], .mod-file-copy):focus-visible {
+    /* 完整文字統一變色及底線，不改變行高與換行。 */
+    color: #55acee;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.mod-card :is(.info-row a[href], .tips a[href], .warning-content a[href], .mod-file-copy):is(:hover, :focus-visible) .file-extension {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 .mod-copy-button {
     /* 與連結同行 */ display: inline-flex;
