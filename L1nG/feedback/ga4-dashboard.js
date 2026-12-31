@@ -107,6 +107,9 @@
     "t_zodiac_chs":"十二星座 · 簡體中文下載",
     "t_zodiac_backup":"十二星座 · 備用下載",
     "t_nc4t_lifetime_cht":"Lifetime Aspirations Reworked · 繁體中文下載",
+    "t_simstrology_cht":"模擬占星學 · 繁體中文下載",
+    "t_simstrology_chs":"模擬占星學 · 簡體中文下載",
+    "t_simstrology_backup":"模擬占星學 · 備用下載",
     "e_v01_main":"族譜提取器 v0.1 Beta · 主要下載"
   });
   const feedbackNames={l1ng_feedback_open:'開啟回饋',l1ng_feedback_submitted:'成功提交'};
