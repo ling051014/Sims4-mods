@@ -8,16 +8,16 @@
     <title>更新日誌 · RealDate · L1nG</title>
     <meta name="description" content="RealDate 公開版本更新紀錄、修正與相容性變更。">
     <meta name="theme-color" content="#fafafa">
-    <link rel="stylesheet" href="realdate.css?v=20261210-en-quotes-r1">
+    <link rel="stylesheet" href="realdate.css?v=20261117-school-break-cards-r2">
     <script src="../../site-language.js?v=20261102-language-beta-r1"></script>
-    <script src="realdate.js?v=20261116-clean-urls-r1" defer></script>
+    <script src="realdate.js?v=20261115-shell-r1" defer></script>
     <link rel="stylesheet" href="changelog.css?v=20261212-date-style-r1">
     <link rel="stylesheet" href="../../site-skeleton.css?v=20261116-full-page-skeleton-r1">
     <link rel="stylesheet" href="../site-footer.css?v=20261012-footer-index-r1">
     <link rel="stylesheet" href="../site-info-modal.css?v=20261021-policy-scroll-r1">
     <script src="../site-info-modal.js?v=20261021-tou-merged-scroll-r3" defer></script>
-    <script src="realdate-nav-indicator.js?v=20261116-clean-urls-r1" defer></script>
-    <script src="realdate-router.js?v=20261212-feedback-title-r1" defer></script>
+    <script src="realdate-nav-indicator.js?v=20261115-shell-r1" defer></script>
+    <script src="realdate-router.js?v=20261231-preview-freshness-r1" defer></script>
 <link rel="stylesheet" href="../../site-user-select.css?v=20261102-user-select-r1">
 </head>
 
@@ -46,12 +46,12 @@
                     <div>
                         <span data-lang="zh-Hant">最新公開版本</span>
                         <span data-lang="en">Latest public release</span>
-                        <strong>v0.7 Beta</strong>
+                        <strong>v0.8 Beta</strong>
                     </div>
                     <div>
                         <span data-lang="zh-Hant">最後更新</span>
                         <span data-lang="en">Last updated</span>
-                        <strong><span data-lang="zh-Hant">2026.12.10 (UTC+8)</span><span data-lang="en">Dec 10, 2026 (UTC+8)</span></strong>
+                        <strong><span data-lang="zh-Hant">2027.01.01 (UTC+8)</span><span data-lang="en">Jan 1, 2027 (UTC+8)</span></strong>
                     </div>
                 </div>
                 <div class="hero-actions">
@@ -64,7 +64,78 @@
 <section class="changelog-content">
             <div class="release-list">
                 
-                <!-- ========【v0.7 Beta 正式版本更新】 ======== -->
+                <!-- ========【v0.8 Beta 正式版本更新】 ======== -->
+                <article class="release" id="v080">
+                    <div class="release-marker" aria-hidden="true"></div>
+                    <div class="release-content">
+                        <header class="release-header">
+                            <div>
+                                <div class="release-version">v0.8 Beta</div>
+                                <h2 data-lang="zh-Hant">職涯、家庭與人生傳承</h2>
+                                <h2 data-lang="en">Careers, Family &amp; Life Legacy</h2>
+                            </div>
+                            <time datetime="2027-01-01"><span data-lang="zh-Hant">2027.01.01 (UTC+8)</span><span data-lang="en">Jan 1, 2027 (UTC+8)</span></time>
+                        </header>
+                        <p class="release-summary" data-lang="zh-Hant">新增真實月相週期，擴充人生回憶錄、職涯年資及家族歷史，讓物件創作也能留下日期紀錄，並新增兩款模組的相容性。</p>
+                        <p class="release-summary" data-lang="en">Adds a realistic lunar cycle, expands the Life Chronicle, career tenure, and family history, records object creation dates, and adds compatibility with two mods.</p>
+                        <div class="change-grid">
+                            <section class="change-section">
+                                <h3 data-lang="zh-Hant">新增</h3>
+                                <h3 data-lang="en">NEW</h3>
+                                <ul>
+                                    <li data-lang="zh-Hant">真實月相週期：在「遊戲選項」的「環境」分類選擇約 30 天（RealDate），讓天空與行事曆月相隨公曆日期變化，並保留 EA 原有的月相設定。</li>
+                                    <li data-lang="en">Realistic lunar cycle: Select Approx. 30 Days (RealDate) in Game Options → Environment to synchronize sky and calendar lunar phases with Gregorian dates while preserving EA's original lunar settings.</li>
+                                    <li data-lang="zh-Hant">擴充人生回憶錄：新增入職、升職、降職、轉換職涯方向、離職、退休、流產、死亡及復活等事件。</li>
+                                    <li data-lang="en">Expanded Life Chronicle: Added starting a job, promotion, demotion, changing career paths, leaving a job, retirement, miscarriage, death, and resurrection.</li>
+                                    <li data-lang="zh-Hant">新增小學、國中、高中及大學的入學及畢業紀錄，以及高中提前畢業、輟學及退學。事件管理可補登或修正歷史日期，不改變市民目前的職業或學籍。</li>
+                                    <li data-lang="en">Added elementary, middle school, high school, and university enrollment and graduation records, as well as early high school graduation, dropout, and expulsion. Event Management supports historical date edits without changing current careers or enrollment.</li>
+                                    <li data-lang="zh-Hant">任職年資：依職業名稱及任職次序辨識各段工作，計算本次任職年資及多段完整紀錄的累計工作天數。</li>
+                                    <li data-lang="en">Employment history: Distinguish career names and employment periods, calculate tenure for each period, and view total days worked across multiple complete records.</li>
+                                    <li data-lang="zh-Hant">族譜懸停新增出生日期、實際年齡、死亡日期及享年，缺少家族歷史資料時顯示「資料遺失」。</li>
+                                    <li data-lang="en">Family Tree tooltips now show birth dates, actual ages, death dates, and ages at death, displaying “Lost Records” for missing family history.</li>
+                                    <li data-lang="zh-Hant">墓碑與骨灰罈加入生命日期資訊，並保留遊戲原有的姓名、死因及銘文。</li>
+                                    <li data-lang="en">Gravestones and urns now display life dates while retaining original names, causes of death, and epitaphs.</li>
+                                    <li data-lang="zh-Hant">物件創作日期：完成畫作或書籍、拍攝照片後，可透過物件懸停查看相關日期。</li>
+                                    <li data-lang="en">Object creation dates: Object tooltips show painting and book completion dates and photo capture dates.</li>
+                                </ul>
+                            </section>
+                            <section class="change-section">
+                                <h3 data-lang="zh-Hant">問題修復</h3>
+                                <h3 data-lang="en">BUG FIXES</h3>
+                                <ul>
+                                    <li data-lang="zh-Hant">改善自訂節日重新載入時的資料載入流程，修正可能造成載入異常或遊戲時鐘無法正常運作的問題。</li>
+                                    <li data-lang="en">Improved custom holiday loading on save reloads, addressing possible loading errors and an unresponsive game clock.</li>
+                                    <li data-lang="zh-Hant">改善市民入睡、外出上班或上學時的年齡同步，減少可能導致遊戲閃退的不必要處理。</li>
+                                    <li data-lang="en">Improved age synchronization when Sims sleep or leave for work or school, reducing unnecessary processing that could contribute to crashes.</li>
+                                    <li data-lang="zh-Hant">改善遊戲資料及 Mods 資料夾路徑識別，支援其他磁碟、外接硬碟、資料夾連結與重新導向的情境；無法建立啟動日誌時可嘗試透過其他管道記錄錯誤。</li>
+                                    <li data-lang="en">Improved game-data and Mods path detection for other drives, external drives, folder links and redirection. If the boot log cannot be created, errors can be recorded through alternative logging channels.</li>
+                                    <li data-lang="zh-Hant">改善啟用及停用 RealDate 時的操作回饋：「套用變更」保留載入動畫及反灰狀態，處理完成後顯示通知。</li>
+                                    <li data-lang="en">Improved enable and disable feedback: Apply Changes remains disabled with its loading animation until processing is complete, followed by a notification.</li>
+                                    <li data-lang="zh-Hant">修正新生兒滿月後的生日設定倒數，在進入嬰兒階段前維持 0 天。</li>
+                                    <li data-lang="en">Fixed the birthday countdown after newborns reach one month of age, keeping it at zero until the infant life stage begins.</li>
+                                </ul>
+                            </section>
+                            <section class="change-section">
+                                <h3 data-lang="zh-Hant">模組相容性</h3>
+                                <h3 data-lang="en">MOD COMPATIBILITY</h3>
+                                <ul>
+                                    <li data-lang="zh-Hant">新增 Simstrology 相容：依真實出生日期同步太陽星座及相關星盤資料，保留原有星盤、月亮星座、上升星座等占星玩法；與 Zodiac Signs V3 建議擇一使用。</li>
+                                    <li data-lang="en">Added Simstrology compatibility: Synchronizes Sun signs and related chart data from real birth dates while preserving original astrology gameplay, including natal charts, Moon signs, and Rising signs. Choose either Simstrology or Zodiac Signs V3.</li>
+                                    <li data-lang="zh-Hant">新增 Timelines 2.0 相容：首次建立無出生日期市民的生日時，自動參考其年齡推算日期，不覆蓋 RealDate 既有生日或反向修改 Timelines 資料。</li>
+                                    <li data-lang="en">Added Timelines 2.0 compatibility: Automatically estimates birthdays from age only for Sims without an existing birth date; does not overwrite RealDate birthdays or modify Timelines data.</li>
+                                </ul>
+                            </section>
+                        </div>
+                        <div class="release-tags" aria-label="版本資訊">
+                            <span class="release-tag"><span data-lang="zh-Hant">Beta 測試版</span><span data-lang="en">Beta</span></span>
+                            <span class="release-tag"><span data-lang="zh-Hant">遊戲版本 1.130.84.1020</span><span data-lang="en">Game 1.130.84.1020</span></span>
+                            <span class="release-tag">Lot51 Core Library v1.43.1</span>
+                        </div>
+                        <a class="release-download-link arrow-link-motion" href="download.html#v080"><span data-lang="zh-Hant">查看此版本下載</span><span data-lang="en">View Release Download</span><span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <!-- ========【v0.7 Beta 版本更新預覽】 ======== -->
                 <article class="release" id="v070">
                     <div class="release-marker" aria-hidden="true"></div>
                     <div class="release-content">
@@ -868,8 +939,8 @@
     <details class="doc-quick-nav" data-doc-quick-nav>
         <summary>
             <svg class="doc-quick-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.3-5-1.5-8-1v13c3-.5 5.5-.3 8 1m0-13c2.5-1.3 5-1.5 8-1v13c-3-.5-5.5-.3-8 1V6Z"/></svg>
-            <span class="doc-quick-current" data-lang="zh-Hant" data-doc-current-language="zh-Hant">v0.7 Beta</span>
-            <span class="doc-quick-current" data-lang="en" data-doc-current-language="en">v0.7 Beta</span>
+            <span class="doc-quick-current" data-lang="zh-Hant" data-doc-current-language="zh-Hant">v0.8 Beta</span>
+            <span class="doc-quick-current" data-lang="en" data-doc-current-language="en">v0.8 Beta</span>
             <svg class="doc-quick-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="doc-quick-panel">
@@ -880,16 +951,17 @@
                 <small data-lang="en">The current release is highlighted as you scroll.</small>
             </div>
             <nav class="doc-quick-links" aria-label="Release versions">
-                <a href="#v070" data-index="01"><span>v0.7 Beta</span></a>
-                <a href="#v061" data-index="02"><span>v0.6.1 Beta</span></a>
-                <a href="#v060" data-index="03"><span>v0.6 Beta</span></a>
-                <a href="#v050" data-index="04"><span>v0.5 Beta</span></a>
-                <a href="#v040" data-index="05"><span>v0.4 Beta</span></a>
-                <a href="#v030" data-index="06"><span>v0.3 Beta</span></a>
-                <a href="#v021" data-index="07"><span>v0.2.1 Beta</span></a>
-                <a href="#v020" data-index="08"><span>v0.2 Beta</span></a>
-                <a href="#v011" data-index="09"><span>v0.1.1 Beta</span></a>
-                <a href="#v010" data-index="10"><span>v0.1 Beta</span></a>
+                 <a href="#v080" data-index="01"><span>v0.8 Beta</span></a>
+                <a href="#v070" data-index="02"><span>v0.7 Beta</span></a>
+                <a href="#v061" data-index="03"><span>v0.6.1 Beta</span></a>
+                <a href="#v060" data-index="04"><span>v0.6 Beta</span></a>
+                <a href="#v050" data-index="05"><span>v0.5 Beta</span></a>
+                <a href="#v040" data-index="06"><span>v0.4 Beta</span></a>
+                <a href="#v030" data-index="07"><span>v0.3 Beta</span></a>
+                <a href="#v021" data-index="08"><span>v0.2.1 Beta</span></a>
+                <a href="#v020" data-index="09"><span>v0.2 Beta</span></a>
+                <a href="#v011" data-index="10"><span>v0.1.1 Beta</span></a>
+                <a href="#v010" data-index="11"><span>v0.1 Beta</span></a>
             </nav>
             <button class="doc-quick-top" type="button" data-doc-to-top>
                 <span data-lang="zh-Hant">↑　回到頁首</span>
