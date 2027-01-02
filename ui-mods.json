@@ -119,6 +119,10 @@
       "id": "ui-mods-002",
       "order": 2,
       "title": [
+        "Refreshed Opening",
+        {
+          "tag": "br"
+        },
         "開機動畫"
       ],
       "byline": [
@@ -221,6 +225,10 @@
       "id": "ui-mods-003",
       "order": 3,
       "title": [
+        "Cursor Overrides",
+        {
+          "tag": "br"
+        },
         "鼠標"
       ],
       "byline": [
@@ -285,6 +293,10 @@
       "id": "ui-mods-004",
       "order": 4,
       "title": [
+        "Refreshed Main Menu 3",
+        {
+          "tag": "br"
+        },
         "主選單"
       ],
       "byline": [
@@ -619,6 +631,10 @@
       "id": "ui-mods-005",
       "order": 5,
       "title": [
+        "Main Menu Logos",
+        {
+          "tag": "br"
+        },
         "主選單logo"
       ],
       "byline": [
@@ -723,6 +739,10 @@
       "id": "ui-mods-006",
       "order": 6,
       "title": [
+        "Chalk'd UI",
+        {
+          "tag": "br"
+        },
         "整體黑色UI介面"
       ],
       "byline": [
@@ -1182,6 +1202,10 @@
       "id": "ui-mods-007",
       "order": 7,
       "title": [
+        "Pastel Blue UI",
+        {
+          "tag": "br"
+        },
         "淺藍色UI背景"
       ],
       "byline": [
@@ -1290,6 +1314,10 @@
       "id": "ui-mods-008",
       "order": 8,
       "title": [
+        "Pastel Pink UI",
+        {
+          "tag": "br"
+        },
         "粉色UI背景"
       ],
       "byline": [
@@ -1406,6 +1434,10 @@
       "id": "ui-mods-009",
       "order": 9,
       "title": [
+        "Beige UI",
+        {
+          "tag": "br"
+        },
         "米色筆記本背景"
       ],
       "byline": [
@@ -1496,99 +1528,13 @@
       "layout": {}
     },
     {
-      "id": "ui-mods-010",
+      "id": "ui-mods-011",
       "order": 10,
       "title": [
-        "顯示世界地圖名稱"
-      ],
-      "byline": [
-        "by ",
-        {
-          "tag": "a",
-          "attrs": {
-            "href": "https://www.patreon.com/cw/SimMattically",
-            "target": "_blank"
-          },
-          "children": [
-            "SimMattically"
-          ]
-        }
-      ],
-      "authors": [
-        {
-          "name": "SimMattically",
-          "url": "https://www.patreon.com/cw/SimMattically"
-        }
-      ],
-      "preview": [
-        {
-          "tag": "img",
-          "attrs": {
-            "src": "preview/ui/BetterWorldSelect.jpg"
-          }
-        }
-      ],
-      "fields": [
-        {
-          "label": "模組主體 ｜",
-          "value": [
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.patreon.com/posts/better-world-137634160",
-                "target": "_blank"
-              },
-              "children": [
-                "SimMattically_BetterWorldSelect_v2.1.1.package"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "備用下載 ｜",
-          "value": [
-            "無"
-          ]
-        },
-        {
-          "label": "下載版本 ｜",
-          "value": [
-            "v2.1.1"
-          ]
-        },
-        {
-          "label": "下載日期 ｜",
-          "value": [
-            "2026.05.06"
-          ]
-        }
-      ],
-      "notes": [
-        "\n                        ",
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-red"
-          },
-          "children": [
-            "需刪除黑色UI介面的"
-          ]
-        },
+        "Icons",
         {
           "tag": "br"
         },
-        "\n                        「_CONFIG」>「__SimMattically - Better World Select」",
-        {
-          "tag": "br"
-        },
-        "\n                        整個資料夾才可和相容\n                    "
-      ],
-      "layout": {}
-    },
-    {
-      "id": "ui-mods-011",
-      "order": 11,
-      "title": [
         "世界地圖ICON"
       ],
       "byline": [
@@ -1679,8 +1625,12 @@
     },
     {
       "id": "ui-mods-012",
-      "order": 12,
+      "order": 11,
       "title": [
+        "Realistic Map Replacement",
+        {
+          "tag": "br"
+        },
         "真實風世界地圖美化"
       ],
       "byline": [
@@ -1771,8 +1721,12 @@
     },
     {
       "id": "ui-mods-013",
-      "order": 13,
+      "order": 12,
       "title": [
+        "Map Replacement",
+        {
+          "tag": "br"
+        },
         "世界地圖美化"
       ],
       "byline": [
@@ -1866,8 +1820,225 @@
       "layout": {}
     },
     {
-      "id": "ui-mods-014",
+      "id": "ui-mods-010",
+      "order": 13,
+      "title": [
+        "Better World Select",
+        {
+          "tag": "br"
+        },
+        "顯示世界地圖名稱"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/cw/SimMattically",
+            "target": "_blank"
+          },
+          "children": [
+            "SimMattically"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "SimMattically",
+          "url": "https://www.patreon.com/cw/SimMattically"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/ui/BetterWorldSelect_Thumbnail.png"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/posts/better-world-137634160",
+                "target": "_blank"
+              },
+              "children": [
+                "SimMattically_BetterWorldSelect_v2.1.1.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            "無"
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v2.1.1"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.05.06"
+          ]
+        }
+      ],
+      "notes": [
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-red"
+          },
+          "children": [
+            "需刪除黑色UI介面的"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        「_CONFIG」>「__SimMattically - Better World Select」",
+        {
+          "tag": "br"
+        },
+        "\n                        整個資料夾才可和相容\n                    "
+      ],
+      "layout": {}
+    },
+    {
+      "id": "ui-mods-023",
       "order": 14,
+      "title": [
+        "Better Simology Panel",
+        {
+          "tag": "br"
+        },
+        "更好的模擬市民學面板"
+      ],
+      "byline": [
+        "by ",
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://www.patreon.com/SimMattically",
+            "target": "_blank"
+          },
+          "children": [
+            "SimMattically"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "name": "SimMattically",
+          "url": "https://www.patreon.com/SimMattically"
+        }
+      ],
+      "preview": [
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "preview/ui/BetterSimologyPanel.jpg"
+          }
+        }
+      ],
+      "fields": [
+        {
+          "label": "模組主體 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.patreon.com/SimMattically/posts/better-simology-130566542",
+                "target": "_blank"
+              },
+              "children": [
+                "SimMattically_BetterSimologyPanel_v1.2.5_withUICheats.package"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "備用下載 ｜",
+          "value": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "https://www.curseforge.com/sims4/mods/better-simology-panel",
+                "target": "_blank"
+              },
+              "children": [
+                "CurseForge"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "下載版本 ｜",
+          "value": [
+            "v1.2.5"
+          ]
+        },
+        {
+          "label": "下載日期 ｜",
+          "value": [
+            "2026.12.26"
+          ]
+        }
+      ],
+      "notes": [
+        "\n                        ",
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "text-orange"
+          },
+          "children": [
+            "2種版本擇一下載"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SimMattically_BetterSimologyPanel_v1.2.5.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ 一般版本",
+        {
+          "tag": "br"
+        },
+        "\n                        ",
+        {
+          "tag": "code",
+          "children": [
+            "SimMattically_BetterSimologyPanel_v1.2.5_withUICheats.package"
+          ]
+        },
+        {
+          "tag": "br"
+        },
+        "\n                        ⤷ UI Cheats Extension 相容版本\n                    "
+      ],
+      "layout": {}
+    },
+    {
+      "id": "ui-mods-014",
+      "order": 15,
       "title": [
         "Sparkle CC Wrench",
         {
@@ -1954,8 +2125,12 @@
     },
     {
       "id": "ui-mods-015",
-      "order": 15,
+      "order": 16,
       "title": [
+        "2D Plumbob Override",
+        {
+          "tag": "br"
+        },
         "晶錐替換"
       ],
       "byline": [
@@ -2036,8 +2211,12 @@
     },
     {
       "id": "ui-mods-016",
-      "order": 16,
+      "order": 17,
       "title": [
+        "Adjusted Thumbnails",
+        {
+          "tag": "br"
+        },
         "人物縮略圖"
       ],
       "byline": [
@@ -2162,8 +2341,12 @@
     },
     {
       "id": "ui-mods-017",
-      "order": 17,
+      "order": 18,
       "title": [
+        "UI Mood 01",
+        {
+          "tag": "br"
+        },
         "UI表情替換"
       ],
       "byline": [
@@ -2254,8 +2437,12 @@
     },
     {
       "id": "ui-mods-018",
-      "order": 18,
+      "order": 19,
       "title": [
+        "Phone UI",
+        {
+          "tag": "br"
+        },
         "優化手機分類"
       ],
       "byline": [
@@ -2437,9 +2624,9 @@
     },
     {
       "id": "ui-mods-019",
-      "order": 19,
+      "order": 20,
       "title": [
-        "Pie Menu"
+        "Lace Pie Menu"
       ],
       "byline": [
         "by ",
@@ -2507,7 +2694,7 @@
     },
     {
       "id": "ui-mods-020",
-      "order": 20,
+      "order": 21,
       "title": [
         "繁中遊戲文本小修"
       ],
@@ -2610,8 +2797,12 @@
     },
     {
       "id": "ui-mods-021",
-      "order": 21,
+      "order": 22,
       "title": [
+        "Headline & Visual Effects Override",
+        {
+          "tag": "br"
+        },
         "特效"
       ],
       "byline": [
@@ -2680,7 +2871,7 @@
     },
     {
       "id": "ui-mods-022",
-      "order": 22,
+      "order": 23,
       "title": [
         "Better Cheat Console",
         {
@@ -2752,129 +2943,6 @@
       ],
       "notes": [
         "可選取並複製作弊控制台的輸出文字"
-      ],
-      "layout": {}
-    },
-    {
-      "id": "ui-mods-023",
-      "order": 23,
-      "title": [
-        "Better Simology Panel",
-        {
-          "tag": "br"
-        },
-        "更好的模擬市民學面板"
-      ],
-      "byline": [
-        "by ",
-        {
-          "tag": "a",
-          "attrs": {
-            "href": "https://www.patreon.com/SimMattically",
-            "target": "_blank"
-          },
-          "children": [
-            "SimMattically"
-          ]
-        }
-      ],
-      "authors": [
-        {
-          "name": "SimMattically",
-          "url": "https://www.patreon.com/SimMattically"
-        }
-      ],
-      "preview": [
-        {
-          "tag": "img",
-          "attrs": {
-            "src": "preview/ui/BetterSimologyPanel.jpg"
-          }
-        }
-      ],
-      "fields": [
-        {
-          "label": "模組主體 ｜",
-          "value": [
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.patreon.com/SimMattically/posts/better-simology-130566542",
-                "target": "_blank"
-              },
-              "children": [
-                "SimMattically_BetterSimologyPanel_v1.2.5_withUICheats.package"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "備用下載 ｜",
-          "value": [
-            {
-              "tag": "a",
-              "attrs": {
-                "href": "https://www.curseforge.com/sims4/mods/better-simology-panel",
-                "target": "_blank"
-              },
-              "children": [
-                "CurseForge"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "下載版本 ｜",
-          "value": [
-            "v1.2.5"
-          ]
-        },
-        {
-          "label": "下載日期 ｜",
-          "value": [
-            "2026.12.26"
-          ]
-        }
-      ],
-      "notes": [
-        "\n                        ",
-        {
-          "tag": "span",
-          "attrs": {
-            "class": "text-orange"
-          },
-          "children": [
-            "2種版本擇一下載"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "\n                        ",
-        {
-          "tag": "code",
-          "children": [
-            "SimMattically_BetterSimologyPanel_v1.2.5.package"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "\n                        ⤷ 一般版本",
-        {
-          "tag": "br"
-        },
-        "\n                        ",
-        {
-          "tag": "code",
-          "children": [
-            "SimMattically_BetterSimologyPanel_v1.2.5_withUICheats.package"
-          ]
-        },
-        {
-          "tag": "br"
-        },
-        "\n                        ⤷ UI Cheats Extension 相容版本\n                    "
       ],
       "layout": {}
     }
